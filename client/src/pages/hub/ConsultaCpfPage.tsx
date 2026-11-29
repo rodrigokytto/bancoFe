@@ -882,43 +882,6 @@ ${ba.conclusaoIdoneidade || '—'}
         )}
       </div>
 
-      {/* Seção 5: Parecer Pericial de Idoneidade & Governança LGPD */}
-      <div style={{ ...card, borderLeft: '4px solid #1B7F3A', background: '#f8fdf9' }}>
-        <h4 style={{ margin: '0 0 8px', fontSize: 16, color: '#0c4a34' }}>⚖️ Parecer Pericial de Idoneidade & Governança LGPD</h4>
-        <p style={{ margin: '0 0 10px', fontSize: 14, lineHeight: 1.6, color: '#1e293b' }}>
-          {ba.conclusaoIdoneidade || 'Titular sem apontamentos desabonadores em fontes públicas abertas.'}
-        </p>
-        {ba.alertasDiligenciais?.length > 0 && (
-          <div style={{ padding: 8, background: '#FFF3D6', borderRadius: 6, marginBottom: 8, fontSize: 13 }}>
-            <strong>Alertas Diligenciais:</strong>
-            <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
-              {ba.alertasDiligenciais.map((al, idx) => (
-                <li key={idx}>{al}</li>
-              ))}
-            </ul>
-          </div>
-        )}
-        <p style={{ ...muted, fontSize: 12, margin: 0 }}>
-          🛡️ {ba.avisoLegalLgpd}
-        </p>
-      </div>
-
-      {/* Barra de Ações Inferior */}
-      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end', paddingTop: 8 }}>
-        <button type="button" className="btn btn-secondary" disabled={carregando} onClick={aoExecutar}>
-          {carregando ? 'Atualizando varredura...' : '🔄 Reexecutar Busca Avançada'}
-        </button>
-        <button type="button" className="btn btn-ghost" onClick={copiarRelatorio}>
-          {copiado ? '✓ Relatório Copiado!' : '📋 Copiar Relatório OSINT'}
-        </button>
-        <button type="button" className="btn btn-ghost" onClick={exportarJsonOsint}>
-          💾 Exportar JSON OSINT
-        </button>
-        <button type="button" className="btn btn-ghost" onClick={() => window.print()}>
-          🖨️ Imprimir / PDF
-        </button>
-      </div>
-
       {/* Seção 4A: Contas Ativas & Hábitos Digitais (Holehe & Pegada Digital) */}
       {ba.contasEHabitos?.length > 0 && (
         <div style={card}>
