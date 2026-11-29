@@ -1,4 +1,6 @@
 import type { Request, Response, NextFunction } from "express";
+import fs from "fs";
+import path from "path";
 import { renderizarHtmlConsultaCpf } from "../views/consulta-cpf-html";
 import { renderizarHtmlPreCadastro } from "../views/precadastro-html";
 import { renderizarHtmlClientesPotenciais } from "../views/clientes-potenciais-html";
@@ -744,18 +746,72 @@ export function registerPlataformaWebAndApis(app: any) {
   });
 
   app.get("/api/admin/notificacoes", (_req: Request, res: Response) => {
+    let alertasSocietarios: any[] = [];
+    try {
+      const pHub = path.resolve(process.cwd(), "data/consulta-cpf-hub.json");
+      if (fs.existsSync(pHub)) {
+        const raw = fs.readFileSync(pHub, "utf-8");
+        const parsed = JSON.parse(raw);
+        if (parsed?.notificacoes && Array.isArray(parsed.notificacoes)) {
+          alertasSocietarios = parsed.notificacoes.slice(0, 15).map((n: any) => ({
+            id: n.id,
+            titulo: n.title,
+            mensagem: n.description,
+            lida: n.read ?? false,
+            criado_em: n.criado_em || new Date().toISOString(),
+            link: n.actionUrl || "/admin/consulta-cpf",
+            tipo: n.severity === "warning" ? "danger" : "info",
+          }));
+        } else if (parsed?.alertasMonitoramento && Array.isArray(parsed.alertasMonitoramento)) {
+          alertasSocietarios = parsed.alertasMonitoramento.slice(0, 15).map((a: any) => ({
+            id: a.id,
+            titulo: `[${(a.severidade || "ALERTA").toUpperCase()}] ${a.titulo || a.tipo}`,
+            mensagem: a.descricao || a.mensagem,
+            lida: a.status === "resolvido" || a.status === "despachado",
+            criado_em: a.criadoEm || a.dataHora || new Date().toISOString(),
+            link: `/admin/consulta-cpf?cnpj=${a.cnpj}&aba=alertas`,
+            tipo: a.severidade === "critico" ? "danger" : (a.severidade === "alto" ? "warning" : "info"),
+          }));
+        }
+      }
+
+      const pAlertas = path.resolve(process.cwd(), "data/monitoramento-qsa-alertas.json");
+      if (alertasSocietarios.length === 0 && fs.existsSync(pAlertas)) {
+        const raw = fs.readFileSync(pAlertas, "utf-8");
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) {
+          alertasSocietarios = parsed.slice(0, 15).map((a: any) => ({
+            id: a.id || `alerta-${Date.now()}`,
+            titulo: `[${(a.severidade || "ALERTA").toUpperCase()}] ${a.tipo ? a.tipo.replace(/_/g, " ") : "Alerta Societário"}: ${a.razaoSocial || a.cnpj}`,
+            mensagem: a.mensagem || a.detalhes || "Alteração societária detectada pelo motor de monitoramento contínuo.",
+            lida: a.status === "resolvido" || a.status === "despachado",
+            criado_em: a.dataHora || new Date().toISOString(),
+            link: "/admin/consulta-cpf",
+            tipo: a.severidade === "critico" ? "danger" : (a.severidade === "alto" ? "warning" : "info"),
+          }));
+        }
+      }
+    } catch (e) {
+      // fallback seguro
+    }
+
+    const notificacoesFixas = [
+      {
+        id: "notif-prd-1",
+        titulo: "Holding BancoFé Sincronizada",
+        mensagem: "Todos os módulos da holding (BancoFé, Zuma, Casa Nova e UISA) ativos em produção.",
+        lida: false,
+        criado_em: new Date().toISOString(),
+      },
+    ];
+
+    const todas = [...alertasSocietarios, ...notificacoesFixas];
+    const totalNaoLidas = todas.filter((n) => !n.lida).length;
+
     res.json({
       sucesso: true,
-      notificacoes: [
-        {
-          id: "notif-prd-1",
-          titulo: "Holding BancoFé Sincronizada",
-          mensagem: "Todos os módulos da holding (BancoFé, Zuma, Casa Nova e UISA) ativos em produção.",
-          lida: false,
-          criado_em: new Date().toISOString(),
-        },
-      ],
-      totalNaoLidas: 1,
+      notificacoes: todas,
+      totalNaoLidas,
     });
   });
 

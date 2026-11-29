@@ -913,9 +913,524 @@ ${ba.conclusaoIdoneidade || '—'}
   );
 }
 
+/* ───────── Aba Alertas & Monitoramento QSA / PEP ───────── */
+function AbaAlertasQsa({ dossieAtual, aoAbrirDossie }) {
+  const toast = useToast();
+  const [resumo, setResumo] = useState(null);
+  const [alertas, setAlertas] = useState([]);
+  const [empresas, setEmpresas] = useState([]);
+  const [carregando, setCarregando] = useState(false);
+  const [filtroSeveridade, setFiltroSeveridade] = useState('todos');
+  const [filtroStatus, setFiltroStatus] = useState('todos');
+  const [secao, setSecao] = useState('alertas');
+  const [executandoVarredura, setExecutandoVarredura] = useState(false);
+  const [despachandoId, setDespachandoId] = useState(null);
+
+  const [simulacao, setSimulacao] = useState({
+    cnpj: '53.338.003/0001-04',
+    razaoSocial: 'BANCOFE HOLDING S.A.',
+    tipo: 'PEP_INCLUSAO_SOCIO',
+    nomeSocio: 'Carlos Eduardo Mendes de Alencar',
+    cargo: 'Diretor Vice-Presidente',
+    detalhes: 'Inclusão recente no cadastro de Pessoas Expostas Politicamente (PEP/CGU) - Mandato Eletivo Estadual.',
+    severidade: 'critico',
+  });
+
+  const carregarDados = useCallback(async () => {
+    setCarregando(true);
+    try {
+      const [resResumo, resAlertas, resEmpresas] = await Promise.all([
+        api.get(`${API}/monitoramento/resumo`).catch(() => ({ sucesso: false })),
+        api.get(`${API}/monitoramento/alertas`).catch(() => ({ sucesso: false })),
+        api.get(`${API}/monitoramento/empresas`).catch(() => ({ sucesso: false })),
+      ]);
+      if (resResumo?.sucesso) setResumo(resResumo.resumo);
+      if (resAlertas?.sucesso) setAlertas(resAlertas.alertas || []);
+      if (resEmpresas?.sucesso) setEmpresas(resEmpresas.empresas || []);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCarregando(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    carregarDados();
+  }, [carregarDados]);
+
+  const dispararVarredura = async () => {
+    setExecutandoVarredura(true);
+    try {
+      const res = await api.post(`${API}/monitoramento/executar-varredura`, {});
+      toast(`Varredura concluída! ${res.empresasProcessadas || 0} empresas analisadas.`);
+      await carregarDados();
+    } catch (e) {
+      toast(e.message || 'Erro na varredura', 'error');
+    } finally {
+      setExecutandoVarredura(false);
+    }
+  };
+
+  const despacharAlerta = async (id, destino) => {
+    setDespachandoId(id);
+    try {
+      await api.post(`${API}/monitoramento/alertas/${id}/despachar`, {
+        destino,
+        despachadoPor: 'Compliance & Risco BancoFé',
+        notas: `Despachado automaticamente para ${destino === 'compliance' ? 'Mesa de Compliance & PLD' : 'Mesa de Análise de Crédito'}.`,
+      });
+      toast(`Alerta despachado com sucesso para ${destino === 'compliance' ? 'Compliance' : 'Mesa de Crédito'}!`);
+      await carregarDados();
+    } catch (e) {
+      toast(e.message || 'Erro ao despachar alerta', 'error');
+    } finally {
+      setDespachandoId(null);
+    }
+  };
+
+  const alternarMonitoramentoEmpresa = async (cnpj, ativar) => {
+    try {
+      const acao = ativar ? 'ativar' : 'desativar';
+      await api.post(`${API}/monitoramento/empresas/${cnpj.replace(/\D/g, '')}/${acao}`, {});
+      toast(`Monitoramento ${ativar ? 'ATIVADO' : 'DESATIVADO'} para o CNPJ ${cnpj}`);
+      await carregarDados();
+    } catch (e) {
+      toast(e.message || 'Erro ao alternar status', 'error');
+    }
+  };
+
+  const executarSimulacao = async (e) => {
+    e.preventDefault();
+    try {
+      await api.post(`${API}/monitoramento/simular-evento`, simulacao);
+      toast('Evento societário/PEP simulado com sucesso! Notificação disparada no sino.');
+      setSecao('alertas');
+      await carregarDados();
+    } catch (e) {
+      toast(e.message || 'Erro ao simular evento', 'error');
+    }
+  };
+
+  const alertasFiltrados = useMemo(() => {
+    return alertas.filter((a) => {
+      if (filtroSeveridade !== 'todos' && a.severidade !== filtroSeveridade) return false;
+      if (filtroStatus === 'pendente' && (a.status === 'resolvido' || a.status === 'despachado')) return false;
+      if (filtroStatus === 'despachado' && a.status !== 'despachado') return false;
+      return true;
+    });
+  }, [alertas, filtroSeveridade, filtroStatus]);
+
+  const cfgSev = (sev) => {
+    const s = String(sev || '').toLowerCase();
+    if (s === 'critico') return { bg: '#FDECEA', color: '#B42318', border: '#F87171', rotulo: '🚨 CRÍTICO (PEP/SANÇÃO)' };
+    if (s === 'alto') return { bg: '#FDE7D3', color: '#B45309', border: '#FB923C', rotulo: '⚠️ ALTO (NOVO SÓCIO/SAÍDA)' };
+    if (s === 'medio') return { bg: '#FFF3D6', color: '#9A6A00', border: '#FCD34D', rotulo: '📋 MÉDIO (CARGO)' };
+    return { bg: '#E8F1FA', color: '#245B8F', border: '#7DD3FC', rotulo: 'ℹ️ INFORMATIVO' };
+  };
+
+  const rotuloTipo = (t) => {
+    const mapa = {
+      PEP_INCLUSAO_SOCIO: '🚨 Inclusão de Sócio em Lista de PEP (CGU)',
+      SANCAO_GOVERNAMENTAL_SOCIO: '⚖️ Sanção Restritiva Governamental (CEIS/CNEP/TCU/ONU)',
+      QSA_NOVO_SOCIO: '➕ Entrada de Novo Sócio / Administrador no QSA',
+      QSA_SOCIO_SAINTE: '🚪 Saída / Desligamento de Sócio do QSA',
+      QSA_ALTERACAO_CARGO: '📋 Alteração de Qualificação ou Poder Societário',
+    };
+    return mapa[t] || t || 'Alteração Societária';
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+        <div>
+          <h3 style={{ margin: 0, fontSize: 18, color: '#111827', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span>🚨 Vigilância Automática QSA & Alertas PEP / Sanções</span>
+            <span style={{ fontSize: 11, background: '#1B7F3A', color: '#fff', padding: '2px 8px', borderRadius: 12, fontWeight: 700 }}>
+              ATIVO 24/7
+            </span>
+          </h3>
+          <p style={{ margin: '4px 0 0', fontSize: 13, color: '#6B7280' }}>
+            Monitoramento contínuo de alterações societárias, entrada de novos sócios, saída de administradores e inclusão de sócios em listas de PEP e sanções governamentais.
+          </p>
+        </div>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button
+            type="button"
+            className="btn btn-primary btn-sm"
+            disabled={executandoVarredura}
+            onClick={dispararVarredura}
+            style={{ background: 'linear-gradient(135deg, #126245 0%, #0d4631 100%)', color: '#fff', border: 'none', fontWeight: 600 }}
+          >
+            {executandoVarredura ? 'Executando Varredura...' : '⚡ Executar Varredura Geral'}
+          </button>
+          <button type="button" className="btn btn-ghost btn-sm" onClick={carregarDados} disabled={carregando}>
+            🔄 Atualizar
+          </button>
+        </div>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
+        <div style={{ ...card, borderLeft: '4px solid #1B7F3A', background: '#fcfdfd' }}>
+          <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 600 }}>EMPRESAS MONITORADAS</div>
+          <div style={{ fontSize: 24, fontWeight: 700, color: '#1B7F3A', marginTop: 4 }}>
+            {resumo?.empresasMonitoradas || empresas.filter((e) => e.ativo).length || 0}
+          </div>
+          <div style={{ fontSize: 11, color: '#9CA3AF', marginTop: 2 }}>Vigilância diária automática</div>
+        </div>
+        <div style={{ ...card, borderLeft: '4px solid #B42318', background: '#fffbfa' }}>
+          <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 600 }}>ALERTAS CRÍTICOS (PEP/SANÇÕES)</div>
+          <div style={{ fontSize: 24, fontWeight: 700, color: '#B42318', marginTop: 4 }}>
+            {resumo?.porSeveridade?.critico ?? alertas.filter((a) => a.severidade === 'critico').length}
+          </div>
+          <div style={{ fontSize: 11, color: '#9CA3AF', marginTop: 2 }}>Requerem ação imediata</div>
+        </div>
+        <div style={{ ...card, borderLeft: '4px solid #B45309', background: '#fffdfa' }}>
+          <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 600 }}>ALTERAÇÕES NO QSA (ALTAS)</div>
+          <div style={{ fontSize: 24, fontWeight: 700, color: '#B45309', marginTop: 4 }}>
+            {resumo?.porSeveridade?.alto ?? alertas.filter((a) => a.severidade === 'alto').length}
+          </div>
+          <div style={{ fontSize: 11, color: '#9CA3AF', marginTop: 2 }}>Novos administradores e saídas</div>
+        </div>
+        <div style={{ ...card, borderLeft: '4px solid #245B8F', background: '#fbfdff' }}>
+          <div style={{ fontSize: 12, color: '#6B7280', fontWeight: 600 }}>TOTAL DE ALERTAS</div>
+          <div style={{ fontSize: 24, fontWeight: 700, color: '#245B8F', marginTop: 4 }}>
+            {resumo?.totalAlertas ?? alertas.length}
+          </div>
+          <div style={{ fontSize: 11, color: '#9CA3AF', marginTop: 2 }}>{resumo?.despachados || 0} despachados</div>
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: 8, borderBottom: '1px solid #E5E7EB', paddingBottom: 8, flexWrap: 'wrap' }}>
+        <button type="button" className={`btn btn-sm ${secao === 'alertas' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setSecao('alertas')}>
+          🚨 Alertas Societários ({alertasFiltrados.length})
+        </button>
+        <button type="button" className={`btn btn-sm ${secao === 'empresas' ? 'btn-primary' : 'btn-ghost'}`} onClick={() => setSecao('empresas')}>
+          🏢 Empresas Sob Vigilância ({empresas.length})
+        </button>
+        <button
+          type="button"
+          className={`btn btn-sm ${secao === 'simular' ? 'btn-primary' : 'btn-ghost'}`}
+          onClick={() => setSecao('simular')}
+          style={{ background: secao === 'simular' ? '#7C3AED' : '#F5F3FF', color: secao === 'simular' ? '#fff' : '#6D28D9', border: '1px solid #DDD6FE' }}
+        >
+          🧪 Simular Evento / Homologar
+        </button>
+      </div>
+
+      {secao === 'alertas' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8, background: '#F9FAFB', padding: '8px 12px', borderRadius: 8 }}>
+            <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
+              <span style={{ fontSize: 12, fontWeight: 600, color: '#4B5563' }}>Severidade:</span>
+              <select style={{ ...input, width: 'auto', padding: '4px 8px', fontSize: 12 }} value={filtroSeveridade} onChange={(e) => setFiltroSeveridade(e.target.value)}>
+                <option value="todos">Todas as severidades</option>
+                <option value="critico">🚨 Crítico (PEP / Sanções)</option>
+                <option value="alto">⚠️ Alto (Novos sócios / Saídas)</option>
+                <option value="medio">📋 Médio (Cargos)</option>
+                <option value="informativo">ℹ️ Informativo</option>
+              </select>
+
+              <span style={{ fontSize: 12, fontWeight: 600, color: '#4B5563', marginLeft: 8 }}>Status:</span>
+              <select style={{ ...input, width: 'auto', padding: '4px 8px', fontSize: 12 }} value={filtroStatus} onChange={(e) => setFiltroStatus(e.target.value)}>
+                <option value="todos">Todos os status</option>
+                <option value="pendente">Pendentes de despacho</option>
+                <option value="despachado">Despachados / Em análise</option>
+              </select>
+            </div>
+            <span style={{ fontSize: 12, color: '#6B7280' }}>
+              Exibindo {alertasFiltrados.length} de {alertas.length} alertas
+            </span>
+          </div>
+
+          {alertasFiltrados.length === 0 ? (
+            <div style={{ ...card, textAlign: 'center', padding: '32px 16px', color: '#6B7280' }}>
+              <div style={{ fontSize: 32, marginBottom: 8 }}>🛡️</div>
+              <div style={{ fontWeight: 600, fontSize: 15, color: '#111827' }}>Nenhum alerta societário pendente</div>
+              <div style={{ fontSize: 13, marginTop: 4 }}>
+                Nenhuma alteração societária suspeita ou inclusão em listas de PEP/sanções foi detectada nas empresas monitoradas.
+              </div>
+            </div>
+          ) : (
+            alertasFiltrados.map((alerta) => {
+              const sev = cfgSev(alerta.severidade);
+              const isDespachado = alerta.status === 'despachado' || alerta.status === 'resolvido';
+              return (
+                <div
+                  key={alerta.id}
+                  style={{
+                    ...card,
+                    borderLeft: `5px solid ${sev.color}`,
+                    background: alerta.severidade === 'critico' ? '#FEF2F2' : '#FFFFFF',
+                    padding: 16,
+                    display: 'flex',
+                    flexDirection: 'column',
+                    gap: 10,
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 8 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                      <span style={{ padding: '3px 8px', borderRadius: 6, fontSize: 11, fontWeight: 700, background: sev.bg, color: sev.color, border: `1px solid ${sev.border}` }}>
+                        {sev.rotulo}
+                      </span>
+                      <strong style={{ fontSize: 14, color: '#111827' }}>{rotuloTipo(alerta.tipo)}</strong>
+                    </div>
+                    <div style={{ fontSize: 12, color: '#6B7280' }}>
+                      {dh(alerta.dataHora || alerta.criadoEm)}
+                    </div>
+                  </div>
+
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8, fontSize: 13 }}>
+                    <div>
+                      <span style={{ color: '#6B7280', fontSize: 11, display: 'block' }}>EMPRESA MONITORADA</span>
+                      <strong style={{ color: '#1F2937' }}>{alerta.razaoSocial || alerta.cnpj}</strong>
+                      <div style={{ fontSize: 12, color: '#4B5563' }}>CNPJ: {mascaraCpfCnpj(alerta.cnpj)}</div>
+                    </div>
+                    {alerta.socio && (
+                      <div>
+                        <span style={{ color: '#6B7280', fontSize: 11, display: 'block' }}>SÓCIO / ADMINISTRADOR</span>
+                        <strong style={{ color: '#1F2937' }}>{alerta.socio.nome}</strong>
+                        <div style={{ fontSize: 12, color: '#4B5563' }}>
+                          {alerta.socio.qualificacao || alerta.socio.cargo ? `Cargo: ${alerta.socio.qualificacao || alerta.socio.cargo}` : ''}
+                          {alerta.socio.cpf ? ` · CPF: ${alerta.socio.cpf}` : ''}
+                        </div>
+                      </div>
+                    )}
+                    <div>
+                      <span style={{ color: '#6B7280', fontSize: 11, display: 'block' }}>STATUS OPERACIONAL</span>
+                      <span
+                        style={{
+                          display: 'inline-block',
+                          marginTop: 2,
+                          padding: '2px 8px',
+                          borderRadius: 4,
+                          fontSize: 11,
+                          fontWeight: 600,
+                          background: isDespachado ? '#DCFCE7' : '#FEF3C7',
+                          color: isDespachado ? '#166534' : '#92400E',
+                        }}
+                      >
+                        {alerta.status === 'despachado' ? `Despachado para ${(alerta.despacho?.destino || 'Compliance').toUpperCase()}` : alerta.status === 'resolvido' ? 'Resolvido' : 'Pendente de Análise'}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div style={{ fontSize: 13, color: '#374151', background: '#F9FAFB', padding: '8px 12px', borderRadius: 6, border: '1px solid #E5E7EB' }}>
+                    <strong>Descrição do Fato:</strong> {alerta.mensagem || alerta.detalhes || alerta.descricao}
+                    {alerta.acaoRecomendada && (
+                      <div style={{ marginTop: 4, color: '#B42318', fontWeight: 600 }}>
+                        ⚡ Recomendação Regulatória: {alerta.acaoRecomendada}
+                      </div>
+                    )}
+                  </div>
+
+                  <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap', paddingTop: 4 }}>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={despachandoId === alerta.id}
+                      onClick={() => despacharAlerta(alerta.id, 'compliance')}
+                      style={{ background: '#F0FDF4', color: '#166534', border: '1px solid #86EFAC', fontWeight: 600 }}
+                    >
+                      ⚖️ Despachar p/ Compliance & PLD
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-secondary btn-sm"
+                      disabled={despachandoId === alerta.id}
+                      onClick={() => despacharAlerta(alerta.id, 'mesa_credito')}
+                      style={{ background: '#EFF6FF', color: '#1E40AF', border: '1px solid #93C5FD', fontWeight: 600 }}
+                    >
+                      🏦 Despachar p/ Mesa de Crédito
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-ghost btn-sm"
+                      disabled={despachandoId === alerta.id}
+                      onClick={() => despacharAlerta(alerta.id, 'resolvido')}
+                    >
+                      ✓ Marcar como Resolvido
+                    </button>
+                  </div>
+                </div>
+              );
+            })
+          )}
+        </div>
+      )}
+
+      {secao === 'empresas' && (
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div style={{ fontSize: 13, color: '#4B5563' }}>
+            As empresas abaixo possuem monitoramento contínuo ativado. Qualquer alteração societária na Receita Federal ou inclusão de sócio em listas de PEP/sanções dispara alertas automáticos e notificações no sino do ERP.
+          </div>
+
+          <div style={{ overflowX: 'auto' }}>
+            <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 13 }}>
+              <thead>
+                <tr style={{ background: '#F3F4F6', textAlign: 'left', borderBottom: '2px solid #E5E7EB' }}>
+                  <th style={{ padding: '8px 12px' }}>CNPJ</th>
+                  <th style={{ padding: '8px 12px' }}>Razão Social</th>
+                  <th style={{ padding: '8px 12px' }}>Sócios Monitorados</th>
+                  <th style={{ padding: '8px 12px' }}>Frequência</th>
+                  <th style={{ padding: '8px 12px' }}>Status</th>
+                  <th style={{ padding: '8px 12px', textAlign: 'right' }}>Ações</th>
+                </tr>
+              </thead>
+              <tbody>
+                {empresas.map((emp) => (
+                  <tr key={emp.cnpj} style={{ borderBottom: '1px solid #E5E7EB' }}>
+                    <td style={{ padding: '10px 12px', fontWeight: 600 }}>{mascaraCpfCnpj(emp.cnpj)}</td>
+                    <td style={{ padding: '10px 12px' }}>{emp.razaoSocial}</td>
+                    <td style={{ padding: '10px 12px' }}>
+                      <span style={{ background: '#E0F2FE', color: '#0369A1', padding: '2px 8px', borderRadius: 10, fontWeight: 600 }}>
+                        {emp.socios?.length || 0} sócios
+                      </span>
+                    </td>
+                    <td style={{ padding: '10px 12px', color: '#6B7280' }}>{emp.frequencia || 'Diária (24/7)'}</td>
+                    <td style={{ padding: '10px 12px' }}>
+                      <span
+                        style={{
+                          padding: '2px 8px',
+                          borderRadius: 4,
+                          fontSize: 11,
+                          fontWeight: 700,
+                          background: emp.ativo ? '#DCFCE7' : '#F3F4F6',
+                          color: emp.ativo ? '#166534' : '#6B7280',
+                        }}
+                      >
+                        {emp.ativo ? '● ATIVO' : '○ INATIVO'}
+                      </span>
+                    </td>
+                    <td style={{ padding: '10px 12px', textAlign: 'right' }}>
+                      <button
+                        type="button"
+                        className={`btn btn-sm ${emp.ativo ? 'btn-ghost' : 'btn-primary'}`}
+                        onClick={() => alternarMonitoramentoEmpresa(emp.cnpj, !emp.ativo)}
+                        style={{ fontSize: 11, padding: '2px 8px' }}
+                      >
+                        {emp.ativo ? 'Desativar' : 'Ativar'}
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {secao === 'simular' && (
+        <form onSubmit={executarSimulacao} style={{ ...card, background: '#FAFAFA', display: 'flex', flexDirection: 'column', gap: 14 }}>
+          <div>
+            <h4 style={{ margin: 0, fontSize: 15, color: '#111827' }}>🧪 Homologação e Simulação de Eventos Societários & Regulatórios</h4>
+            <p style={{ margin: '4px 0 0', fontSize: 13, color: '#6B7280' }}>
+              Use este módulo para homologar e auditar o fluxo completo de alertas automáticos. O evento simulará a detecção de uma nova ocorrência (ex: inclusão de sócio em lista de PEP da CGU ou entrada de sócio no QSA) e acionará a central de notificações do sino.
+            </p>
+          </div>
+
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 12 }}>
+            <label style={{ display: 'block' }}>
+              <span style={rotulo}>Tipo de Evento Regulatório *</span>
+              <select
+                style={input}
+                value={simulacao.tipo}
+                onChange={(e) => {
+                  const t = e.target.value;
+                  const sev = t === 'PEP_INCLUSAO_SOCIO' || t === 'SANCAO_GOVERNAMENTAL_SOCIO' ? 'critico' : t === 'QSA_NOVO_SOCIO' || t === 'QSA_SOCIO_SAINTE' ? 'alto' : 'medio';
+                  setSimulacao((s) => ({ ...s, tipo: t, severidade: sev }));
+                }}
+                required
+              >
+                <option value="PEP_INCLUSAO_SOCIO">🚨 Inclusão de Sócio em Lista de PEP (CGU)</option>
+                <option value="SANCAO_GOVERNAMENTAL_SOCIO">⚖️ Sanção Restritiva Governamental (CEIS/CNEP/TCU)</option>
+                <option value="QSA_NOVO_SOCIO">➕ Entrada de Novo Sócio / Administrador no QSA</option>
+                <option value="QSA_SOCIO_SAINTE">🚪 Saída / Desligamento de Sócio do QSA</option>
+                <option value="QSA_ALTERACAO_CARGO">📋 Alteração de Qualificação ou Poder Societário</option>
+              </select>
+            </label>
+
+            <label style={{ display: 'block' }}>
+              <span style={rotulo}>CNPJ da Empresa *</span>
+              <input
+                style={input}
+                value={simulacao.cnpj}
+                onChange={(e) => setSimulacao((s) => ({ ...s, cnpj: e.target.value }))}
+                placeholder="53.338.003/0001-04"
+                required
+              />
+            </label>
+
+            <label style={{ display: 'block' }}>
+              <span style={rotulo}>Razão Social *</span>
+              <input
+                style={input}
+                value={simulacao.razaoSocial}
+                onChange={(e) => setSimulacao((s) => ({ ...s, razaoSocial: e.target.value }))}
+                placeholder="BANCOFE HOLDING S.A."
+                required
+              />
+            </label>
+
+            <label style={{ display: 'block' }}>
+              <span style={rotulo}>Nome do Sócio Envolvido *</span>
+              <input
+                style={input}
+                value={simulacao.nomeSocio}
+                onChange={(e) => setSimulacao((s) => ({ ...s, nomeSocio: e.target.value }))}
+                placeholder="Carlos Eduardo Mendes de Alencar"
+                required
+              />
+            </label>
+
+            <label style={{ display: 'block' }}>
+              <span style={rotulo}>Cargo / Qualificação</span>
+              <input
+                style={input}
+                value={simulacao.cargo}
+                onChange={(e) => setSimulacao((s) => ({ ...s, cargo: e.target.value }))}
+                placeholder="Diretor Vice-Presidente"
+              />
+            </label>
+
+            <label style={{ display: 'block' }}>
+              <span style={rotulo}>Severidade</span>
+              <select
+                style={input}
+                value={simulacao.severidade}
+                onChange={(e) => setSimulacao((s) => ({ ...s, severidade: e.target.value }))}
+              >
+                <option value="critico">Crítico (PEP / Sanção)</option>
+                <option value="alto">Alto (Administrador / Saída)</option>
+                <option value="medio">Médio</option>
+                <option value="informativo">Informativo</option>
+              </select>
+            </label>
+          </div>
+
+          <label style={{ display: 'block' }}>
+            <span style={rotulo}>Descrição Fática do Evento Regulatório</span>
+            <textarea
+              style={{ ...input, minHeight: 60 }}
+              value={simulacao.detalhes}
+              onChange={(e) => setSimulacao((s) => ({ ...s, detalhes: e.target.value }))}
+            />
+          </label>
+
+          <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end' }}>
+            <button type="submit" className="btn btn-primary" style={{ background: '#7C3AED', color: '#fff', border: 'none' }}>
+              ⚡ Disparar Alerta Simulado & Testar Notificação
+            </button>
+          </div>
+        </form>
+      )}
+    </div>
+  );
+}
+
 const ABAS = [
   ['resumo', 'Resumo e risco'],
   ['buscaAvancada', '🌐 Busca Avançada & Redes'],
+  ['alertasQsa', '🚨 Alertas & Monitoramento QSA/PEP'],
   ['identificacao', 'Identificação'],
   ['compliance', 'Compliance'],
   ['fiscal', 'Receita e fiscal'],
@@ -1047,6 +1562,9 @@ export default function ConsultaCpfPage() {
 
   const nivel = dossie ? NIVEL[dossie.nivelAlerta] || NIVEL.nenhum : null;
   const conteudo = useMemo(() => {
+    if (aba === 'alertasQsa') {
+      return <AbaAlertasQsa dossieAtual={dossie} aoAbrirDossie={abrirHistorico} />;
+    }
     if (!dossie) return null;
     if (aba === 'buscaAvancada') {
       return <AbaBuscaAvancada d={dossie} aoExecutar={executarBuscaAvancada} carregando={carregandoBusca} />;
@@ -1131,6 +1649,14 @@ export default function ConsultaCpfPage() {
             >
               {carregandoBusca ? 'Varrendo internet & redes...' : '🌐 Busca Avançada (OSINT & IA)'}
             </button>
+            <button
+              type="button"
+              className="btn btn-secondary btn-sm"
+              style={{ background: '#FEF2F2', color: '#B42318', border: '1px solid #F87171', fontWeight: 600 }}
+              onClick={() => setAba('alertasQsa')}
+            >
+              🚨 Alertas QSA/PEP
+            </button>
             <button type="button" className="btn btn-ghost btn-sm" onClick={() => window.print()}>Imprimir / PDF</button>
             <button type="button" className="btn btn-ghost btn-sm" onClick={exportar}>Exportar JSON</button>
           </div>
@@ -1138,12 +1664,18 @@ export default function ConsultaCpfPage() {
       )}
 
       <nav className="bf-abas" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', margin: '12px 0' }} aria-label="Seções da consulta">
-        {ABAS.filter(([id]) => dossie || id === 'historico').map(([id, nome]) => (
+        {ABAS.filter(([id]) => dossie || id === 'historico' || id === 'alertasQsa').map(([id, nome]) => (
           <button key={id} type="button" onClick={() => setAba(id)} className={`btn btn-sm ${aba === id ? 'btn-primary' : 'btn-ghost'}`}>{nome}</button>
         ))}
       </nav>
       <div style={{ ...card }}>
-        {aba === 'historico' || !dossie ? <AbaHistorico aoAbrir={abrirHistorico} /> : conteudo}
+        {aba === 'alertasQsa' ? (
+          <AbaAlertasQsa dossieAtual={dossie} aoAbrirDossie={abrirHistorico} />
+        ) : aba === 'historico' || !dossie ? (
+          <AbaHistorico aoAbrir={abrirHistorico} />
+        ) : (
+          conteudo
+        )}
       </div>
     </section>
   );

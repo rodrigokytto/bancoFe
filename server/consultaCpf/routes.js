@@ -1,19 +1,34 @@
 /**
- * Rotas do Módulo Único de Integrações (hub) e da Consulta CPF completa — ERP Bancofe.
+ * Rotas do Módulo Único de Integrações (hub) e da Consulta CPF/CNPJ completa — ERP Bancofe.
  *
- *   /api/admin/hub-integracoes/*   catálogo, status, teste de conexão, habilitação por unidade
- *   /api/admin/consulta-cpf/*      consulta, histórico e detalhe do dossiê
+ *   /api/admin/hub-integracoes/*       catálogo, status, teste de conexão, habilitação por unidade
+ *   /api/admin/consulta-cpf/*          consulta, histórico, busca avançada OSINT e detalhe do dossiê
+ *   /api/admin/consulta-cpf/monitoramento/*  vigilância contínua de QSA, inclusão de PEP e sanções
  *
  * Segredos jamais passam por aqui: o hub só informa se a variável de ambiente existe.
  * Os middlewares auth/requireStaff e a trilha de auditoria de mutações são aplicados em server.js.
  */
+
 import { Router } from 'express';
 import { CATEGORIAS, CATALOGO_POR_ID } from './catalogo.js';
 import {
   FINALIDADES, consultar, resumirDossie, listarCatalogo, testarIntegracao,
 } from './motor.js';
-import { mascararCpf } from './validadores.js';
+import { mascararCpf, limpar, formatarCnpj } from './validadores.js';
 import { executarBuscaAvancada } from './buscaAvancadaMotor.js';
+import {
+  garantirEstadoMonitoramento,
+  ativarMonitoramento,
+  desativarMonitoramento,
+  listarEmpresasMonitoradas,
+  listarAlertas,
+  despacharAlerta,
+  processarVarreduraCnpj,
+  simularEventoMonitoramento,
+  extrairSnapshotSocietario,
+  compararSnapshotsSocietarios,
+  registrarNotificacaoSino,
+} from './monitoramentoQsa.js';
 
 const RETENCAO_DIAS = Number(process.env.CONSULTA_CPF_RETENCAO_DIAS || 90);
 const MAX_HISTORICO = 1000;
@@ -33,6 +48,7 @@ export function createIntegracoesHubRouter({ db, save, audit, obterEmpresaId, pe
   };
 
   /* ─────────────────────────── HUB ─────────────────────────── */
+
   hub.get('/catalogo', (req, res) => {
     const empresaId = empresaDe(req);
     const cfg = cfgHub();
@@ -93,9 +109,9 @@ export function createIntegracoesHubRouter({ db, save, audit, obterEmpresaId, pe
     res.json({ empresaId, habilitadas: n });
   });
 
-  /* ─────────────────────── CONSULTA CPF ─────────────────────── */
+  /* ─────────────────────── CONSULTA CPF/CNPJ ─────────────────────── */
   cpf.use((req, res, next) => {
-    if (perfilDoUsuario(req.user) === 'profissional') return res.status(403).json({ error: 'perfil sem acesso à consulta de CPF', code: 'PROFILE_RESTRICTED' });
+    if (perfilDoUsuario(req.user) === 'profissional') return res.status(403).json({ error: 'perfil sem acesso à consulta de CPF/CNPJ', code: 'PROFILE_RESTRICTED' });
     next();
   });
 
@@ -118,12 +134,19 @@ export function createIntegracoesHubRouter({ db, save, audit, obterEmpresaId, pe
         empresaId,
       });
 
-      // Se fornecido dossieId, atualiza o histórico persistido
+      // Se fornecido dossieId, atualiza o histórico persistido e o cadastro permanente
       if (dossieId) {
         const d = db();
         const item = (d.consultasCpf || []).find((c) => c.id === dossieId);
         if (item) {
           item.buscaAvancada = resultado;
+          if (item.tipoDocumento === 'CNPJ' && item.cpf) {
+            d.cadastrosCnpj = d.cadastrosCnpj || {};
+            if (d.cadastrosCnpj[item.cpf]) {
+              d.cadastrosCnpj[item.cpf].buscaAvancada = resultado;
+              d.cadastrosCnpj[item.cpf].atualizadoEm = new Date().toISOString();
+            }
+          }
           save();
         }
       }
@@ -152,17 +175,88 @@ export function createIntegracoesHubRouter({ db, save, audit, obterEmpresaId, pe
       empresaId,
       usuario: req.user?.nome || null,
       cpf: undefined,
-      entrada: { ...dossie.entrada, cpf: mascararCpf(dossie.cpf), nomeMae: dossie.entrada.nomeMae ? '[informada]' : null },
+      entrada: { ...dossie.entrada, cpf: dossie.cpfMascarado, nomeMae: dossie.entrada?.nomeMae ? '[informada]' : null },
     };
     delete registro.cache;
+
     if (!d.consultasCpf.some((c) => c.id === registro.id)) {
       d.consultasCpf.push(registro);
       if (d.consultasCpf.length > MAX_HISTORICO) d.consultasCpf = d.consultasCpf.slice(-MAX_HISTORICO);
-      save();
     }
-    audit?.(req, 'consulta-cpf', `CPF ${dossie.cpfMascarado} · finalidade ${dossie.finalidade} · empresa ${empresaId} · cobertura ${dossie.cobertura.percentual}%`);
-    // Resposta ao operador: CPF completo apenas na resposta imediata
+
+    // Se for CNPJ, sincroniza permanentemente no cadastro e verifica monitoramento de QSA
+    const docLimpo = limpar(dossie.cpf || req.body?.cpf || '');
+    if (docLimpo.length === 14) {
+      d.cadastrosCnpj = d.cadastrosCnpj || {};
+      const cadastroExistente = d.cadastrosCnpj[docLimpo] || {};
+      const snapshotAnterior = cadastroExistente.ultimoSnapshot || null;
+
+      // Extrai empresa e sócios a partir das fontes
+      const fonteReceita = (dossie.fontes || []).find((f) => f.id === 'brasilapi-cnpj' || f.id === 'receita-cnpj');
+      const dadosEmpresa = fonteReceita?.dados?.empresas?.[0] || dossie.empresa || {
+        razaoSocial: dossie.nome,
+        cnpj: docLimpo,
+        socios: dossie.socios || [],
+        capitalSocial: dossie.capitalSocial,
+        situacao: dossie.situacao,
+      };
+
+      const snapshotNovo = extrairSnapshotSocietario(dadosEmpresa, dossie);
+
+      d.cadastrosCnpj[docLimpo] = {
+        cnpj: docLimpo,
+        cnpjFormatado: formatarCnpj(docLimpo),
+        razaoSocial: dossie.nome || dadosEmpresa.razaoSocial,
+        nomeFantasia: dadosEmpresa.nomeFantasia || null,
+        situacao: dadosEmpresa.situacao || 'ATIVA',
+        capitalSocial: dadosEmpresa.capitalSocial || null,
+        socios: snapshotNovo?.socios || [],
+        nivelAlerta: dossie.nivelAlerta,
+        ultimoDossieId: dossie.id,
+        ultimoSnapshot: snapshotNovo,
+        atualizadoEm: new Date().toISOString(),
+        consultadoPor: req.user?.nome || null,
+        empresaId,
+      };
+
+      // Se a empresa possui monitoramento ativo, compara snapshots e gera alertas
+      d.monitoramentoCnpj = d.monitoramentoCnpj || {};
+      if (d.monitoramentoCnpj[docLimpo]?.ativo && snapshotAnterior) {
+        const novosAlertas = compararSnapshotsSocietarios(snapshotAnterior, snapshotNovo, { empresaId });
+        for (const alt of novosAlertas) {
+          d.alertasMonitoramento = d.alertasMonitoramento || [];
+          d.alertasMonitoramento.unshift(alt);
+          registrarNotificacaoSino(d, alt);
+          d.monitoramentoCnpj[docLimpo].totalAlertasGerados = (d.monitoramentoCnpj[docLimpo].totalAlertasGerados || 0) + 1;
+        }
+        d.monitoramentoCnpj[docLimpo].ultimoSnapshot = snapshotNovo;
+        d.monitoramentoCnpj[docLimpo].ultimaVarredura = new Date().toISOString();
+        if (novosAlertas.length > 0) {
+          dossie.alertasMonitoramentoGerados = novosAlertas;
+        }
+      }
+    }
+
+    save();
+    audit?.(req, 'consulta-cpf', `${dossie.tipoDocumento} ${dossie.cpfMascarado} · finalidade ${dossie.finalidade} · empresa ${empresaId} · cobertura ${dossie.cobertura.percentual}%`);
     res.json(dossie);
+  });
+
+  // Alias para retrocompatibilidade: post('/consultar-cnpj') direciona para post('/consultar')
+  cpf.post('/consultar-cnpj', async (req, res) => {
+    req.body = { ...req.body, cpf: req.body?.cnpj || req.body?.cpf };
+    const empresaId = empresaDe(req);
+    const dossie = await consultar(req.body || {}, { empresaId, semCache: req.body?.atualizar === true });
+    if (dossie.erro) return res.status(400).json({ error: dossie.erros.join(' '), erros: dossie.erros });
+    res.json(dossie);
+  });
+
+  cpf.get('/cadastro-cnpj/:cnpj', (req, res) => {
+    const cnpj = limpar(req.params.cnpj || '');
+    const d = db();
+    const reg = (d.cadastrosCnpj || {})[cnpj];
+    if (!reg) return res.status(404).json({ error: 'Cadastro do CNPJ não localizado no sistema' });
+    res.json(reg);
   });
 
   cpf.get('/historico', (req, res) => {
@@ -171,6 +265,150 @@ export function createIntegracoesHubRouter({ db, save, audit, obterEmpresaId, pe
       .filter((c) => ehAdmin(req) && req.query.todas === '1' ? true : c.empresaId === empresaId)
       .slice(-100).reverse().map(resumirDossie);
     res.json({ consultas: lista, retencaoDias: RETENCAO_DIAS });
+  });
+
+  /* ────────────────── MONITORAMENTO AUTOMÁTICO QSA & RISCO ────────────────── */
+
+  cpf.get('/monitoramento/resumo', (req, res) => {
+    const d = garantirEstadoMonitoramento(db);
+    const empresas = Object.values(d.monitoramentoCnpj || {});
+    const alertas = d.alertasMonitoramento || [];
+    const pendentes = alertas.filter((a) => a.status === 'pendente');
+    const criticos = pendentes.filter((a) => a.severidade === 'critico');
+    const altos = pendentes.filter((a) => a.severidade === 'alto');
+    const totalSocios = empresas.reduce((acc, emp) => acc + (emp.ultimoSnapshot?.totalSocios || 0), 0);
+    const totalPep = empresas.reduce((acc, emp) => acc + (emp.ultimoSnapshot?.totalPep || 0), 0);
+    const varreduras = empresas.map((e) => e.ultimaVarredura).filter(Boolean);
+    const ultimaVarredura = varreduras.length ? varreduras.sort().reverse()[0] : null;
+
+    const payload = {
+      totalEmpresas: empresas.length,
+      empresasAtivas: empresas.filter((e) => e.ativo).length,
+      empresasMonitoradas: empresas.filter((e) => e.ativo).length,
+      totalSocios,
+      totalPep,
+      alertasPendentes: pendentes.length,
+      alertasCriticos: criticos.length,
+      alertasAltos: altos.length,
+      totalAlertas: alertas.length,
+      despachados: alertas.filter((a) => a.status === 'despachado' || a.status === 'resolvido').length,
+      porSeveridade: {
+        critico: criticos.length,
+        alto: altos.length,
+        medio: pendentes.filter((a) => a.severidade === 'medio').length,
+        informativo: pendentes.filter((a) => a.severidade === 'informativo').length,
+      },
+      ultimaVarredura,
+    };
+
+    res.json({
+      sucesso: true,
+      resumo: payload,
+      ...payload,
+    });
+  });
+
+  cpf.get('/monitoramento/empresas', (req, res) => {
+    const empresaId = empresaDe(req);
+    const lista = listarEmpresasMonitoradas(db, { empresaId: ehAdmin(req) ? null : empresaId });
+    res.json({ sucesso: true, empresas: lista, total: lista.length });
+  });
+
+  cpf.post('/monitoramento/empresas/:cnpj/ativar', (req, res) => {
+    const { frequencia = 'diario' } = req.body || {};
+    const empresaId = empresaDe(req);
+    const usuario = req.user?.nome || 'Operador Bancofe';
+    try {
+      const mon = ativarMonitoramento(db, req.params.cnpj, { frequencia, empresaId, usuario });
+      save();
+      audit?.(req, 'monitoramento-qsa', `ativou monitoramento do CNPJ ${mon.cnpjFormatado} (${frequencia})`);
+      res.json({ sucesso: true, monitoramento: mon });
+    } catch (e) {
+      res.status(400).json({ error: e.message });
+    }
+  });
+
+  cpf.post('/monitoramento/empresas/:cnpj/desativar', (req, res) => {
+    const usuario = req.user?.nome || 'Operador Bancofe';
+    const mon = desativarMonitoramento(db, req.params.cnpj, usuario);
+    if (!mon) return res.status(404).json({ error: 'empresa não encontrada no monitoramento' });
+    save();
+    audit?.(req, 'monitoramento-qsa', `desativou monitoramento do CNPJ ${mon.cnpjFormatado}`);
+    res.json({ sucesso: true, monitoramento: mon });
+  });
+
+  cpf.get('/monitoramento/alertas', (req, res) => {
+    const { status, severidade, categoria, cnpj, limit } = req.query;
+    const lista = listarAlertas(db, {
+      status: status || null,
+      severidade: severidade || null,
+      categoria: categoria || null,
+      cnpj: cnpj || null,
+      limit: limit ? Number(limit) : 100,
+    });
+    res.json({ sucesso: true, alertas: lista, total: lista.length });
+  });
+
+  cpf.post('/monitoramento/alertas/:id/despachar', (req, res) => {
+    const decisao = req.body?.decisao || req.body?.destino || 'compliance';
+    const observacao = req.body?.observacao || req.body?.notas || '';
+    const usuario = req.user?.nome || req.body?.despachadoPor || 'Operador Bancofe';
+    try {
+      const alerta = despacharAlerta(db, req.params.id, { decisao, observacao, usuario });
+      save();
+      audit?.(req, 'monitoramento-qsa', `despachou alerta ${alerta.id} como ${decisao}`);
+      res.json({ sucesso: true, alerta });
+    } catch (e) {
+      res.status(400).json({ error: e.message });
+    }
+  });
+
+  cpf.post('/monitoramento/executar-varredura', async (req, res) => {
+    const { cnpj } = req.body || {};
+    const d = garantirEstadoMonitoramento(db);
+    const alvos = cnpj
+      ? [limpar(cnpj)]
+      : Object.keys(d.monitoramentoCnpj).filter((c) => d.monitoramentoCnpj[c].ativo);
+
+    const resultados = [];
+    for (const c of alvos) {
+      try {
+        const r = await processarVarreduraCnpj(db, c, {
+          fnConsultarCnpj: async (doc) => consultar({ cpf: doc, finalidade: 'pld_kyc', consentimento: true }),
+          usuario: req.user?.nome || 'Varredura Manual',
+        });
+        resultados.push(r);
+      } catch (err) {
+        resultados.push({ cnpj: c, erro: err.message });
+      }
+    }
+    save();
+    audit?.(req, 'monitoramento-qsa', `executou varredura em ${alvos.length} empresa(s)`);
+    res.json({ sucesso: true, processados: resultados.length, resultados });
+  });
+
+  cpf.post('/monitoramento/simular-evento', (req, res) => {
+    const body = req.body || {};
+    const cnpj = body.cnpj;
+    const tipoEvento = body.tipoEvento || body.tipo;
+    const dados = body.dados || {
+      nomeSocio: body.nomeSocio,
+      cpfSocio: body.cpfSocio,
+      cargo: body.cargo,
+      detalhes: body.detalhes,
+      severidade: body.severidade,
+      razaoSocial: body.razaoSocial,
+    };
+    if (!cnpj || !tipoEvento) return res.status(400).json({ error: 'cnpj e tipoEvento são obrigatórios' });
+    const usuario = req.user?.nome || 'Auditoria Interna';
+    try {
+      const r = simularEventoMonitoramento(db, cnpj, { tipoEvento, dados, usuario });
+      save();
+      audit?.(req, 'monitoramento-qsa', `simulou evento ${tipoEvento} no CNPJ ${cnpj}`);
+      res.status(201).json({ sucesso: true, ...r });
+    } catch (e) {
+      res.status(400).json({ error: e.message });
+    }
   });
 
   cpf.get('/:id', (req, res) => {
