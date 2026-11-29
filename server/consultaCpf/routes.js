@@ -17,6 +17,11 @@ import {
 import { mascararCpf, limpar, formatarCnpj } from './validadores.js';
 import { executarBuscaAvancada } from './buscaAvancadaMotor.js';
 import {
+  PANORAMA_MAPA_EMPRESAS_BRASIL,
+  construirMapaCnpjsBrasil,
+  localizarCnpjParaMapa,
+} from './osintColetores.js';
+import {
   garantirEstadoMonitoramento,
   ativarMonitoramento,
   desativarMonitoramento,
@@ -473,6 +478,30 @@ export function createIntegracoesHubRouter({ db, save, audit, obterEmpresaId, pe
       res.json({ sucesso: true, mensagem: 'Alçada bloqueada preventivamente com sucesso.', bloqueio: bloq });
     } catch (e) {
       res.status(400).json({ sucesso: false, error: e.message });
+    }
+  });
+
+  /* ──────────────── MAPA DE CNPJS DO BRASIL (ATIVOS E INATIVOS) ─────────────── */
+
+  cpf.get('/mapa-cnpjs-brasil', (req, res) => {
+    res.json({
+      sucesso: true,
+      panoramaNacional: PANORAMA_MAPA_EMPRESAS_BRASIL,
+      timestamp: new Date().toISOString(),
+    });
+  });
+
+  cpf.post('/mapa-cnpjs-brasil/localizar-cnpj', async (req, res) => {
+    const { cnpj } = req.body || {};
+    if (!cnpj) return res.status(400).json({ sucesso: false, error: 'CNPJ é obrigatório para localização no mapa' });
+    try {
+      const resultado = await localizarCnpjParaMapa(cnpj);
+      if (!resultado.sucesso) {
+        return res.status(404).json(resultado);
+      }
+      res.json(resultado);
+    } catch (e) {
+      res.status(500).json({ sucesso: false, error: e.message });
     }
   });
 

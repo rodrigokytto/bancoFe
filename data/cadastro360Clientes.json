@@ -1,5 +1,605 @@
 [
   {
+    "id": "cli-360-mx2eb8xe",
+    "codigo": "BFE-360-0015",
+    "razaoSocial": "Tangará Distribuidora de Alimentos S.A.",
+    "nomeFantasia": "Tangará Alimentos",
+    "cnpjCpf": "34.112.990/0001-05",
+    "tipoPessoa": "PJ",
+    "statusCadastral": "homologado",
+    "empresaOrigemId": "zuma_agro",
+    "empresaOrigemNome": "BancoFe Agro & Safra MT",
+    "dadosCadastrais": {
+      "dataFundacao": "2020-01-01",
+      "porte": "MEDIO",
+      "regimeTributario": "Lucro Presumido",
+      "cnaePrincipal": {
+        "codigo": "46.23-1-09",
+        "descricao": "Comércio atacadista de alimentos"
+      },
+      "cnaesSecundarios": [],
+      "capitalSocial": 1000000,
+      "faturamentoAnualDeclarado": 5000000,
+      "endereco": {
+        "logradouro": "Av. Brasil",
+        "numero": "1000",
+        "bairro": "Centro",
+        "cidade": "Tangará da Serra",
+        "uf": "MT",
+        "cep": "78300-000"
+      },
+      "contatos": {
+        "nomeResponsavel": "Contato Financeiro",
+        "cargo": "Diretor Financeiro",
+        "email": "financeiro@empresa.com.br",
+        "telefone": "(65) 3326-1000",
+        "whatsapp": "(65) 99999-0000"
+      }
+    },
+    "contaGraficaBancoFe": {
+      "banco": "BancoFe S.A. (Código 799)",
+      "agencia": "0001",
+      "contaCorrente": "692334-1",
+      "chavePix": "34.112.990/0001-05",
+      "saldoConta": 0,
+      "limiteChequeEspecial": 50000,
+      "travaDomicilioBancario": {
+        "ativa": true,
+        "registradora": "CERC",
+        "status": "vigente",
+        "percentualRetencao": 100
+      }
+    },
+    "quadroSocietario": [
+      {
+        "id": "soc-1795990398962-1",
+        "nome": "Sócio Administrador",
+        "cpf": "000.000.000-00",
+        "cargo": "Sócio-Administrador",
+        "participacaoPercentual": 100,
+        "pep": false,
+        "beneficiarioFinalUBO": true,
+        "dataEntrada": "2020-01-01",
+        "documentosValidados": true
+      }
+    ],
+    "compliancePLD": {
+      "scoreCompliance": 96,
+      "nivelRisco": "baixo",
+      "ultimaVarredura": "2026-11-29T22:13:19.006Z",
+      "proximaRevisao": "2027-05-28T22:13:19.006Z",
+      "ofacSanctions": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:13:19.006Z"
+      },
+      "csnuOnu": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:13:19.006Z"
+      },
+      "ceafGov": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:13:19.006Z"
+      },
+      "cepim": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:13:19.006Z"
+      },
+      "trabalhoEscravoMte": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:13:19.006Z"
+      },
+      "ceisTcu": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:13:19.006Z"
+      },
+      "scrBacenConforme": true,
+      "pepIdentificado": false,
+      "observacoesCompliance": "Varredura automatizada 360° executada com sucesso em 29/11/2026. Nenhuma inconformidade regulatória detectada no Bacen/SIT/TCU."
+    },
+    "analiseFinanceira": {
+      "faturamentoUltimos12Meses": 5000000,
+      "ebitdaAnual": 1000000,
+      "margemEbitda": 20,
+      "lucroLiquido": 600000,
+      "ativoTotal": 6500000,
+      "patrimonioLiquido": 4200000,
+      "dividaLiquidaEbitda": 1.2,
+      "liquidezCorrente": 1.85,
+      "scoreBureau": 780,
+      "ratingCMN2682": "A",
+      "provisaoPddExigida": 0.5,
+      "dataUltimoBalanco": "2025-12-31",
+      "contadorResponsavel": {
+        "nome": "Contabilidade Central MT",
+        "crc": "MT-018245/O"
+      }
+    },
+    "limitesOperacionais": {
+      "limiteGlobalAprovado": 1000000,
+      "limiteUtilizadoTotal": 0,
+      "limiteDisponivelTotal": 1000000,
+      "sublimites": [
+        {
+          "produtoId": "lim_giro",
+          "produtoNome": "Capital de Giro (CCB)",
+          "limiteAprovado": 500000,
+          "limiteTomado": 0,
+          "limiteDisponivel": 500000,
+          "taxaPadraoMes": 1.35,
+          "status": "ativo"
+        },
+        {
+          "produtoId": "lim_recebiveis",
+          "produtoNome": "Desconto de Duplicatas & NF-e",
+          "limiteAprovado": 500000,
+          "limiteTomado": 0,
+          "limiteDisponivel": 500000,
+          "taxaPadraoMes": 1.15,
+          "status": "ativo"
+        }
+      ],
+      "dataAprovacaoAlcada": "2026-11-29T22:13:18.962Z",
+      "aprovadoPor": "Mesa de Crédito BancoFe",
+      "nivelAlcada": "Gerente de Risco",
+      "validadeLimite": "2027-11-29T22:13:18.962Z"
+    },
+    "garantiasColaterais": [],
+    "historicoOperacoes": [],
+    "percentualCompletudeCadastral": 8,
+    "criadoEm": "2026-11-29T22:13:18.962Z",
+    "atualizadoEm": "2026-11-29T22:13:19.006Z"
+  },
+  {
+    "id": "cli-360-mx2eadyg",
+    "codigo": "BFE-360-0014",
+    "razaoSocial": "Tangará Distribuidora de Alimentos S.A.",
+    "nomeFantasia": "Tangará Alimentos",
+    "cnpjCpf": "34.112.990/0001-05",
+    "tipoPessoa": "PJ",
+    "statusCadastral": "homologado",
+    "empresaOrigemId": "zuma_agro",
+    "empresaOrigemNome": "BancoFe Agro & Safra MT",
+    "dadosCadastrais": {
+      "dataFundacao": "2020-01-01",
+      "porte": "MEDIO",
+      "regimeTributario": "Lucro Presumido",
+      "cnaePrincipal": {
+        "codigo": "46.23-1-09",
+        "descricao": "Comércio atacadista de alimentos"
+      },
+      "cnaesSecundarios": [],
+      "capitalSocial": 1000000,
+      "faturamentoAnualDeclarado": 5000000,
+      "endereco": {
+        "logradouro": "Av. Brasil",
+        "numero": "1000",
+        "bairro": "Centro",
+        "cidade": "Tangará da Serra",
+        "uf": "MT",
+        "cep": "78300-000"
+      },
+      "contatos": {
+        "nomeResponsavel": "Contato Financeiro",
+        "cargo": "Diretor Financeiro",
+        "email": "financeiro@empresa.com.br",
+        "telefone": "(65) 3326-1000",
+        "whatsapp": "(65) 99999-0000"
+      }
+    },
+    "contaGraficaBancoFe": {
+      "banco": "BancoFe S.A. (Código 799)",
+      "agencia": "0001",
+      "contaCorrente": "816897-1",
+      "chavePix": "34.112.990/0001-05",
+      "saldoConta": 0,
+      "limiteChequeEspecial": 50000,
+      "travaDomicilioBancario": {
+        "ativa": true,
+        "registradora": "CERC",
+        "status": "vigente",
+        "percentualRetencao": 100
+      }
+    },
+    "quadroSocietario": [
+      {
+        "id": "soc-1795990358824-1",
+        "nome": "Sócio Administrador",
+        "cpf": "000.000.000-00",
+        "cargo": "Sócio-Administrador",
+        "participacaoPercentual": 100,
+        "pep": false,
+        "beneficiarioFinalUBO": true,
+        "dataEntrada": "2020-01-01",
+        "documentosValidados": true
+      }
+    ],
+    "compliancePLD": {
+      "scoreCompliance": 96,
+      "nivelRisco": "baixo",
+      "ultimaVarredura": "2026-11-29T22:12:38.868Z",
+      "proximaRevisao": "2027-05-28T22:12:38.868Z",
+      "ofacSanctions": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:12:38.868Z"
+      },
+      "csnuOnu": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:12:38.868Z"
+      },
+      "ceafGov": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:12:38.868Z"
+      },
+      "cepim": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:12:38.868Z"
+      },
+      "trabalhoEscravoMte": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:12:38.868Z"
+      },
+      "ceisTcu": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:12:38.868Z"
+      },
+      "scrBacenConforme": true,
+      "pepIdentificado": false,
+      "observacoesCompliance": "Varredura automatizada 360° executada com sucesso em 29/11/2026. Nenhuma inconformidade regulatória detectada no Bacen/SIT/TCU."
+    },
+    "analiseFinanceira": {
+      "faturamentoUltimos12Meses": 5000000,
+      "ebitdaAnual": 1000000,
+      "margemEbitda": 20,
+      "lucroLiquido": 600000,
+      "ativoTotal": 6500000,
+      "patrimonioLiquido": 4200000,
+      "dividaLiquidaEbitda": 1.2,
+      "liquidezCorrente": 1.85,
+      "scoreBureau": 780,
+      "ratingCMN2682": "A",
+      "provisaoPddExigida": 0.5,
+      "dataUltimoBalanco": "2025-12-31",
+      "contadorResponsavel": {
+        "nome": "Contabilidade Central MT",
+        "crc": "MT-018245/O"
+      }
+    },
+    "limitesOperacionais": {
+      "limiteGlobalAprovado": 1000000,
+      "limiteUtilizadoTotal": 0,
+      "limiteDisponivelTotal": 1000000,
+      "sublimites": [
+        {
+          "produtoId": "lim_giro",
+          "produtoNome": "Capital de Giro (CCB)",
+          "limiteAprovado": 500000,
+          "limiteTomado": 0,
+          "limiteDisponivel": 500000,
+          "taxaPadraoMes": 1.35,
+          "status": "ativo"
+        },
+        {
+          "produtoId": "lim_recebiveis",
+          "produtoNome": "Desconto de Duplicatas & NF-e",
+          "limiteAprovado": 500000,
+          "limiteTomado": 0,
+          "limiteDisponivel": 500000,
+          "taxaPadraoMes": 1.15,
+          "status": "ativo"
+        }
+      ],
+      "dataAprovacaoAlcada": "2026-11-29T22:12:38.824Z",
+      "aprovadoPor": "Mesa de Crédito BancoFe",
+      "nivelAlcada": "Gerente de Risco",
+      "validadeLimite": "2027-11-29T22:12:38.824Z"
+    },
+    "garantiasColaterais": [],
+    "historicoOperacoes": [],
+    "percentualCompletudeCadastral": 8,
+    "criadoEm": "2026-11-29T22:12:38.824Z",
+    "atualizadoEm": "2026-11-29T22:12:38.868Z"
+  },
+  {
+    "id": "cli-360-mx2e54gw",
+    "codigo": "BFE-360-0013",
+    "razaoSocial": "Tangará Distribuidora de Alimentos S.A.",
+    "nomeFantasia": "Tangará Alimentos",
+    "cnpjCpf": "34.112.990/0001-05",
+    "tipoPessoa": "PJ",
+    "statusCadastral": "homologado",
+    "empresaOrigemId": "zuma_agro",
+    "empresaOrigemNome": "BancoFe Agro & Safra MT",
+    "dadosCadastrais": {
+      "dataFundacao": "2020-01-01",
+      "porte": "MEDIO",
+      "regimeTributario": "Lucro Presumido",
+      "cnaePrincipal": {
+        "codigo": "46.23-1-09",
+        "descricao": "Comércio atacadista de alimentos"
+      },
+      "cnaesSecundarios": [],
+      "capitalSocial": 1000000,
+      "faturamentoAnualDeclarado": 5000000,
+      "endereco": {
+        "logradouro": "Av. Brasil",
+        "numero": "1000",
+        "bairro": "Centro",
+        "cidade": "Tangará da Serra",
+        "uf": "MT",
+        "cep": "78300-000"
+      },
+      "contatos": {
+        "nomeResponsavel": "Contato Financeiro",
+        "cargo": "Diretor Financeiro",
+        "email": "financeiro@empresa.com.br",
+        "telefone": "(65) 3326-1000",
+        "whatsapp": "(65) 99999-0000"
+      }
+    },
+    "contaGraficaBancoFe": {
+      "banco": "BancoFe S.A. (Código 799)",
+      "agencia": "0001",
+      "contaCorrente": "824886-1",
+      "chavePix": "34.112.990/0001-05",
+      "saldoConta": 0,
+      "limiteChequeEspecial": 50000,
+      "travaDomicilioBancario": {
+        "ativa": true,
+        "registradora": "CERC",
+        "status": "vigente",
+        "percentualRetencao": 100
+      }
+    },
+    "quadroSocietario": [
+      {
+        "id": "soc-1795990113248-1",
+        "nome": "Sócio Administrador",
+        "cpf": "000.000.000-00",
+        "cargo": "Sócio-Administrador",
+        "participacaoPercentual": 100,
+        "pep": false,
+        "beneficiarioFinalUBO": true,
+        "dataEntrada": "2020-01-01",
+        "documentosValidados": true
+      }
+    ],
+    "compliancePLD": {
+      "scoreCompliance": 96,
+      "nivelRisco": "baixo",
+      "ultimaVarredura": "2026-11-29T22:08:33.293Z",
+      "proximaRevisao": "2027-05-28T22:08:33.293Z",
+      "ofacSanctions": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:08:33.293Z"
+      },
+      "csnuOnu": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:08:33.293Z"
+      },
+      "ceafGov": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:08:33.293Z"
+      },
+      "cepim": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:08:33.293Z"
+      },
+      "trabalhoEscravoMte": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:08:33.293Z"
+      },
+      "ceisTcu": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:08:33.293Z"
+      },
+      "scrBacenConforme": true,
+      "pepIdentificado": false,
+      "observacoesCompliance": "Varredura automatizada 360° executada com sucesso em 29/11/2026. Nenhuma inconformidade regulatória detectada no Bacen/SIT/TCU."
+    },
+    "analiseFinanceira": {
+      "faturamentoUltimos12Meses": 5000000,
+      "ebitdaAnual": 1000000,
+      "margemEbitda": 20,
+      "lucroLiquido": 600000,
+      "ativoTotal": 6500000,
+      "patrimonioLiquido": 4200000,
+      "dividaLiquidaEbitda": 1.2,
+      "liquidezCorrente": 1.85,
+      "scoreBureau": 780,
+      "ratingCMN2682": "A",
+      "provisaoPddExigida": 0.5,
+      "dataUltimoBalanco": "2025-12-31",
+      "contadorResponsavel": {
+        "nome": "Contabilidade Central MT",
+        "crc": "MT-018245/O"
+      }
+    },
+    "limitesOperacionais": {
+      "limiteGlobalAprovado": 1000000,
+      "limiteUtilizadoTotal": 0,
+      "limiteDisponivelTotal": 1000000,
+      "sublimites": [
+        {
+          "produtoId": "lim_giro",
+          "produtoNome": "Capital de Giro (CCB)",
+          "limiteAprovado": 500000,
+          "limiteTomado": 0,
+          "limiteDisponivel": 500000,
+          "taxaPadraoMes": 1.35,
+          "status": "ativo"
+        },
+        {
+          "produtoId": "lim_recebiveis",
+          "produtoNome": "Desconto de Duplicatas & NF-e",
+          "limiteAprovado": 500000,
+          "limiteTomado": 0,
+          "limiteDisponivel": 500000,
+          "taxaPadraoMes": 1.15,
+          "status": "ativo"
+        }
+      ],
+      "dataAprovacaoAlcada": "2026-11-29T22:08:33.248Z",
+      "aprovadoPor": "Mesa de Crédito BancoFe",
+      "nivelAlcada": "Gerente de Risco",
+      "validadeLimite": "2027-11-29T22:08:33.248Z"
+    },
+    "garantiasColaterais": [],
+    "historicoOperacoes": [],
+    "percentualCompletudeCadastral": 8,
+    "criadoEm": "2026-11-29T22:08:33.248Z",
+    "atualizadoEm": "2026-11-29T22:08:33.293Z"
+  },
+  {
+    "id": "cli-360-mx2dxpcb",
+    "codigo": "BFE-360-0012",
+    "razaoSocial": "Tangará Distribuidora de Alimentos S.A.",
+    "nomeFantasia": "Tangará Alimentos",
+    "cnpjCpf": "34.112.990/0001-05",
+    "tipoPessoa": "PJ",
+    "statusCadastral": "homologado",
+    "empresaOrigemId": "zuma_agro",
+    "empresaOrigemNome": "BancoFe Agro & Safra MT",
+    "dadosCadastrais": {
+      "dataFundacao": "2020-01-01",
+      "porte": "MEDIO",
+      "regimeTributario": "Lucro Presumido",
+      "cnaePrincipal": {
+        "codigo": "46.23-1-09",
+        "descricao": "Comércio atacadista de alimentos"
+      },
+      "cnaesSecundarios": [],
+      "capitalSocial": 1000000,
+      "faturamentoAnualDeclarado": 5000000,
+      "endereco": {
+        "logradouro": "Av. Brasil",
+        "numero": "1000",
+        "bairro": "Centro",
+        "cidade": "Tangará da Serra",
+        "uf": "MT",
+        "cep": "78300-000"
+      },
+      "contatos": {
+        "nomeResponsavel": "Contato Financeiro",
+        "cargo": "Diretor Financeiro",
+        "email": "financeiro@empresa.com.br",
+        "telefone": "(65) 3326-1000",
+        "whatsapp": "(65) 99999-0000"
+      }
+    },
+    "contaGraficaBancoFe": {
+      "banco": "BancoFe S.A. (Código 799)",
+      "agencia": "0001",
+      "contaCorrente": "346922-1",
+      "chavePix": "34.112.990/0001-05",
+      "saldoConta": 0,
+      "limiteChequeEspecial": 50000,
+      "travaDomicilioBancario": {
+        "ativa": true,
+        "registradora": "CERC",
+        "status": "vigente",
+        "percentualRetencao": 100
+      }
+    },
+    "quadroSocietario": [
+      {
+        "id": "soc-1795989767052-1",
+        "nome": "Sócio Administrador",
+        "cpf": "000.000.000-00",
+        "cargo": "Sócio-Administrador",
+        "participacaoPercentual": 100,
+        "pep": false,
+        "beneficiarioFinalUBO": true,
+        "dataEntrada": "2020-01-01",
+        "documentosValidados": true
+      }
+    ],
+    "compliancePLD": {
+      "scoreCompliance": 96,
+      "nivelRisco": "baixo",
+      "ultimaVarredura": "2026-11-29T22:02:47.105Z",
+      "proximaRevisao": "2027-05-28T22:02:47.105Z",
+      "ofacSanctions": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:02:47.105Z"
+      },
+      "csnuOnu": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:02:47.105Z"
+      },
+      "ceafGov": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:02:47.105Z"
+      },
+      "cepim": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:02:47.105Z"
+      },
+      "trabalhoEscravoMte": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:02:47.105Z"
+      },
+      "ceisTcu": {
+        "status": "nada_consta",
+        "dataConsulta": "2026-11-29T22:02:47.105Z"
+      },
+      "scrBacenConforme": true,
+      "pepIdentificado": false,
+      "observacoesCompliance": "Varredura automatizada 360° executada com sucesso em 29/11/2026. Nenhuma inconformidade regulatória detectada no Bacen/SIT/TCU."
+    },
+    "analiseFinanceira": {
+      "faturamentoUltimos12Meses": 5000000,
+      "ebitdaAnual": 1000000,
+      "margemEbitda": 20,
+      "lucroLiquido": 600000,
+      "ativoTotal": 6500000,
+      "patrimonioLiquido": 4200000,
+      "dividaLiquidaEbitda": 1.2,
+      "liquidezCorrente": 1.85,
+      "scoreBureau": 780,
+      "ratingCMN2682": "A",
+      "provisaoPddExigida": 0.5,
+      "dataUltimoBalanco": "2025-12-31",
+      "contadorResponsavel": {
+        "nome": "Contabilidade Central MT",
+        "crc": "MT-018245/O"
+      }
+    },
+    "limitesOperacionais": {
+      "limiteGlobalAprovado": 1000000,
+      "limiteUtilizadoTotal": 0,
+      "limiteDisponivelTotal": 1000000,
+      "sublimites": [
+        {
+          "produtoId": "lim_giro",
+          "produtoNome": "Capital de Giro (CCB)",
+          "limiteAprovado": 500000,
+          "limiteTomado": 0,
+          "limiteDisponivel": 500000,
+          "taxaPadraoMes": 1.35,
+          "status": "ativo"
+        },
+        {
+          "produtoId": "lim_recebiveis",
+          "produtoNome": "Desconto de Duplicatas & NF-e",
+          "limiteAprovado": 500000,
+          "limiteTomado": 0,
+          "limiteDisponivel": 500000,
+          "taxaPadraoMes": 1.15,
+          "status": "ativo"
+        }
+      ],
+      "dataAprovacaoAlcada": "2026-11-29T22:02:47.051Z",
+      "aprovadoPor": "Mesa de Crédito BancoFe",
+      "nivelAlcada": "Gerente de Risco",
+      "validadeLimite": "2027-11-29T22:02:47.052Z"
+    },
+    "garantiasColaterais": [],
+    "historicoOperacoes": [],
+    "percentualCompletudeCadastral": 8,
+    "criadoEm": "2026-11-29T22:02:47.051Z",
+    "atualizadoEm": "2026-11-29T22:02:47.105Z"
+  },
+  {
     "id": "cli-360-mwxz29ct",
     "codigo": "BFE-360-0011",
     "razaoSocial": "Tangará Distribuidora de Alimentos S.A.",

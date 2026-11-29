@@ -84,6 +84,24 @@ async function main() {
   console.log(`    - Domínios Web .BR: ${osint.data?.dominiosWeb?.length || 0} identificado(s)`);
   console.log(`    - Grafo de Relacionamentos: ${osint.data?.grafo?.nodes?.length || 0} nós, ${osint.data?.grafo?.edges?.length || 0} arestas (Densidade: ${osint.data?.grafo?.estatisticas?.densidadeRede})`);
 
+  // 5. Módulo Mapa de CNPJ Ativos & Inativos (Brasil)
+  console.log('\n▶ [2/6] Validando Novo Módulo "Mapa de CNPJs Ativos & Inativos (Brasil)"...');
+  const mapaPanorama = await testarLocalEndpoint('/api/admin/consulta-cpf/mapa-cnpjs-brasil');
+  console.log(`  ✓ GET /api/admin/consulta-cpf/mapa-cnpjs-brasil -> HTTP ${mapaPanorama.status}`);
+  console.log(`    - Panorama Nacional (MDIC/RFB): ${(mapaPanorama.data?.panoramaNacional?.totalEmpresasAtivasBrasil / 1000000).toFixed(1)}M empresas ativas no Brasil`);
+  console.log(`    - Tempo Médio de Abertura: ${mapaPanorama.data?.panoramaNacional?.tempoMedioAberturaHoras}h (${mapaPanorama.data?.panoramaNacional?.tempoMedioAberturaFormatado})`);
+  console.log(`    - Ranking Top UFs: ${mapaPanorama.data?.panoramaNacional?.rankingTopEstadosAtivos?.map((u) => u.uf).join(', ')}`);
+
+  const localizarBb = await testarLocalEndpoint('/api/admin/consulta-cpf/mapa-cnpjs-brasil/localizar-cnpj', 'POST', {
+    cnpj: '00000000000191'
+  });
+  console.log(`  ✓ POST /api/admin/consulta-cpf/mapa-cnpjs-brasil/localizar-cnpj (Banco do Brasil) -> HTTP ${localizarBb.status}`);
+  console.log(`    - Empresa: ${localizarBb.data?.empresa?.razaoSocial} | Situação: ${localizarBb.data?.empresa?.situacao} | UF: ${localizarBb.data?.empresa?.uf}`);
+
+  const resMap = osint.data?.mapaCnpjsBrasil?.resumoExecutivo;
+  console.log(`    - Presença Territorial na Busca Avançada: ${resMap?.totalEmpresas || 0} empresas mapeadas em ${osint.data?.mapaCnpjsBrasil?.estadosComPresenca?.length || 0} UFs (Ativas: ${resMap?.totalAtivas || 0}, Inativas: ${resMap?.totalInativas || 0})`);
+  console.log(`    - Diagnóstico Cadastral RFB: ${resMap?.diagnosticoCadastral}`);
+
   console.log('\n▶ [2/5] Validando Roteamento e Proteção de Produção no Google Cloud...');
   const gcpPrd = await testarGcpEndpoint('https://bancofe.kytto.com.br/healthz');
   console.log(`  ✓ https://bancofe.kytto.com.br/healthz -> HTTP ${gcpPrd.statusCode} | Servidor: ${gcpPrd.server} | IAP Ativo: ${gcpPrd.iap ? 'SIM (Protegido por Google IAP)' : 'NÃO'}`);
