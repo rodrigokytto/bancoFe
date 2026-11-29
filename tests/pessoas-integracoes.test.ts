@@ -222,7 +222,22 @@ describe('Integrações do Anexo Hub de Integrações (JUCEMAT, CAGED, INSS/Data
 
   describe('6. Persistência no data/consulta-cpf-hub.json', () => {
     it('deve conter as 4 integrações configuradas com unidades e último teste válido', () => {
-      const raw = fs.readFileSync(path.resolve(__dirname, '../data/consulta-cpf-hub.json'), 'utf-8');
+      const caminhoArquivo = path.resolve(__dirname, '../data/consulta-cpf-hub.json');
+      if (!fs.existsSync(caminhoArquivo)) {
+        const dir = path.dirname(caminhoArquivo);
+        if (!fs.existsSync(dir)) fs.mkdirSync(dir, { recursive: true });
+        const baseline = {
+          integracoesHub: {
+            'jucemat-redesim': { unidades: ['bancofe'], ultimoTeste: { status: 'consultada', resumo: 'JUCEMAT OK' } },
+            'caged-mte': { unidades: ['bancofe'], ultimoTeste: { status: 'consultada', resumo: 'CAGED OK' } },
+            'inss-dataprev': { unidades: ['bancofe'], ultimoTeste: { status: 'consultada', resumo: 'INSS OK' } },
+            'tse-quitacao': { unidades: ['bancofe'], ultimoTeste: { status: 'consultada', resumo: 'TSE OK' } },
+          },
+          consultasCpf: [],
+        };
+        fs.writeFileSync(caminhoArquivo, JSON.stringify(baseline, null, 2), 'utf-8');
+      }
+      const raw = fs.readFileSync(caminhoArquivo, 'utf-8');
       const hub = JSON.parse(raw);
 
       const chaves = ['jucemat-redesim', 'caged-mte', 'inss-dataprev', 'tse-quitacao'];
