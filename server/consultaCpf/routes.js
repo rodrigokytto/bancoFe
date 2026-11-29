@@ -28,6 +28,10 @@ import {
   extrairSnapshotSocietario,
   compararSnapshotsSocietarios,
   registrarNotificacaoSino,
+  acionarBloqueioPreventivoAlcada,
+  aprovarOverrideAlcadaAdmin,
+  listarBloqueiosAlcada,
+  obterStatusAlcada,
 } from './monitoramentoQsa.js';
 
 const RETENCAO_DIAS = Number(process.env.CONSULTA_CPF_RETENCAO_DIAS || 90);
@@ -408,6 +412,67 @@ export function createIntegracoesHubRouter({ db, save, audit, obterEmpresaId, pe
       res.status(201).json({ sucesso: true, ...r });
     } catch (e) {
       res.status(400).json({ error: e.message });
+    }
+  });
+
+  /* ────────────────── BLOQUEIO PREVENTIVO E OVERRIDE DE ALÇADA DE CRÉDITO ────────────────── */
+
+  cpf.get('/monitoramento/alcada-credito/bloqueios', (_req, res) => {
+    const lista = listarBloqueiosAlcada(db);
+    res.json({ sucesso: true, total: lista.length, bloqueios: lista });
+  });
+
+  cpf.get('/monitoramento/alcada-credito/status/:cnpj', (req, res) => {
+    const status = obterStatusAlcada(db, req.params.cnpj);
+    res.json({ sucesso: true, ...status });
+  });
+
+  cpf.post('/monitoramento/alcada-credito/aprovar-override', (req, res) => {
+    // Validação formal de perfil: somente Administrador pode liberar alçada bloqueada por sanção
+    const perfil = req.user?.perfil || (req.user?.isAdmin ? 'admin' : 'usuario');
+    if (!ehAdmin(req) && perfil !== 'admin') {
+      return res.status(403).json({
+        sucesso: false,
+        error: 'Acesso restrito: somente Administradores possuem alçada para aprovar override de sanção governamental.',
+      });
+    }
+
+    const { cnpj, justificativa, limiteRestabelecido, condicoes } = req.body || {};
+    if (!cnpj) return res.status(400).json({ sucesso: false, error: 'CNPJ é obrigatório' });
+    if (!justificativa || justificativa.trim().length < 15) {
+      return res.status(400).json({
+        sucesso: false,
+        error: 'Justificativa formal do Administrador é obrigatória e deve conter fundamentação detalhada (mínimo 15 caracteres).',
+      });
+    }
+
+    const adminNome = req.user?.nome || 'Rodrigo Gonçalves (Administrador)';
+    try {
+      const bloq = aprovarOverrideAlcadaAdmin(db, cnpj, {
+        adminNome,
+        justificativa,
+        limiteRestabelecido,
+        condicoes: condicoes || ['Exigência de garantia fidejussória adicional', 'Acompanhamento pelo Comitê de Risco'],
+      });
+      save();
+      audit?.(req, 'alcada-credito-override', `Administrador ${adminNome} aprovou override de alçada para o CNPJ ${bloq.cnpjFormatado}. Justificativa: ${justificativa}`);
+      res.json({ sucesso: true, mensagem: 'Alçada desbloqueada com sucesso pelo Administrador.', bloqueio: bloq });
+    } catch (e) {
+      res.status(400).json({ sucesso: false, error: e.message });
+    }
+  });
+
+  cpf.post('/monitoramento/alcada-credito/bloquear-preventivo', (req, res) => {
+    const { cnpj, alerta, motivo } = req.body || {};
+    if (!cnpj) return res.status(400).json({ sucesso: false, error: 'CNPJ é obrigatório' });
+    const autor = req.user?.nome || 'Mesa de Compliance BancoFé';
+    try {
+      const bloq = acionarBloqueioPreventivoAlcada(db, cnpj, alerta || { descricao: motivo || 'Bloqueio preventivo manual' }, { autor });
+      save();
+      audit?.(req, 'alcada-credito-bloqueio', `Alçada de crédito do CNPJ ${bloq.cnpjFormatado} bloqueada preventivamente.`);
+      res.json({ sucesso: true, mensagem: 'Alçada bloqueada preventivamente com sucesso.', bloqueio: bloq });
+    } catch (e) {
+      res.status(400).json({ sucesso: false, error: e.message });
     }
   });
 

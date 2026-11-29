@@ -15,7 +15,9 @@ export type StatusPropostaMesa =
   | "COMITE_RISCO"
   | "RECUSADO"
   | "FORMALIZADO_CCB"
-  | "LIQUIDADO";
+  | "LIQUIDADO"
+  | "BLOQUEADO_PREVENTIVO_SANCAO"
+  | "APROVADO_OVERRIDE_ADMIN";
 
 export interface PropostaMesaCredito {
   id: string;
@@ -54,6 +56,24 @@ export interface PropostaMesaCredito {
     descricao: string;
     valorEstimado: number;
   }>;
+  bloqueioPreventivoSancao?: {
+    bloqueado: boolean;
+    dataBloqueio: string;
+    motivo: string;
+    fonteSancao: string;
+    orgaoSancionador?: string;
+    descricaoSancao: string;
+    bloqueadoPor: string;
+    overrideAdmin?: {
+      aprovado: boolean;
+      aprovadoPor: string;
+      dataAprovacao: string;
+      justificativa: string;
+      limiteRestabelecido: number;
+      condicoes?: string[];
+      hashAuditoria?: string;
+    };
+  };
   deliberacoes: Array<{
     data: string;
     autor: string;
@@ -519,6 +539,8 @@ export class ServicoMesaCredito {
       RECUSADO: "Recusado pela Política",
       FORMALIZADO_CCB: "CCB Digital Emitida",
       LIQUIDADO: "Liquidado em Conta",
+      BLOQUEADO_PREVENTIVO_SANCAO: "⛔ Alçada Bloqueada (Sanção Governamental)",
+      APROVADO_OVERRIDE_ADMIN: "🛡️ Aprovado por Override de Admin",
     };
     return mapa[status] || status;
   }
@@ -570,6 +592,18 @@ export class ServicoMesaCredito {
       throw new Error(`Proposta com ID ${params.id} não encontrada na Mesa de Crédito.`);
     }
 
+    // Trava de Alçada: se a proposta estiver bloqueada por sanção governamental,
+    // deliberação normal ou emissão de CCB é rejeitada, exceto recusa ou override de admin.
+    if (
+      proposta.status === "BLOQUEADO_PREVENTIVO_SANCAO" &&
+      params.novoStatus !== "RECUSADO" &&
+      params.novoStatus !== "APROVADO_OVERRIDE_ADMIN"
+    ) {
+      throw new Error(
+        `A proposta ${proposta.codigoProtocolo} possui BLOQUEIO PREVENTIVO DE ALÇADA por sanção governamental ativa (CEIS/CNEP/TCU). Concessão ordinária suspensa. Requer aprovação excepcional de Administrador com justificativa formal registrada.`
+      );
+    }
+
     proposta.status = params.novoStatus;
     proposta.statusLabel = this.obterLabelStatus(params.novoStatus);
     proposta.dataAtualizacao = new Date().toISOString();
@@ -615,12 +649,120 @@ export class ServicoMesaCredito {
   }
 
   public emitirCcbDigital(id: string, operadorNome?: string): PropostaMesaCredito {
+    const proposta = this.propostas.get(id);
+    if (proposta && proposta.status === "BLOQUEADO_PREVENTIVO_SANCAO") {
+      throw new Error(
+        `Emissão de CCB cancelada: a proposta ${proposta.codigoProtocolo} está com alçada bloqueada preventivamente por sanção governamental ativa.`
+      );
+    }
     return this.deliberarProposta({
       id,
       novoStatus: "FORMALIZADO_CCB",
       parecerOperador: "Cédula de Crédito Bancário (CCB Digital) emitida eletronicamente com registro SHA-256 e assinatura digital qualificada.",
       operadorNome: operadorNome || "Diretoria de Crédito BancoFé",
     });
+  }
+
+  public bloquearPropostasPorCpfCnpj(
+    documento: string,
+    sancaoInfo: {
+      fonte: string;
+      orgaoSancionador?: string;
+      descricao: string;
+      processo?: string;
+    }
+  ): PropostaMesaCredito[] {
+    const limpo = documento.replace(/\D/g, "");
+    const propostasAfetadas: PropostaMesaCredito[] = [];
+
+    for (const proposta of this.propostas.values()) {
+      const docProposta = proposta.clienteDocumento.replace(/\D/g, "");
+      if (docProposta === limpo && proposta.status !== "LIQUIDADO" && proposta.status !== "RECUSADO") {
+        proposta.status = "BLOQUEADO_PREVENTIVO_SANCAO";
+        proposta.statusLabel = this.obterLabelStatus("BLOQUEADO_PREVENTIVO_SANCAO");
+        proposta.bloqueioPreventivoSancao = {
+          bloqueado: true,
+          dataBloqueio: new Date().toISOString(),
+          motivo: `Sanção Governamental Ativa Detectada: ${sancaoInfo.fonte} (${sancaoInfo.descricao})`,
+          fonteSancao: sancaoInfo.fonte,
+          orgaoSancionador: sancaoInfo.orgaoSancionador,
+          descricaoSancao: sancaoInfo.descricao,
+          bloqueadoPor: "Motor de Compliance e Sanções Governamentais BancoFé",
+        };
+        proposta.deliberacoes.unshift({
+          data: new Date().toISOString(),
+          autor: "Compliance & Monitoramento Regulatório BancoFé",
+          acao: "BLOQUEADO_PREVENTIVO_SANCAO",
+          parecer: `Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (${sancaoInfo.fonte} - ${sancaoInfo.descricao}). Deliberação e emissão de CCB congeladas cautelarmente.`,
+        });
+        propostasAfetadas.push(proposta);
+      }
+    }
+
+    if (propostasAfetadas.length > 0) {
+      this.persistir();
+    }
+    return propostasAfetadas;
+  }
+
+  public aprovarOverrideAdmin(params: {
+    id: string;
+    adminNome: string;
+    justificativa: string;
+    novoValorAprovado?: number;
+    condicoes?: string[];
+  }): PropostaMesaCredito {
+    const proposta = this.propostas.get(params.id);
+    if (!proposta) {
+      throw new Error(`Proposta com ID ${params.id} não encontrada na Mesa de Crédito.`);
+    }
+
+    if (!params.justificativa || params.justificativa.trim().length < 15) {
+      throw new Error(
+        "Justificativa formal do Administrador é obrigatória e deve conter fundamentação detalhada (mínimo 15 caracteres)."
+      );
+    }
+
+    const agora = new Date().toISOString();
+    const hashAuditoria = createHash("sha256")
+      .update(`OVERRIDE_MESA_${proposta.id}_${params.adminNome}_${agora}_${params.justificativa}`)
+      .digest("hex");
+
+    proposta.status = "APROVADO_OVERRIDE_ADMIN";
+    proposta.statusLabel = this.obterLabelStatus("APROVADO_OVERRIDE_ADMIN");
+    proposta.dataAtualizacao = agora;
+
+    if (params.novoValorAprovado !== undefined) {
+      proposta.valorAprovado = params.novoValorAprovado;
+    }
+
+    proposta.bloqueioPreventivoSancao = {
+      bloqueado: false,
+      dataBloqueio: proposta.bloqueioPreventivoSancao?.dataBloqueio || agora,
+      motivo: proposta.bloqueioPreventivoSancao?.motivo || "Sanção Governamental Ativa (Liberada com Override)",
+      fonteSancao: proposta.bloqueioPreventivoSancao?.fonteSancao || "CEIS/CNEP/TCU",
+      descricaoSancao: proposta.bloqueioPreventivoSancao?.descricaoSancao || "Override concedido pela Diretoria Executiva / Admin",
+      bloqueadoPor: proposta.bloqueioPreventivoSancao?.bloqueadoPor || "Compliance",
+      overrideAdmin: {
+        aprovado: true,
+        aprovadoPor: params.adminNome,
+        dataAprovacao: agora,
+        justificativa: params.justificativa,
+        limiteRestabelecido: proposta.valorAprovado,
+        condicoes: params.condicoes || ["Exigência de garantia fidejussória complementar", "Acompanhamento pelo Comitê"],
+        hashAuditoria,
+      },
+    };
+
+    proposta.deliberacoes.unshift({
+      data: agora,
+      autor: `${params.adminNome} (Alçada Executiva Admin)`,
+      acao: "APROVADO_OVERRIDE_ADMIN",
+      parecer: `Aprovação Excepcional por Override de Administrador. Justificativa formal registrada: "${params.justificativa}". Hash Auditoria SHA-256: ${hashAuditoria.substring(0, 16)}...`,
+    });
+
+    this.persistir();
+    return proposta;
   }
 
   public criarPropostaAvulsa(params: {

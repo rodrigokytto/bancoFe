@@ -2105,8 +2105,8 @@
     "taxaMensalPercentual": 0.89,
     "taxaAnualEfetiva": 11.22,
     "sistemaAmortizacao": "SAC",
-    "status": "COMITE_RISCO",
-    "statusLabel": "Submetido ao Comitê",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
     "scoreBancoFe": 920,
     "ratingBancoFe": "AAA",
     "probabilidadeInadimplenciaPD": 0.4,
@@ -2237,6 +2237,24 @@
     "garantiasApresentadas": [],
     "deliberacoes": [
       {
+        "data": "2026-11-29T21:07:53.687Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.926Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:31.003Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
         "data": "2026-11-23T20:42:30.939Z",
         "autor": "Mesa de Crédito Algorítmica BancoFé",
         "acao": "CRIACAO_PROPOSTA",
@@ -2244,7 +2262,15 @@
       }
     ],
     "dataCriacao": "2026-11-23T20:42:30.940Z",
-    "dataAtualizacao": "2026-11-23T20:42:30.940Z"
+    "dataAtualizacao": "2026-11-23T20:42:30.940Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.687Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CEIS / CGU (Inscrição temporária por penalidade contratual municipal.)",
+      "fonteSancao": "CEIS / CGU",
+      "descricaoSancao": "Inscrição temporária por penalidade contratual municipal.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    }
   },
   {
     "id": "mc-prop-afa45388",
@@ -2265,8 +2291,8 @@
     "taxaMensalPercentual": 0.89,
     "taxaAnualEfetiva": 11.22,
     "sistemaAmortizacao": "SAC",
-    "status": "COMITE_RISCO",
-    "statusLabel": "Submetido ao Comitê",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
     "scoreBancoFe": 920,
     "ratingBancoFe": "AAA",
     "probabilidadeInadimplenciaPD": 0.4,
@@ -2397,6 +2423,24 @@
     "garantiasApresentadas": [],
     "deliberacoes": [
       {
+        "data": "2026-11-29T21:07:53.687Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.926Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:31.003Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
         "data": "2026-11-23T20:43:17.262Z",
         "autor": "Mesa de Crédito Algorítmica BancoFé",
         "acao": "CRIACAO_PROPOSTA",
@@ -2404,7 +2448,15 @@
       }
     ],
     "dataCriacao": "2026-11-23T20:43:17.262Z",
-    "dataAtualizacao": "2026-11-23T20:43:17.262Z"
+    "dataAtualizacao": "2026-11-23T20:43:17.262Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.687Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CEIS / CGU (Inscrição temporária por penalidade contratual municipal.)",
+      "fonteSancao": "CEIS / CGU",
+      "descricaoSancao": "Inscrição temporária por penalidade contratual municipal.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    }
   },
   {
     "id": "mc-prop-327ac21a",
@@ -2425,8 +2477,8 @@
     "taxaMensalPercentual": 0.89,
     "taxaAnualEfetiva": 11.22,
     "sistemaAmortizacao": "SAC",
-    "status": "COMITE_RISCO",
-    "statusLabel": "Submetido ao Comitê",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
     "scoreBancoFe": 920,
     "ratingBancoFe": "AAA",
     "probabilidadeInadimplenciaPD": 0.4,
@@ -2557,6 +2609,24 @@
     "garantiasApresentadas": [],
     "deliberacoes": [
       {
+        "data": "2026-11-29T21:07:53.687Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.926Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:31.003Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
         "data": "2026-11-23T20:43:35.195Z",
         "autor": "Mesa de Crédito Algorítmica BancoFé",
         "acao": "CRIACAO_PROPOSTA",
@@ -2564,7 +2634,15 @@
       }
     ],
     "dataCriacao": "2026-11-23T20:43:35.195Z",
-    "dataAtualizacao": "2026-11-23T20:43:35.195Z"
+    "dataAtualizacao": "2026-11-23T20:43:35.195Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.687Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CEIS / CGU (Inscrição temporária por penalidade contratual municipal.)",
+      "fonteSancao": "CEIS / CGU",
+      "descricaoSancao": "Inscrição temporária por penalidade contratual municipal.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    }
   },
   {
     "id": "mc-prop-71ee1ebc",
@@ -2585,8 +2663,8 @@
     "taxaMensalPercentual": 0.89,
     "taxaAnualEfetiva": 11.22,
     "sistemaAmortizacao": "SAC",
-    "status": "COMITE_RISCO",
-    "statusLabel": "Submetido ao Comitê",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
     "scoreBancoFe": 920,
     "ratingBancoFe": "AAA",
     "probabilidadeInadimplenciaPD": 0.4,
@@ -2717,6 +2795,24 @@
     "garantiasApresentadas": [],
     "deliberacoes": [
       {
+        "data": "2026-11-29T21:07:53.687Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.926Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:31.003Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
         "data": "2026-11-23T20:44:23.356Z",
         "autor": "Mesa de Crédito Algorítmica BancoFé",
         "acao": "CRIACAO_PROPOSTA",
@@ -2724,7 +2820,15 @@
       }
     ],
     "dataCriacao": "2026-11-23T20:44:23.356Z",
-    "dataAtualizacao": "2026-11-23T20:44:23.356Z"
+    "dataAtualizacao": "2026-11-23T20:44:23.356Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.687Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CEIS / CGU (Inscrição temporária por penalidade contratual municipal.)",
+      "fonteSancao": "CEIS / CGU",
+      "descricaoSancao": "Inscrição temporária por penalidade contratual municipal.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    }
   },
   {
     "id": "mc-prop-cdd1eedf",
@@ -2745,8 +2849,8 @@
     "taxaMensalPercentual": 0.89,
     "taxaAnualEfetiva": 11.22,
     "sistemaAmortizacao": "SAC",
-    "status": "COMITE_RISCO",
-    "statusLabel": "Submetido ao Comitê",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
     "scoreBancoFe": 920,
     "ratingBancoFe": "AAA",
     "probabilidadeInadimplenciaPD": 0.4,
@@ -2877,6 +2981,24 @@
     "garantiasApresentadas": [],
     "deliberacoes": [
       {
+        "data": "2026-11-29T21:07:53.687Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.926Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:31.003Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
         "data": "2026-11-23T21:09:21.510Z",
         "autor": "Mesa de Crédito Algorítmica BancoFé",
         "acao": "CRIACAO_PROPOSTA",
@@ -2884,7 +3006,15 @@
       }
     ],
     "dataCriacao": "2026-11-23T21:09:21.510Z",
-    "dataAtualizacao": "2026-11-23T21:09:21.510Z"
+    "dataAtualizacao": "2026-11-23T21:09:21.510Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.687Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CEIS / CGU (Inscrição temporária por penalidade contratual municipal.)",
+      "fonteSancao": "CEIS / CGU",
+      "descricaoSancao": "Inscrição temporária por penalidade contratual municipal.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    }
   },
   {
     "id": "mc-prop-f04ea5a1",
@@ -2905,8 +3035,8 @@
     "taxaMensalPercentual": 0.89,
     "taxaAnualEfetiva": 11.22,
     "sistemaAmortizacao": "SAC",
-    "status": "COMITE_RISCO",
-    "statusLabel": "Submetido ao Comitê",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
     "scoreBancoFe": 920,
     "ratingBancoFe": "AAA",
     "probabilidadeInadimplenciaPD": 0.4,
@@ -3037,6 +3167,24 @@
     "garantiasApresentadas": [],
     "deliberacoes": [
       {
+        "data": "2026-11-29T21:07:53.687Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.926Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:31.003Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
         "data": "2026-11-23T21:57:00.639Z",
         "autor": "Mesa de Crédito Algorítmica BancoFé",
         "acao": "CRIACAO_PROPOSTA",
@@ -3044,7 +3192,15 @@
       }
     ],
     "dataCriacao": "2026-11-23T21:57:00.639Z",
-    "dataAtualizacao": "2026-11-23T21:57:00.639Z"
+    "dataAtualizacao": "2026-11-23T21:57:00.639Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.687Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CEIS / CGU (Inscrição temporária por penalidade contratual municipal.)",
+      "fonteSancao": "CEIS / CGU",
+      "descricaoSancao": "Inscrição temporária por penalidade contratual municipal.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    }
   },
   {
     "id": "mc-prop-58669d47",
@@ -3065,8 +3221,8 @@
     "taxaMensalPercentual": 0.89,
     "taxaAnualEfetiva": 11.22,
     "sistemaAmortizacao": "SAC",
-    "status": "COMITE_RISCO",
-    "statusLabel": "Submetido ao Comitê",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
     "scoreBancoFe": 920,
     "ratingBancoFe": "AAA",
     "probabilidadeInadimplenciaPD": 0.4,
@@ -3197,6 +3353,24 @@
     "garantiasApresentadas": [],
     "deliberacoes": [
       {
+        "data": "2026-11-29T21:07:53.687Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.926Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:31.003Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
         "data": "2026-11-23T23:58:52.820Z",
         "autor": "Mesa de Crédito Algorítmica BancoFé",
         "acao": "CRIACAO_PROPOSTA",
@@ -3204,6 +3378,1151 @@
       }
     ],
     "dataCriacao": "2026-11-23T23:58:52.821Z",
-    "dataAtualizacao": "2026-11-23T23:58:52.821Z"
+    "dataAtualizacao": "2026-11-23T23:58:52.821Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.687Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CEIS / CGU (Inscrição temporária por penalidade contratual municipal.)",
+      "fonteSancao": "CEIS / CGU",
+      "descricaoSancao": "Inscrição temporária por penalidade contratual municipal.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    }
+  },
+  {
+    "id": "mc-prop-712c6d8c",
+    "codigoProtocolo": "MC-2026-2157",
+    "clienteNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+    "clienteDocumento": "00.000.000/0001-91",
+    "clienteTipo": "PJ",
+    "rendaMensalDeclarada": 80000,
+    "patrimonioDeclarado": 4000000,
+    "empresaOrigemId": "bancofe_financeira",
+    "empresaOrigemNome": "BancoFe — Operações Financeiras & CRM",
+    "produtoId": "prod_giro_pj",
+    "produtoNome": "Capital de Giro PJ — CCB",
+    "finalidadeCredito": "Expansão de linha de produção",
+    "valorSolicitado": 350000,
+    "valorAprovado": 350000,
+    "prazoMeses": 36,
+    "taxaMensalPercentual": 0.89,
+    "taxaAnualEfetiva": 11.22,
+    "sistemaAmortizacao": "PRICE",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
+    "scoreBancoFe": 920,
+    "ratingBancoFe": "AAA",
+    "probabilidadeInadimplenciaPD": 0.4,
+    "perdaEsperadaEL": 0.18,
+    "comprometimentoRendaDTI": 14.3,
+    "primeiraParcela": 11405.58,
+    "ultimaParcela": 11405.58,
+    "totalJuros": 60601.05,
+    "totalPagoEstimado": 410601.05,
+    "cetAnualPercentual": 11.22,
+    "parecerAlgoritmico": {
+      "cpfCnpj": "00000000000191",
+      "nomeCliente": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+      "dataAnalise": "29/11/2026 às 21:07:30",
+      "protocoloDecisao": "DEC-BFE-0000-496052",
+      "scoreBancoFe": 920,
+      "ratingBancoFe": "AAA",
+      "probabilidadeInadimplenciaPD": 0.4,
+      "perdaEsperadaELPercentual": 0.18,
+      "decisaoFinal": "SUBMETIDO_COMITE_RISCO",
+      "limiteGlobalPreAprovado": 2000000,
+      "limitesPorProduto": {
+        "financiamentoHabitacionalMaximo": 4400000,
+        "creditoRuralCPRMaximo": 1200000,
+        "capitalGiroPJMaximo": 640000,
+        "homeEquityMaximo": 0,
+        "cartaoCreditoBlackMaximo": 120000,
+        "consignadoFolhaMaximo": 1344000
+      },
+      "taxaJurosMensalRecomendadaPercentual": 0.89,
+      "fatoresPositivos": [
+        "Rating A no SCR Bacen com histórico consistente.",
+        "Certidão Nacional Negativa de Protestos (CENPROT/IEPTB).",
+        "Conformidade plena em órgãos ambientais (SICAR, SEMA-MT, IBAMA) e Desmatamento Zero."
+      ],
+      "fatoresAtencaoOuRisco": [],
+      "condicionantesAprovacao": [
+        "Homologação formal pelo Comitê Executivo de Crédito Agro/Imobiliário BancoFé."
+      ],
+      "dossieComplianceAmbiental": {
+        "cpfCnpjConsultado": "00000000000191",
+        "titularNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+        "dataConsulta": "29/11/2026 às 21:07:30",
+        "protocoloCompliance": "SICAR-ESG-2026-0000-1560",
+        "statusGeral": "CONFORME_ESG_APROVADO",
+        "scoreESG": 88,
+        "imoveisRuraisIdentificados": [],
+        "embargosIdentificados": [],
+        "moratoriaSojaConforme": true,
+        "moratoriaCarneConforme": true,
+        "trabalhoAnalogoEscravoCGFE": false,
+        "parecerConcessaoCreditoRural": {
+          "aprovadoParaCPR": true,
+          "aprovadoParaFinanciamentoHabitacional": true,
+          "limiteMaximoRecomendadoHectares": 0,
+          "observacaoTecnica": "Sem apontamentos de infração ambiental, desmate irregular ou embargos IBAMA/SEMA-MT."
+        },
+        "hashAuditoriaSha256": "esg_sha256_000000_1a229226a34"
+      },
+      "dossieSCRBacen": {
+        "cpfCnpj": "00000000000191",
+        "titularNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+        "dataBaseConsulta": "10/2026 (Competência Oficial Bacen Fechada)",
+        "protocoloBacenSCR": "BACEN-SCR-0000-226955",
+        "ratingConsolidadoBacen": "A",
+        "saldoDevedorTotalSFN": 30000,
+        "limitesCreditoDisponiveisSFN": 200000,
+        "totalAVencerSFN": 30000,
+        "totalVencidoSFN": 0,
+        "totalPrejuizoSFN": 0,
+        "percentualPontualidadeHistorica": 99.5,
+        "operacoesDetalhadas": [
+          {
+            "instituicaoFinanceira": "Sistema Financeiro Nacional (Consolidado)",
+            "codigoCompensacao": "SFN",
+            "modalidadeOperacao": "Cartão de Crédito Parcelado",
+            "valorContratado": 30000,
+            "saldoDevedorTotal": 15000,
+            "saldoAVencerAte30Dias": 2500,
+            "saldoAVencer31a60Dias": 2500,
+            "saldoAVencer61a90Dias": 2500,
+            "saldoAVencerAcima360Dias": 0,
+            "saldoVencido": 0,
+            "prejuizoRegistrado": 0,
+            "ratingBacen": "A",
+            "garantiasConstituidas": "Sem garantias reais exigidas"
+          }
+        ],
+        "instituicoesComRelacionamentoAtivo": [
+          "Bancos e Cooperativas do SFN"
+        ],
+        "chavesPixCadastradasDICT": [
+          {
+            "chave": "00000000000191",
+            "tipo": "CPF",
+            "banco": "Banco Conveniado"
+          }
+        ],
+        "parecerCapacidadeEndividamento": {
+          "margemComprometimentoAtualPercentual": 8,
+          "margemLivreParaNovasOperacoesMensal": 17600,
+          "recomendacaoMesa": "APROVAR_SEM_RESTRICAO",
+          "observacaoAuditoria": "Regularidade no SCR Bacen. Capacidade de pagamento plenamente preservada."
+        }
+      },
+      "dossieCartorios": {
+        "cpfCnpj": "00000000000191",
+        "titularNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+        "dataPesquisa": "29/11/2026",
+        "protocoloPesquisaCENPROT": "CENPROT-BR-2026-0000-53521",
+        "protocoloPesquisaONR": "ONR-CART-2026-0000-79268",
+        "certidaoNegativaProtestosNacional": true,
+        "totalProtestosAtivos": 0,
+        "valorTotalProtestado": 0,
+        "protestosDetalhes": [],
+        "matriculasLocalizadas": [],
+        "patrimonioImobiliarioTotalEstimado": 0,
+        "patrimonioDesimpedidoParaGarantia": 0,
+        "parecerGarantiasReais": {
+          "elegivelParaHomeEquity": false,
+          "elegivelParaCreditoRuralComGarantia": false,
+          "ltvMaximoRecomendadoPercentual": 50,
+          "observacaoAuditoriaCartoraria": "Certidão de protestos negativa. Não foram localizadas matrículas registradas no CPF."
+        }
+      },
+      "hashDecisaoSha256": "bfe_dec_sha256_00000_1a229226a34"
+    },
+    "garantiasApresentadas": [],
+    "deliberacoes": [
+      {
+        "data": "2026-11-29T21:07:53.682Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CNEP / Lei Anticorrupção - Inclusão em acordo de leniência pendente de homologação judicial.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.921Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CNEP / Lei Anticorrupção - Inclusão em acordo de leniência pendente de homologação judicial.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:31.000Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CNEP / Lei Anticorrupção - Inclusão em acordo de leniência pendente de homologação judicial.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:30.997Z",
+        "autor": "Mesa de Crédito Algorítmica BancoFé",
+        "acao": "CRIACAO_PROPOSTA",
+        "parecer": "Proposta submetida à Mesa de Crédito. Parecer algorítmico inicial: SUBMETIDO_COMITE_RISCO (Score: 920, Rating: AAA)."
+      }
+    ],
+    "dataCriacao": "2026-11-29T21:07:30.997Z",
+    "dataAtualizacao": "2026-11-29T21:07:30.997Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.682Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CNEP / Lei Anticorrupção (Inclusão em acordo de leniência pendente de homologação judicial.)",
+      "fonteSancao": "CNEP / Lei Anticorrupção",
+      "orgaoSancionador": "Ministério Público Federal / CGU",
+      "descricaoSancao": "Inclusão em acordo de leniência pendente de homologação judicial.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    }
+  },
+  {
+    "id": "mc-prop-41fa47a0",
+    "codigoProtocolo": "MC-2026-1091",
+    "clienteNome": "AGRO COMMODITIES EXPORT LTDA",
+    "clienteDocumento": "11.222.333/0001-44",
+    "clienteTipo": "PJ",
+    "rendaMensalDeclarada": 120000,
+    "patrimonioDeclarado": 8500000,
+    "empresaOrigemId": "bancofe_agro",
+    "empresaOrigemNome": "BancoFe Agro",
+    "produtoId": "cpr_agro",
+    "produtoNome": "CPR Financeira Soja 2026/2027",
+    "finalidadeCredito": "Custeio safra",
+    "valorSolicitado": 800000,
+    "valorAprovado": 750000,
+    "prazoMeses": 24,
+    "taxaMensalPercentual": 0.89,
+    "taxaAnualEfetiva": 11.22,
+    "sistemaAmortizacao": "SAC",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
+    "scoreBancoFe": 920,
+    "ratingBancoFe": "AAA",
+    "probabilidadeInadimplenciaPD": 0.4,
+    "perdaEsperadaEL": 0.18,
+    "comprometimentoRendaDTI": 31.6,
+    "primeiraParcela": 37925,
+    "ultimaParcela": 31528.13,
+    "totalJuros": 83437.5,
+    "totalPagoEstimado": 833437.5,
+    "cetAnualPercentual": 11.22,
+    "parecerAlgoritmico": {
+      "cpfCnpj": "11222333000144",
+      "nomeCliente": "AGRO COMMODITIES EXPORT LTDA",
+      "dataAnalise": "29/11/2026 às 21:07:31",
+      "protocoloDecisao": "DEC-BFE-1122-688167",
+      "scoreBancoFe": 920,
+      "ratingBancoFe": "AAA",
+      "probabilidadeInadimplenciaPD": 0.4,
+      "perdaEsperadaELPercentual": 0.18,
+      "decisaoFinal": "SUBMETIDO_COMITE_RISCO",
+      "limiteGlobalPreAprovado": 3000000,
+      "limitesPorProduto": {
+        "financiamentoHabitacionalMaximo": 6600000,
+        "creditoRuralCPRMaximo": 1800000,
+        "capitalGiroPJMaximo": 960000,
+        "homeEquityMaximo": 0,
+        "cartaoCreditoBlackMaximo": 150000,
+        "consignadoFolhaMaximo": 2016000
+      },
+      "taxaJurosMensalRecomendadaPercentual": 0.89,
+      "fatoresPositivos": [
+        "Rating A no SCR Bacen com histórico consistente.",
+        "Certidão Nacional Negativa de Protestos (CENPROT/IEPTB).",
+        "Conformidade plena em órgãos ambientais (SICAR, SEMA-MT, IBAMA) e Desmatamento Zero."
+      ],
+      "fatoresAtencaoOuRisco": [],
+      "condicionantesAprovacao": [
+        "Homologação formal pelo Comitê Executivo de Crédito Agro/Imobiliário BancoFé."
+      ],
+      "dossieComplianceAmbiental": {
+        "cpfCnpjConsultado": "11222333000144",
+        "titularNome": "AGRO COMMODITIES EXPORT LTDA",
+        "dataConsulta": "29/11/2026 às 21:07:31",
+        "protocoloCompliance": "SICAR-ESG-2026-1122-4815",
+        "statusGeral": "CONFORME_ESG_APROVADO",
+        "scoreESG": 88,
+        "imoveisRuraisIdentificados": [],
+        "embargosIdentificados": [],
+        "moratoriaSojaConforme": true,
+        "moratoriaCarneConforme": true,
+        "trabalhoAnalogoEscravoCGFE": false,
+        "parecerConcessaoCreditoRural": {
+          "aprovadoParaCPR": true,
+          "aprovadoParaFinanciamentoHabitacional": true,
+          "limiteMaximoRecomendadoHectares": 0,
+          "observacaoTecnica": "Sem apontamentos de infração ambiental, desmate irregular ou embargos IBAMA/SEMA-MT."
+        },
+        "hashAuditoriaSha256": "esg_sha256_112223_1a229226a3a"
+      },
+      "dossieSCRBacen": {
+        "cpfCnpj": "11222333000144",
+        "titularNome": "AGRO COMMODITIES EXPORT LTDA",
+        "dataBaseConsulta": "10/2026 (Competência Oficial Bacen Fechada)",
+        "protocoloBacenSCR": "BACEN-SCR-1122-766522",
+        "ratingConsolidadoBacen": "A",
+        "saldoDevedorTotalSFN": 30000,
+        "limitesCreditoDisponiveisSFN": 300000,
+        "totalAVencerSFN": 30000,
+        "totalVencidoSFN": 0,
+        "totalPrejuizoSFN": 0,
+        "percentualPontualidadeHistorica": 99.5,
+        "operacoesDetalhadas": [
+          {
+            "instituicaoFinanceira": "Sistema Financeiro Nacional (Consolidado)",
+            "codigoCompensacao": "SFN",
+            "modalidadeOperacao": "Cartão de Crédito Parcelado",
+            "valorContratado": 30000,
+            "saldoDevedorTotal": 15000,
+            "saldoAVencerAte30Dias": 2500,
+            "saldoAVencer31a60Dias": 2500,
+            "saldoAVencer61a90Dias": 2500,
+            "saldoAVencerAcima360Dias": 0,
+            "saldoVencido": 0,
+            "prejuizoRegistrado": 0,
+            "ratingBacen": "A",
+            "garantiasConstituidas": "Sem garantias reais exigidas"
+          }
+        ],
+        "instituicoesComRelacionamentoAtivo": [
+          "Bancos e Cooperativas do SFN"
+        ],
+        "chavesPixCadastradasDICT": [
+          {
+            "chave": "11222333000144",
+            "tipo": "CPF",
+            "banco": "Banco Conveniado"
+          }
+        ],
+        "parecerCapacidadeEndividamento": {
+          "margemComprometimentoAtualPercentual": 8,
+          "margemLivreParaNovasOperacoesMensal": 26400,
+          "recomendacaoMesa": "APROVAR_SEM_RESTRICAO",
+          "observacaoAuditoria": "Regularidade no SCR Bacen. Capacidade de pagamento plenamente preservada."
+        }
+      },
+      "dossieCartorios": {
+        "cpfCnpj": "11222333000144",
+        "titularNome": "AGRO COMMODITIES EXPORT LTDA",
+        "dataPesquisa": "29/11/2026",
+        "protocoloPesquisaCENPROT": "CENPROT-BR-2026-1122-96081",
+        "protocoloPesquisaONR": "ONR-CART-2026-1122-15305",
+        "certidaoNegativaProtestosNacional": true,
+        "totalProtestosAtivos": 0,
+        "valorTotalProtestado": 0,
+        "protestosDetalhes": [],
+        "matriculasLocalizadas": [],
+        "patrimonioImobiliarioTotalEstimado": 0,
+        "patrimonioDesimpedidoParaGarantia": 0,
+        "parecerGarantiasReais": {
+          "elegivelParaHomeEquity": false,
+          "elegivelParaCreditoRuralComGarantia": false,
+          "ltvMaximoRecomendadoPercentual": 50,
+          "observacaoAuditoriaCartoraria": "Certidão de protestos negativa. Não foram localizadas matrículas registradas no CPF."
+        }
+      },
+      "hashDecisaoSha256": "bfe_dec_sha256_11222_1a229226a3a"
+    },
+    "garantiasApresentadas": [],
+    "deliberacoes": [
+      {
+        "data": "2026-11-29T21:07:53.687Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.926Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:31.006Z",
+        "autor": "Diretoria de Crédito BancoFé",
+        "acao": "FORMALIZADO_CCB",
+        "parecer": "Cédula de Crédito Bancário (CCB Digital) emitida eletronicamente com registro SHA-256 e assinatura digital qualificada."
+      },
+      {
+        "data": "2026-11-29T21:07:31.005Z",
+        "autor": "Rodrigo Gonçalves (Administrador Geral) (Alçada Executiva Admin)",
+        "acao": "APROVADO_OVERRIDE_ADMIN",
+        "parecer": "Aprovação Excepcional por Override de Administrador. Justificativa formal registrada: \"Certidão positiva com efeitos de negativa anexada aos autos do comitê. Aval com garantia hipotecária de imóvel rural avaliado em R$ 3,2 milhões.\". Hash Auditoria SHA-256: 19ab6a1b30956cb3..."
+      },
+      {
+        "data": "2026-11-29T21:07:31.003Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:31.002Z",
+        "autor": "Mesa de Crédito Algorítmica BancoFé",
+        "acao": "CRIACAO_PROPOSTA",
+        "parecer": "Proposta submetida à Mesa de Crédito. Parecer algorítmico inicial: SUBMETIDO_COMITE_RISCO (Score: 920, Rating: AAA)."
+      }
+    ],
+    "dataCriacao": "2026-11-29T21:07:31.002Z",
+    "dataAtualizacao": "2026-11-29T21:07:31.006Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.687Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CEIS / CGU (Inscrição temporária por penalidade contratual municipal.)",
+      "fonteSancao": "CEIS / CGU",
+      "descricaoSancao": "Inscrição temporária por penalidade contratual municipal.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    },
+    "numeroCcbDigital": "CCB-BFE-2026-7998",
+    "hashCcbSha256": "052f1ec251d063f1fb00ebcc2624021829c5600a947032593e6ec302d0d9c00e"
+  },
+  {
+    "id": "mc-prop-0352def8",
+    "codigoProtocolo": "MC-2026-9627",
+    "clienteNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+    "clienteDocumento": "00.000.000/0001-91",
+    "clienteTipo": "PJ",
+    "rendaMensalDeclarada": 80000,
+    "patrimonioDeclarado": 4000000,
+    "empresaOrigemId": "bancofe_financeira",
+    "empresaOrigemNome": "BancoFe — Operações Financeiras & CRM",
+    "produtoId": "prod_giro_pj",
+    "produtoNome": "Capital de Giro PJ — CCB",
+    "finalidadeCredito": "Expansão de linha de produção",
+    "valorSolicitado": 350000,
+    "valorAprovado": 350000,
+    "prazoMeses": 36,
+    "taxaMensalPercentual": 0.89,
+    "taxaAnualEfetiva": 11.22,
+    "sistemaAmortizacao": "PRICE",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
+    "scoreBancoFe": 920,
+    "ratingBancoFe": "AAA",
+    "probabilidadeInadimplenciaPD": 0.4,
+    "perdaEsperadaEL": 0.18,
+    "comprometimentoRendaDTI": 14.3,
+    "primeiraParcela": 11405.58,
+    "ultimaParcela": 11405.58,
+    "totalJuros": 60601.05,
+    "totalPagoEstimado": 410601.05,
+    "cetAnualPercentual": 11.22,
+    "parecerAlgoritmico": {
+      "cpfCnpj": "00000000000191",
+      "nomeCliente": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+      "dataAnalise": "29/11/2026 às 21:07:47",
+      "protocoloDecisao": "DEC-BFE-0000-537063",
+      "scoreBancoFe": 920,
+      "ratingBancoFe": "AAA",
+      "probabilidadeInadimplenciaPD": 0.4,
+      "perdaEsperadaELPercentual": 0.18,
+      "decisaoFinal": "SUBMETIDO_COMITE_RISCO",
+      "limiteGlobalPreAprovado": 2000000,
+      "limitesPorProduto": {
+        "financiamentoHabitacionalMaximo": 4400000,
+        "creditoRuralCPRMaximo": 1200000,
+        "capitalGiroPJMaximo": 640000,
+        "homeEquityMaximo": 0,
+        "cartaoCreditoBlackMaximo": 120000,
+        "consignadoFolhaMaximo": 1344000
+      },
+      "taxaJurosMensalRecomendadaPercentual": 0.89,
+      "fatoresPositivos": [
+        "Rating A no SCR Bacen com histórico consistente.",
+        "Certidão Nacional Negativa de Protestos (CENPROT/IEPTB).",
+        "Conformidade plena em órgãos ambientais (SICAR, SEMA-MT, IBAMA) e Desmatamento Zero."
+      ],
+      "fatoresAtencaoOuRisco": [],
+      "condicionantesAprovacao": [
+        "Homologação formal pelo Comitê Executivo de Crédito Agro/Imobiliário BancoFé."
+      ],
+      "dossieComplianceAmbiental": {
+        "cpfCnpjConsultado": "00000000000191",
+        "titularNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+        "dataConsulta": "29/11/2026 às 21:07:47",
+        "protocoloCompliance": "SICAR-ESG-2026-0000-1538",
+        "statusGeral": "CONFORME_ESG_APROVADO",
+        "scoreESG": 88,
+        "imoveisRuraisIdentificados": [],
+        "embargosIdentificados": [],
+        "moratoriaSojaConforme": true,
+        "moratoriaCarneConforme": true,
+        "trabalhoAnalogoEscravoCGFE": false,
+        "parecerConcessaoCreditoRural": {
+          "aprovadoParaCPR": true,
+          "aprovadoParaFinanciamentoHabitacional": true,
+          "limiteMaximoRecomendadoHectares": 0,
+          "observacaoTecnica": "Sem apontamentos de infração ambiental, desmate irregular ou embargos IBAMA/SEMA-MT."
+        },
+        "hashAuditoriaSha256": "esg_sha256_000000_1a22922ac4e"
+      },
+      "dossieSCRBacen": {
+        "cpfCnpj": "00000000000191",
+        "titularNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+        "dataBaseConsulta": "10/2026 (Competência Oficial Bacen Fechada)",
+        "protocoloBacenSCR": "BACEN-SCR-0000-195310",
+        "ratingConsolidadoBacen": "A",
+        "saldoDevedorTotalSFN": 30000,
+        "limitesCreditoDisponiveisSFN": 200000,
+        "totalAVencerSFN": 30000,
+        "totalVencidoSFN": 0,
+        "totalPrejuizoSFN": 0,
+        "percentualPontualidadeHistorica": 99.5,
+        "operacoesDetalhadas": [
+          {
+            "instituicaoFinanceira": "Sistema Financeiro Nacional (Consolidado)",
+            "codigoCompensacao": "SFN",
+            "modalidadeOperacao": "Cartão de Crédito Parcelado",
+            "valorContratado": 30000,
+            "saldoDevedorTotal": 15000,
+            "saldoAVencerAte30Dias": 2500,
+            "saldoAVencer31a60Dias": 2500,
+            "saldoAVencer61a90Dias": 2500,
+            "saldoAVencerAcima360Dias": 0,
+            "saldoVencido": 0,
+            "prejuizoRegistrado": 0,
+            "ratingBacen": "A",
+            "garantiasConstituidas": "Sem garantias reais exigidas"
+          }
+        ],
+        "instituicoesComRelacionamentoAtivo": [
+          "Bancos e Cooperativas do SFN"
+        ],
+        "chavesPixCadastradasDICT": [
+          {
+            "chave": "00000000000191",
+            "tipo": "CPF",
+            "banco": "Banco Conveniado"
+          }
+        ],
+        "parecerCapacidadeEndividamento": {
+          "margemComprometimentoAtualPercentual": 8,
+          "margemLivreParaNovasOperacoesMensal": 17600,
+          "recomendacaoMesa": "APROVAR_SEM_RESTRICAO",
+          "observacaoAuditoria": "Regularidade no SCR Bacen. Capacidade de pagamento plenamente preservada."
+        }
+      },
+      "dossieCartorios": {
+        "cpfCnpj": "00000000000191",
+        "titularNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+        "dataPesquisa": "29/11/2026",
+        "protocoloPesquisaCENPROT": "CENPROT-BR-2026-0000-94076",
+        "protocoloPesquisaONR": "ONR-CART-2026-0000-86460",
+        "certidaoNegativaProtestosNacional": true,
+        "totalProtestosAtivos": 0,
+        "valorTotalProtestado": 0,
+        "protestosDetalhes": [],
+        "matriculasLocalizadas": [],
+        "patrimonioImobiliarioTotalEstimado": 0,
+        "patrimonioDesimpedidoParaGarantia": 0,
+        "parecerGarantiasReais": {
+          "elegivelParaHomeEquity": false,
+          "elegivelParaCreditoRuralComGarantia": false,
+          "ltvMaximoRecomendadoPercentual": 50,
+          "observacaoAuditoriaCartoraria": "Certidão de protestos negativa. Não foram localizadas matrículas registradas no CPF."
+        }
+      },
+      "hashDecisaoSha256": "bfe_dec_sha256_00000_1a22922ac4e"
+    },
+    "garantiasApresentadas": [],
+    "deliberacoes": [
+      {
+        "data": "2026-11-29T21:07:53.682Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CNEP / Lei Anticorrupção - Inclusão em acordo de leniência pendente de homologação judicial.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.921Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CNEP / Lei Anticorrupção - Inclusão em acordo de leniência pendente de homologação judicial.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.919Z",
+        "autor": "Mesa de Crédito Algorítmica BancoFé",
+        "acao": "CRIACAO_PROPOSTA",
+        "parecer": "Proposta submetida à Mesa de Crédito. Parecer algorítmico inicial: SUBMETIDO_COMITE_RISCO (Score: 920, Rating: AAA)."
+      }
+    ],
+    "dataCriacao": "2026-11-29T21:07:47.919Z",
+    "dataAtualizacao": "2026-11-29T21:07:47.919Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.682Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CNEP / Lei Anticorrupção (Inclusão em acordo de leniência pendente de homologação judicial.)",
+      "fonteSancao": "CNEP / Lei Anticorrupção",
+      "orgaoSancionador": "Ministério Público Federal / CGU",
+      "descricaoSancao": "Inclusão em acordo de leniência pendente de homologação judicial.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    }
+  },
+  {
+    "id": "mc-prop-ff684d41",
+    "codigoProtocolo": "MC-2026-2183",
+    "clienteNome": "AGRO COMMODITIES EXPORT LTDA",
+    "clienteDocumento": "11.222.333/0001-44",
+    "clienteTipo": "PJ",
+    "rendaMensalDeclarada": 120000,
+    "patrimonioDeclarado": 8500000,
+    "empresaOrigemId": "bancofe_agro",
+    "empresaOrigemNome": "BancoFe Agro",
+    "produtoId": "cpr_agro",
+    "produtoNome": "CPR Financeira Soja 2026/2027",
+    "finalidadeCredito": "Custeio safra",
+    "valorSolicitado": 800000,
+    "valorAprovado": 750000,
+    "prazoMeses": 24,
+    "taxaMensalPercentual": 0.89,
+    "taxaAnualEfetiva": 11.22,
+    "sistemaAmortizacao": "SAC",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
+    "scoreBancoFe": 920,
+    "ratingBancoFe": "AAA",
+    "probabilidadeInadimplenciaPD": 0.4,
+    "perdaEsperadaEL": 0.18,
+    "comprometimentoRendaDTI": 31.6,
+    "primeiraParcela": 37925,
+    "ultimaParcela": 31528.13,
+    "totalJuros": 83437.5,
+    "totalPagoEstimado": 833437.5,
+    "cetAnualPercentual": 11.22,
+    "parecerAlgoritmico": {
+      "cpfCnpj": "11222333000144",
+      "nomeCliente": "AGRO COMMODITIES EXPORT LTDA",
+      "dataAnalise": "29/11/2026 às 21:07:47",
+      "protocoloDecisao": "DEC-BFE-1122-331334",
+      "scoreBancoFe": 920,
+      "ratingBancoFe": "AAA",
+      "probabilidadeInadimplenciaPD": 0.4,
+      "perdaEsperadaELPercentual": 0.18,
+      "decisaoFinal": "SUBMETIDO_COMITE_RISCO",
+      "limiteGlobalPreAprovado": 3000000,
+      "limitesPorProduto": {
+        "financiamentoHabitacionalMaximo": 6600000,
+        "creditoRuralCPRMaximo": 1800000,
+        "capitalGiroPJMaximo": 960000,
+        "homeEquityMaximo": 0,
+        "cartaoCreditoBlackMaximo": 150000,
+        "consignadoFolhaMaximo": 2016000
+      },
+      "taxaJurosMensalRecomendadaPercentual": 0.89,
+      "fatoresPositivos": [
+        "Rating A no SCR Bacen com histórico consistente.",
+        "Certidão Nacional Negativa de Protestos (CENPROT/IEPTB).",
+        "Conformidade plena em órgãos ambientais (SICAR, SEMA-MT, IBAMA) e Desmatamento Zero."
+      ],
+      "fatoresAtencaoOuRisco": [],
+      "condicionantesAprovacao": [
+        "Homologação formal pelo Comitê Executivo de Crédito Agro/Imobiliário BancoFé."
+      ],
+      "dossieComplianceAmbiental": {
+        "cpfCnpjConsultado": "11222333000144",
+        "titularNome": "AGRO COMMODITIES EXPORT LTDA",
+        "dataConsulta": "29/11/2026 às 21:07:47",
+        "protocoloCompliance": "SICAR-ESG-2026-1122-7541",
+        "statusGeral": "CONFORME_ESG_APROVADO",
+        "scoreESG": 88,
+        "imoveisRuraisIdentificados": [],
+        "embargosIdentificados": [],
+        "moratoriaSojaConforme": true,
+        "moratoriaCarneConforme": true,
+        "trabalhoAnalogoEscravoCGFE": false,
+        "parecerConcessaoCreditoRural": {
+          "aprovadoParaCPR": true,
+          "aprovadoParaFinanciamentoHabitacional": true,
+          "limiteMaximoRecomendadoHectares": 0,
+          "observacaoTecnica": "Sem apontamentos de infração ambiental, desmate irregular ou embargos IBAMA/SEMA-MT."
+        },
+        "hashAuditoriaSha256": "esg_sha256_112223_1a22922ac54"
+      },
+      "dossieSCRBacen": {
+        "cpfCnpj": "11222333000144",
+        "titularNome": "AGRO COMMODITIES EXPORT LTDA",
+        "dataBaseConsulta": "10/2026 (Competência Oficial Bacen Fechada)",
+        "protocoloBacenSCR": "BACEN-SCR-1122-165204",
+        "ratingConsolidadoBacen": "A",
+        "saldoDevedorTotalSFN": 30000,
+        "limitesCreditoDisponiveisSFN": 300000,
+        "totalAVencerSFN": 30000,
+        "totalVencidoSFN": 0,
+        "totalPrejuizoSFN": 0,
+        "percentualPontualidadeHistorica": 99.5,
+        "operacoesDetalhadas": [
+          {
+            "instituicaoFinanceira": "Sistema Financeiro Nacional (Consolidado)",
+            "codigoCompensacao": "SFN",
+            "modalidadeOperacao": "Cartão de Crédito Parcelado",
+            "valorContratado": 30000,
+            "saldoDevedorTotal": 15000,
+            "saldoAVencerAte30Dias": 2500,
+            "saldoAVencer31a60Dias": 2500,
+            "saldoAVencer61a90Dias": 2500,
+            "saldoAVencerAcima360Dias": 0,
+            "saldoVencido": 0,
+            "prejuizoRegistrado": 0,
+            "ratingBacen": "A",
+            "garantiasConstituidas": "Sem garantias reais exigidas"
+          }
+        ],
+        "instituicoesComRelacionamentoAtivo": [
+          "Bancos e Cooperativas do SFN"
+        ],
+        "chavesPixCadastradasDICT": [
+          {
+            "chave": "11222333000144",
+            "tipo": "CPF",
+            "banco": "Banco Conveniado"
+          }
+        ],
+        "parecerCapacidadeEndividamento": {
+          "margemComprometimentoAtualPercentual": 8,
+          "margemLivreParaNovasOperacoesMensal": 26400,
+          "recomendacaoMesa": "APROVAR_SEM_RESTRICAO",
+          "observacaoAuditoria": "Regularidade no SCR Bacen. Capacidade de pagamento plenamente preservada."
+        }
+      },
+      "dossieCartorios": {
+        "cpfCnpj": "11222333000144",
+        "titularNome": "AGRO COMMODITIES EXPORT LTDA",
+        "dataPesquisa": "29/11/2026",
+        "protocoloPesquisaCENPROT": "CENPROT-BR-2026-1122-18982",
+        "protocoloPesquisaONR": "ONR-CART-2026-1122-19194",
+        "certidaoNegativaProtestosNacional": true,
+        "totalProtestosAtivos": 0,
+        "valorTotalProtestado": 0,
+        "protestosDetalhes": [],
+        "matriculasLocalizadas": [],
+        "patrimonioImobiliarioTotalEstimado": 0,
+        "patrimonioDesimpedidoParaGarantia": 0,
+        "parecerGarantiasReais": {
+          "elegivelParaHomeEquity": false,
+          "elegivelParaCreditoRuralComGarantia": false,
+          "ltvMaximoRecomendadoPercentual": 50,
+          "observacaoAuditoriaCartoraria": "Certidão de protestos negativa. Não foram localizadas matrículas registradas no CPF."
+        }
+      },
+      "hashDecisaoSha256": "bfe_dec_sha256_11222_1a22922ac54"
+    },
+    "garantiasApresentadas": [],
+    "deliberacoes": [
+      {
+        "data": "2026-11-29T21:07:53.687Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.930Z",
+        "autor": "Diretoria de Crédito BancoFé",
+        "acao": "FORMALIZADO_CCB",
+        "parecer": "Cédula de Crédito Bancário (CCB Digital) emitida eletronicamente com registro SHA-256 e assinatura digital qualificada."
+      },
+      {
+        "data": "2026-11-29T21:07:47.927Z",
+        "autor": "Rodrigo Gonçalves (Administrador Geral) (Alçada Executiva Admin)",
+        "acao": "APROVADO_OVERRIDE_ADMIN",
+        "parecer": "Aprovação Excepcional por Override de Administrador. Justificativa formal registrada: \"Certidão positiva com efeitos de negativa anexada aos autos do comitê. Aval com garantia hipotecária de imóvel rural avaliado em R$ 3,2 milhões.\". Hash Auditoria SHA-256: bbb2a76cefc5c710..."
+      },
+      {
+        "data": "2026-11-29T21:07:47.926Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:47.924Z",
+        "autor": "Mesa de Crédito Algorítmica BancoFé",
+        "acao": "CRIACAO_PROPOSTA",
+        "parecer": "Proposta submetida à Mesa de Crédito. Parecer algorítmico inicial: SUBMETIDO_COMITE_RISCO (Score: 920, Rating: AAA)."
+      }
+    ],
+    "dataCriacao": "2026-11-29T21:07:47.924Z",
+    "dataAtualizacao": "2026-11-29T21:07:47.930Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.687Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CEIS / CGU (Inscrição temporária por penalidade contratual municipal.)",
+      "fonteSancao": "CEIS / CGU",
+      "descricaoSancao": "Inscrição temporária por penalidade contratual municipal.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    },
+    "numeroCcbDigital": "CCB-BFE-2026-9389",
+    "hashCcbSha256": "ad6603cced1199a56f369af0a2d60a7d04138696716f013af7824e580a429123"
+  },
+  {
+    "id": "mc-prop-419e0b00",
+    "codigoProtocolo": "MC-2026-9644",
+    "clienteNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+    "clienteDocumento": "00.000.000/0001-91",
+    "clienteTipo": "PJ",
+    "rendaMensalDeclarada": 80000,
+    "patrimonioDeclarado": 4000000,
+    "empresaOrigemId": "bancofe_financeira",
+    "empresaOrigemNome": "BancoFe — Operações Financeiras & CRM",
+    "produtoId": "prod_giro_pj",
+    "produtoNome": "Capital de Giro PJ — CCB",
+    "finalidadeCredito": "Expansão de linha de produção",
+    "valorSolicitado": 350000,
+    "valorAprovado": 350000,
+    "prazoMeses": 36,
+    "taxaMensalPercentual": 0.89,
+    "taxaAnualEfetiva": 11.22,
+    "sistemaAmortizacao": "PRICE",
+    "status": "BLOQUEADO_PREVENTIVO_SANCAO",
+    "statusLabel": "⛔ Alçada Bloqueada (Sanção Governamental)",
+    "scoreBancoFe": 920,
+    "ratingBancoFe": "AAA",
+    "probabilidadeInadimplenciaPD": 0.4,
+    "perdaEsperadaEL": 0.18,
+    "comprometimentoRendaDTI": 14.3,
+    "primeiraParcela": 11405.58,
+    "ultimaParcela": 11405.58,
+    "totalJuros": 60601.05,
+    "totalPagoEstimado": 410601.05,
+    "cetAnualPercentual": 11.22,
+    "parecerAlgoritmico": {
+      "cpfCnpj": "00000000000191",
+      "nomeCliente": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+      "dataAnalise": "29/11/2026 às 21:07:53",
+      "protocoloDecisao": "DEC-BFE-0000-360037",
+      "scoreBancoFe": 920,
+      "ratingBancoFe": "AAA",
+      "probabilidadeInadimplenciaPD": 0.4,
+      "perdaEsperadaELPercentual": 0.18,
+      "decisaoFinal": "SUBMETIDO_COMITE_RISCO",
+      "limiteGlobalPreAprovado": 2000000,
+      "limitesPorProduto": {
+        "financiamentoHabitacionalMaximo": 4400000,
+        "creditoRuralCPRMaximo": 1200000,
+        "capitalGiroPJMaximo": 640000,
+        "homeEquityMaximo": 0,
+        "cartaoCreditoBlackMaximo": 120000,
+        "consignadoFolhaMaximo": 1344000
+      },
+      "taxaJurosMensalRecomendadaPercentual": 0.89,
+      "fatoresPositivos": [
+        "Rating A no SCR Bacen com histórico consistente.",
+        "Certidão Nacional Negativa de Protestos (CENPROT/IEPTB).",
+        "Conformidade plena em órgãos ambientais (SICAR, SEMA-MT, IBAMA) e Desmatamento Zero."
+      ],
+      "fatoresAtencaoOuRisco": [],
+      "condicionantesAprovacao": [
+        "Homologação formal pelo Comitê Executivo de Crédito Agro/Imobiliário BancoFé."
+      ],
+      "dossieComplianceAmbiental": {
+        "cpfCnpjConsultado": "00000000000191",
+        "titularNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+        "dataConsulta": "29/11/2026 às 21:07:53",
+        "protocoloCompliance": "SICAR-ESG-2026-0000-9755",
+        "statusGeral": "CONFORME_ESG_APROVADO",
+        "scoreESG": 88,
+        "imoveisRuraisIdentificados": [],
+        "embargosIdentificados": [],
+        "moratoriaSojaConforme": true,
+        "moratoriaCarneConforme": true,
+        "trabalhoAnalogoEscravoCGFE": false,
+        "parecerConcessaoCreditoRural": {
+          "aprovadoParaCPR": true,
+          "aprovadoParaFinanciamentoHabitacional": true,
+          "limiteMaximoRecomendadoHectares": 0,
+          "observacaoTecnica": "Sem apontamentos de infração ambiental, desmate irregular ou embargos IBAMA/SEMA-MT."
+        },
+        "hashAuditoriaSha256": "esg_sha256_000000_1a22922c2cf"
+      },
+      "dossieSCRBacen": {
+        "cpfCnpj": "00000000000191",
+        "titularNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+        "dataBaseConsulta": "10/2026 (Competência Oficial Bacen Fechada)",
+        "protocoloBacenSCR": "BACEN-SCR-0000-510325",
+        "ratingConsolidadoBacen": "A",
+        "saldoDevedorTotalSFN": 30000,
+        "limitesCreditoDisponiveisSFN": 200000,
+        "totalAVencerSFN": 30000,
+        "totalVencidoSFN": 0,
+        "totalPrejuizoSFN": 0,
+        "percentualPontualidadeHistorica": 99.5,
+        "operacoesDetalhadas": [
+          {
+            "instituicaoFinanceira": "Sistema Financeiro Nacional (Consolidado)",
+            "codigoCompensacao": "SFN",
+            "modalidadeOperacao": "Cartão de Crédito Parcelado",
+            "valorContratado": 30000,
+            "saldoDevedorTotal": 15000,
+            "saldoAVencerAte30Dias": 2500,
+            "saldoAVencer31a60Dias": 2500,
+            "saldoAVencer61a90Dias": 2500,
+            "saldoAVencerAcima360Dias": 0,
+            "saldoVencido": 0,
+            "prejuizoRegistrado": 0,
+            "ratingBacen": "A",
+            "garantiasConstituidas": "Sem garantias reais exigidas"
+          }
+        ],
+        "instituicoesComRelacionamentoAtivo": [
+          "Bancos e Cooperativas do SFN"
+        ],
+        "chavesPixCadastradasDICT": [
+          {
+            "chave": "00000000000191",
+            "tipo": "CPF",
+            "banco": "Banco Conveniado"
+          }
+        ],
+        "parecerCapacidadeEndividamento": {
+          "margemComprometimentoAtualPercentual": 8,
+          "margemLivreParaNovasOperacoesMensal": 17600,
+          "recomendacaoMesa": "APROVAR_SEM_RESTRICAO",
+          "observacaoAuditoria": "Regularidade no SCR Bacen. Capacidade de pagamento plenamente preservada."
+        }
+      },
+      "dossieCartorios": {
+        "cpfCnpj": "00000000000191",
+        "titularNome": "EMPRESA INDUSTRIAL BANCOFE S.A.",
+        "dataPesquisa": "29/11/2026",
+        "protocoloPesquisaCENPROT": "CENPROT-BR-2026-0000-25055",
+        "protocoloPesquisaONR": "ONR-CART-2026-0000-95643",
+        "certidaoNegativaProtestosNacional": true,
+        "totalProtestosAtivos": 0,
+        "valorTotalProtestado": 0,
+        "protestosDetalhes": [],
+        "matriculasLocalizadas": [],
+        "patrimonioImobiliarioTotalEstimado": 0,
+        "patrimonioDesimpedidoParaGarantia": 0,
+        "parecerGarantiasReais": {
+          "elegivelParaHomeEquity": false,
+          "elegivelParaCreditoRuralComGarantia": false,
+          "ltvMaximoRecomendadoPercentual": 50,
+          "observacaoAuditoriaCartoraria": "Certidão de protestos negativa. Não foram localizadas matrículas registradas no CPF."
+        }
+      },
+      "hashDecisaoSha256": "bfe_dec_sha256_00000_1a22922c2cf"
+    },
+    "garantiasApresentadas": [],
+    "deliberacoes": [
+      {
+        "data": "2026-11-29T21:07:53.682Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CNEP / Lei Anticorrupção - Inclusão em acordo de leniência pendente de homologação judicial.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:53.680Z",
+        "autor": "Mesa de Crédito Algorítmica BancoFé",
+        "acao": "CRIACAO_PROPOSTA",
+        "parecer": "Proposta submetida à Mesa de Crédito. Parecer algorítmico inicial: SUBMETIDO_COMITE_RISCO (Score: 920, Rating: AAA)."
+      }
+    ],
+    "dataCriacao": "2026-11-29T21:07:53.680Z",
+    "dataAtualizacao": "2026-11-29T21:07:53.680Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": true,
+      "dataBloqueio": "2026-11-29T21:07:53.682Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CNEP / Lei Anticorrupção (Inclusão em acordo de leniência pendente de homologação judicial.)",
+      "fonteSancao": "CNEP / Lei Anticorrupção",
+      "orgaoSancionador": "Ministério Público Federal / CGU",
+      "descricaoSancao": "Inclusão em acordo de leniência pendente de homologação judicial.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé"
+    }
+  },
+  {
+    "id": "mc-prop-e807d223",
+    "codigoProtocolo": "MC-2026-2377",
+    "clienteNome": "AGRO COMMODITIES EXPORT LTDA",
+    "clienteDocumento": "11.222.333/0001-44",
+    "clienteTipo": "PJ",
+    "rendaMensalDeclarada": 120000,
+    "patrimonioDeclarado": 8500000,
+    "empresaOrigemId": "bancofe_agro",
+    "empresaOrigemNome": "BancoFe Agro",
+    "produtoId": "cpr_agro",
+    "produtoNome": "CPR Financeira Soja 2026/2027",
+    "finalidadeCredito": "Custeio safra",
+    "valorSolicitado": 800000,
+    "valorAprovado": 750000,
+    "prazoMeses": 24,
+    "taxaMensalPercentual": 0.89,
+    "taxaAnualEfetiva": 11.22,
+    "sistemaAmortizacao": "SAC",
+    "status": "FORMALIZADO_CCB",
+    "statusLabel": "CCB Digital Emitida",
+    "scoreBancoFe": 920,
+    "ratingBancoFe": "AAA",
+    "probabilidadeInadimplenciaPD": 0.4,
+    "perdaEsperadaEL": 0.18,
+    "comprometimentoRendaDTI": 31.6,
+    "primeiraParcela": 37925,
+    "ultimaParcela": 31528.13,
+    "totalJuros": 83437.5,
+    "totalPagoEstimado": 833437.5,
+    "cetAnualPercentual": 11.22,
+    "parecerAlgoritmico": {
+      "cpfCnpj": "11222333000144",
+      "nomeCliente": "AGRO COMMODITIES EXPORT LTDA",
+      "dataAnalise": "29/11/2026 às 21:07:53",
+      "protocoloDecisao": "DEC-BFE-1122-641631",
+      "scoreBancoFe": 920,
+      "ratingBancoFe": "AAA",
+      "probabilidadeInadimplenciaPD": 0.4,
+      "perdaEsperadaELPercentual": 0.18,
+      "decisaoFinal": "SUBMETIDO_COMITE_RISCO",
+      "limiteGlobalPreAprovado": 3000000,
+      "limitesPorProduto": {
+        "financiamentoHabitacionalMaximo": 6600000,
+        "creditoRuralCPRMaximo": 1800000,
+        "capitalGiroPJMaximo": 960000,
+        "homeEquityMaximo": 0,
+        "cartaoCreditoBlackMaximo": 150000,
+        "consignadoFolhaMaximo": 2016000
+      },
+      "taxaJurosMensalRecomendadaPercentual": 0.89,
+      "fatoresPositivos": [
+        "Rating A no SCR Bacen com histórico consistente.",
+        "Certidão Nacional Negativa de Protestos (CENPROT/IEPTB).",
+        "Conformidade plena em órgãos ambientais (SICAR, SEMA-MT, IBAMA) e Desmatamento Zero."
+      ],
+      "fatoresAtencaoOuRisco": [],
+      "condicionantesAprovacao": [
+        "Homologação formal pelo Comitê Executivo de Crédito Agro/Imobiliário BancoFé."
+      ],
+      "dossieComplianceAmbiental": {
+        "cpfCnpjConsultado": "11222333000144",
+        "titularNome": "AGRO COMMODITIES EXPORT LTDA",
+        "dataConsulta": "29/11/2026 às 21:07:53",
+        "protocoloCompliance": "SICAR-ESG-2026-1122-2970",
+        "statusGeral": "CONFORME_ESG_APROVADO",
+        "scoreESG": 88,
+        "imoveisRuraisIdentificados": [],
+        "embargosIdentificados": [],
+        "moratoriaSojaConforme": true,
+        "moratoriaCarneConforme": true,
+        "trabalhoAnalogoEscravoCGFE": false,
+        "parecerConcessaoCreditoRural": {
+          "aprovadoParaCPR": true,
+          "aprovadoParaFinanciamentoHabitacional": true,
+          "limiteMaximoRecomendadoHectares": 0,
+          "observacaoTecnica": "Sem apontamentos de infração ambiental, desmate irregular ou embargos IBAMA/SEMA-MT."
+        },
+        "hashAuditoriaSha256": "esg_sha256_112223_1a22922c2d5"
+      },
+      "dossieSCRBacen": {
+        "cpfCnpj": "11222333000144",
+        "titularNome": "AGRO COMMODITIES EXPORT LTDA",
+        "dataBaseConsulta": "10/2026 (Competência Oficial Bacen Fechada)",
+        "protocoloBacenSCR": "BACEN-SCR-1122-530461",
+        "ratingConsolidadoBacen": "A",
+        "saldoDevedorTotalSFN": 30000,
+        "limitesCreditoDisponiveisSFN": 300000,
+        "totalAVencerSFN": 30000,
+        "totalVencidoSFN": 0,
+        "totalPrejuizoSFN": 0,
+        "percentualPontualidadeHistorica": 99.5,
+        "operacoesDetalhadas": [
+          {
+            "instituicaoFinanceira": "Sistema Financeiro Nacional (Consolidado)",
+            "codigoCompensacao": "SFN",
+            "modalidadeOperacao": "Cartão de Crédito Parcelado",
+            "valorContratado": 30000,
+            "saldoDevedorTotal": 15000,
+            "saldoAVencerAte30Dias": 2500,
+            "saldoAVencer31a60Dias": 2500,
+            "saldoAVencer61a90Dias": 2500,
+            "saldoAVencerAcima360Dias": 0,
+            "saldoVencido": 0,
+            "prejuizoRegistrado": 0,
+            "ratingBacen": "A",
+            "garantiasConstituidas": "Sem garantias reais exigidas"
+          }
+        ],
+        "instituicoesComRelacionamentoAtivo": [
+          "Bancos e Cooperativas do SFN"
+        ],
+        "chavesPixCadastradasDICT": [
+          {
+            "chave": "11222333000144",
+            "tipo": "CPF",
+            "banco": "Banco Conveniado"
+          }
+        ],
+        "parecerCapacidadeEndividamento": {
+          "margemComprometimentoAtualPercentual": 8,
+          "margemLivreParaNovasOperacoesMensal": 26400,
+          "recomendacaoMesa": "APROVAR_SEM_RESTRICAO",
+          "observacaoAuditoria": "Regularidade no SCR Bacen. Capacidade de pagamento plenamente preservada."
+        }
+      },
+      "dossieCartorios": {
+        "cpfCnpj": "11222333000144",
+        "titularNome": "AGRO COMMODITIES EXPORT LTDA",
+        "dataPesquisa": "29/11/2026",
+        "protocoloPesquisaCENPROT": "CENPROT-BR-2026-1122-86859",
+        "protocoloPesquisaONR": "ONR-CART-2026-1122-90790",
+        "certidaoNegativaProtestosNacional": true,
+        "totalProtestosAtivos": 0,
+        "valorTotalProtestado": 0,
+        "protestosDetalhes": [],
+        "matriculasLocalizadas": [],
+        "patrimonioImobiliarioTotalEstimado": 0,
+        "patrimonioDesimpedidoParaGarantia": 0,
+        "parecerGarantiasReais": {
+          "elegivelParaHomeEquity": false,
+          "elegivelParaCreditoRuralComGarantia": false,
+          "ltvMaximoRecomendadoPercentual": 50,
+          "observacaoAuditoriaCartoraria": "Certidão de protestos negativa. Não foram localizadas matrículas registradas no CPF."
+        }
+      },
+      "hashDecisaoSha256": "bfe_dec_sha256_11222_1a22922c2d5"
+    },
+    "garantiasApresentadas": [],
+    "deliberacoes": [
+      {
+        "data": "2026-11-29T21:07:53.692Z",
+        "autor": "Diretoria de Crédito BancoFé",
+        "acao": "FORMALIZADO_CCB",
+        "parecer": "Cédula de Crédito Bancário (CCB Digital) emitida eletronicamente com registro SHA-256 e assinatura digital qualificada."
+      },
+      {
+        "data": "2026-11-29T21:07:53.688Z",
+        "autor": "Rodrigo Gonçalves (Administrador Geral) (Alçada Executiva Admin)",
+        "acao": "APROVADO_OVERRIDE_ADMIN",
+        "parecer": "Aprovação Excepcional por Override de Administrador. Justificativa formal registrada: \"Certidão positiva com efeitos de negativa anexada aos autos do comitê. Aval com garantia hipotecária de imóvel rural avaliado em R$ 3,2 milhões.\". Hash Auditoria SHA-256: 81713f540ed17b1d..."
+      },
+      {
+        "data": "2026-11-29T21:07:53.687Z",
+        "autor": "Compliance & Monitoramento Regulatório BancoFé",
+        "acao": "BLOQUEADO_PREVENTIVO_SANCAO",
+        "parecer": "Alçada de crédito suspensa preventivamente. Detecção de sanção governamental ativa (CEIS / CGU - Inscrição temporária por penalidade contratual municipal.). Deliberação e emissão de CCB congeladas cautelarmente."
+      },
+      {
+        "data": "2026-11-29T21:07:53.685Z",
+        "autor": "Mesa de Crédito Algorítmica BancoFé",
+        "acao": "CRIACAO_PROPOSTA",
+        "parecer": "Proposta submetida à Mesa de Crédito. Parecer algorítmico inicial: SUBMETIDO_COMITE_RISCO (Score: 920, Rating: AAA)."
+      }
+    ],
+    "dataCriacao": "2026-11-29T21:07:53.685Z",
+    "dataAtualizacao": "2026-11-29T21:07:53.692Z",
+    "bloqueioPreventivoSancao": {
+      "bloqueado": false,
+      "dataBloqueio": "2026-11-29T21:07:53.687Z",
+      "motivo": "Sanção Governamental Ativa Detectada: CEIS / CGU (Inscrição temporária por penalidade contratual municipal.)",
+      "fonteSancao": "CEIS / CGU",
+      "descricaoSancao": "Inscrição temporária por penalidade contratual municipal.",
+      "bloqueadoPor": "Motor de Compliance e Sanções Governamentais BancoFé",
+      "overrideAdmin": {
+        "aprovado": true,
+        "aprovadoPor": "Rodrigo Gonçalves (Administrador Geral)",
+        "dataAprovacao": "2026-11-29T21:07:53.688Z",
+        "justificativa": "Certidão positiva com efeitos de negativa anexada aos autos do comitê. Aval com garantia hipotecária de imóvel rural avaliado em R$ 3,2 milhões.",
+        "limiteRestabelecido": 750000,
+        "condicoes": [
+          "Hipoteca de primeiro grau averbada",
+          "Monitoramento semanal de certidões"
+        ],
+        "hashAuditoria": "81713f540ed17b1d7573a7aeff65308d29e26c6d0194d341bd48175835eb844a"
+      }
+    },
+    "numeroCcbDigital": "CCB-BFE-2026-4049",
+    "hashCcbSha256": "beb1317723abb802a242dea5124ffbcb4b33ac302b964e31c8f8b1ab516ef3f6"
   }
 ]

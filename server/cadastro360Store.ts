@@ -530,6 +530,146 @@ export class Cadastro360Store {
   }
 
   // ==========================================
+  // GESTÃO DE ALÇADA DE CRÉDITO & BLOQUEIO PREVENTIVO POR SANÇÃO
+  // ==========================================
+
+  public obterClientePorDocumentoOuId(identificador: string): ClienteEmpresa360 | undefined {
+    const limpo = identificador.replace(/\D/g, "");
+    return this.clientes.find(
+      (c) => c.id === identificador || c.cnpj.replace(/\D/g, "") === limpo
+    );
+  }
+
+  public aplicarBloqueioPreventivoSancao(
+    identificador: string,
+    sancaoInfo: {
+      fonte: string;
+      orgaoSancionador?: string;
+      descricao: string;
+      processo?: string;
+      sancionado?: string;
+      tipo?: string;
+    },
+    autor: string = "Motor de Compliance & Sanções BancoFé"
+  ): ClienteEmpresa360 {
+    const cliente = this.obterClientePorDocumentoOuId(identificador);
+    if (!cliente) {
+      throw new Error(`Cliente com identificador ${identificador} não encontrado no Cadastro 360.`);
+    }
+
+    const agora = new Date().toISOString();
+    const limiteAnterior = cliente.limitesOperacionais.limiteDisponivelTotal;
+
+    // Atualiza status da alçada e congela limites preventivamente
+    cliente.limitesOperacionais.statusAlcada = "BLOQUEADO_PREVENTIVO_SANCAO";
+    cliente.limitesOperacionais.limiteDisponivelTotal = 0;
+
+    // Marca sublimites como bloqueados
+    for (const sub of cliente.limitesOperacionais.sublimites) {
+      sub.limiteDisponivel = 0;
+      sub.status = "bloqueado";
+    }
+
+    // Registra o bloqueio preventivo estruturado
+    cliente.limitesOperacionais.bloqueioPreventivo = {
+      bloqueado: true,
+      dataBloqueio: agora,
+      motivo: `Bloqueio Preventivo Automático: Sanção Governamental Ativa detectada (${sancaoInfo.fonte} - ${sancaoInfo.descricao})`,
+      sancaoDetectada: sancaoInfo,
+      bloqueadoPor: autor,
+      limiteAnterior,
+      historico: [
+        {
+          data: agora,
+          evento: "BLOQUEIO_PREVENTIVO_APLICADO",
+          autor,
+          detalhes: `Alçada de crédito suspensa preventivamente. Detecção de sanção ativa em ${sancaoInfo.fonte}. Operações cautelarmente congeladas.`,
+        },
+      ],
+    };
+
+    cliente.statusCadastral = "restricao_compliance";
+    cliente.atualizadoEm = agora;
+
+    this.salvarClientes();
+    return cliente;
+  }
+
+  public aprovarOverrideAlcadaAdmin(
+    identificador: string,
+    params: {
+      adminNome: string;
+      justificativa: string;
+      limiteRestabelecido?: number;
+      condicoes?: string[];
+    }
+  ): ClienteEmpresa360 {
+    const cliente = this.obterClientePorDocumentoOuId(identificador);
+    if (!cliente) {
+      throw new Error(`Cliente com identificador ${identificador} não encontrado no Cadastro 360.`);
+    }
+
+    if (!params.justificativa || params.justificativa.trim().length < 15) {
+      throw new Error("Justificativa formal do Administrador é obrigatória e deve conter fundamentação detalhada (mínimo 15 caracteres).");
+    }
+
+    const agora = new Date().toISOString();
+    const bloq = cliente.limitesOperacionais.bloqueioPreventivo;
+    const novoLimite = params.limiteRestabelecido !== undefined
+      ? params.limiteRestabelecido
+      : (bloq?.limiteAnterior || cliente.limitesOperacionais.limiteGlobalAprovado);
+
+    const hashAuditoria = gerarSha256(
+      `OVERRIDE_ADMIN_${cliente.cnpj}_${params.adminNome}_${agora}_${params.justificativa}`
+    );
+
+    cliente.limitesOperacionais.statusAlcada = "APROVADO_OVERRIDE_ADMIN";
+    cliente.limitesOperacionais.limiteDisponivelTotal = novoLimite;
+    cliente.limitesOperacionais.aprovadoPor = `${params.adminNome} (Alçada Executiva Admin)`;
+    cliente.limitesOperacionais.dataAprovacaoAlcada = agora;
+    cliente.limitesOperacionais.nivelAlcada = "Comitê Executivo";
+
+    // Restaura sublimites
+    for (const sub of cliente.limitesOperacionais.sublimites) {
+      sub.status = "ativo";
+      sub.limiteDisponivel = sub.limiteAprovado - sub.limiteTomado;
+    }
+
+    if (cliente.limitesOperacionais.bloqueioPreventivo) {
+      cliente.limitesOperacionais.bloqueioPreventivo.bloqueado = false;
+      cliente.limitesOperacionais.bloqueioPreventivo.overrideAdmin = {
+        aprovado: true,
+        aprovadoPor: params.adminNome,
+        dataAprovacao: agora,
+        justificativa: params.justificativa,
+        limiteRestabelecido: novoLimite,
+        condicoes: params.condicoes || ["Acompanhamento quinzenal pelo Comitê de Risco"],
+        hashAuditoria,
+      };
+      cliente.limitesOperacionais.bloqueioPreventivo.historico = cliente.limitesOperacionais.bloqueioPreventivo.historico || [];
+      cliente.limitesOperacionais.bloqueioPreventivo.historico.push({
+        data: agora,
+        evento: "OVERRIDE_ADMIN_APROVADO",
+        autor: params.adminNome,
+        detalhes: `Alçada de crédito desbloqueada excepcionalmente pelo Administrador. Justificativa: "${params.justificativa}". Limite restabelecido: R$ ${novoLimite.toLocaleString("pt-BR")}. Hash Auditoria: ${hashAuditoria.substring(0, 16)}...`,
+      });
+    }
+
+    cliente.statusCadastral = "homologado";
+    cliente.atualizadoEm = agora;
+
+    this.salvarClientes();
+    return cliente;
+  }
+
+  public listarAlcadasBloqueadas(): ClienteEmpresa360[] {
+    return this.clientes.filter(
+      (c) => c.limitesOperacionais.statusAlcada === "BLOQUEADO_PREVENTIVO_SANCAO" ||
+             c.limitesOperacionais.bloqueioPreventivo?.bloqueado === true
+    );
+  }
+
+  // ==========================================
   // SEED DATA & GERADORES DE CHECKLIST
   // ==========================================
 

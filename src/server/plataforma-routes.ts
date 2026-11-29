@@ -1552,6 +1552,51 @@ export function registerPlataformaWebAndApis(app: any) {
     }
   });
 
+  app.post("/api/v1/mesa-credito/override-admin", (req: Request, res: Response) => {
+    try {
+      const { id, justificativa, novoValorAprovado, condicoes, operadorNome } = req.body;
+      if (!id) {
+        return res.status(400).json({ sucesso: false, erro: "ID da proposta é obrigatório." });
+      }
+      if (!justificativa || justificativa.trim().length < 15) {
+        return res.status(400).json({
+          sucesso: false,
+          erro: "Justificativa formal do Administrador é obrigatória e deve conter fundamentação detalhada (mínimo 15 caracteres).",
+        });
+      }
+
+      const adminNome = operadorNome || (req as any).usuario?.nome || "Rodrigo Gonçalves (Administrador)";
+      const proposta = servicoMesaCredito.aprovarOverrideAdmin({
+        id,
+        adminNome,
+        justificativa,
+        novoValorAprovado: novoValorAprovado ? Number(novoValorAprovado) : undefined,
+        condicoes: condicoes || ["Exigência de garantia fidejussória complementar", "Acompanhamento pelo Comitê"],
+      });
+
+      res.json({ sucesso: true, mensagem: "Override de Administrador aprovado com sucesso.", proposta });
+    } catch (e: any) {
+      res.status(500).json({ sucesso: false, erro: e.message });
+    }
+  });
+
+  app.post("/api/v1/mesa-credito/bloquear-sancao", (req: Request, res: Response) => {
+    try {
+      const { documento, fonte, descricao, orgao } = req.body;
+      if (!documento) {
+        return res.status(400).json({ sucesso: false, erro: "Documento (CPF ou CNPJ) é obrigatório." });
+      }
+      const afetadas = servicoMesaCredito.bloquearPropostasPorCpfCnpj(documento, {
+        fonte: fonte || "CEIS/CNEP/TCU",
+        orgaoSancionador: orgao || "Controladoria-Geral da União",
+        descricao: descricao || "Sanção governamental ativa identificada em base oficial",
+      });
+      res.json({ sucesso: true, totalBloqueadas: afetadas.length, propostas: afetadas });
+    } catch (e: any) {
+      res.status(500).json({ sucesso: false, erro: e.message });
+    }
+  });
+
   app.post("/api/v1/mesa-credito/nova-proposta", (req: Request, res: Response) => {
     try {
       const b = req.body;

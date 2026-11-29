@@ -667,6 +667,9 @@ export async function processarVarreduraCnpj(db, cnpjRaw, { fnConsultarCnpj, usu
     d.alertasMonitoramento.unshift(alt);
     registrarNotificacaoSino(d, alt);
     config.totalAlertasGerados = (config.totalAlertasGerados || 0) + 1;
+    if (alt.categoria === 'SANCOES' || alt.tipo?.startsWith('SANCAO_')) {
+      acionarBloqueioPreventivoAlcada(db, cnpj, alt);
+    }
   }
 
   // Atualiza metadados do monitoramento
@@ -815,6 +818,9 @@ export function simularEventoMonitoramento(db, cnpjRaw, { tipoEvento, dados = {}
     d.alertasMonitoramento.unshift(alt);
     registrarNotificacaoSino(d, alt);
     mon.totalAlertasGerados = (mon.totalAlertasGerados || 0) + 1;
+    if (alt.categoria === 'SANCOES' || alt.tipo?.startsWith('SANCAO_')) {
+      acionarBloqueioPreventivoAlcada(db, cnpj, alt);
+    }
   }
 
   mon.ultimoSnapshot = snapNovo;
@@ -827,5 +833,186 @@ export function simularEventoMonitoramento(db, cnpjRaw, { tipoEvento, dados = {}
     simulacao: tipoEvento,
     alertasGerados: alertas.length,
     alertas,
+  };
+}
+
+/**
+ * Aciona o bloqueio preventivo automático de alçada de crédito para a empresa/contraparte.
+ */
+export function acionarBloqueioPreventivoAlcada(db, cnpjRaw, alerta, { autor = 'Motor de Compliance & Sanções BancoFé' } = {}) {
+  const cnpj = limpar(cnpjRaw);
+  const d = garantirEstadoMonitoramento(db);
+  d.bloqueiosAlcada = d.bloqueiosAlcada || {};
+  const agora = new Date().toISOString();
+
+  const bloqueioRegistro = {
+    id: `bloq-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
+    cnpj,
+    cnpjFormatado: formatarCnpj(cnpj),
+    razaoSocial: alerta?.razaoSocial || (d.monitoramentoCnpj?.[cnpj]?.razaoSocial) || 'Empresa Bloqueada',
+    status: 'BLOQUEADO_PREVENTIVO_SANCAO',
+    ativo: true,
+    dataBloqueio: agora,
+    bloqueadoPor: autor,
+    motivo: alerta?.descricao || 'Detecção de Sanção Governamental Ativa (CEIS/CNEP/TCU/Governo)',
+    sancao: {
+      tipo: alerta?.tipo || 'SANCAO_GOVERNAMENTAL_SOCIO',
+      orgao: alerta?.detalhesDiff?.depois?.orgao || 'Controladoria-Geral da União / TCU',
+      descricao: alerta?.detalhesDiff?.depois?.descricao || alerta?.descricao || 'Sanção restritiva ativa identificada',
+      dataPublicacao: alerta?.detalhesDiff?.depois?.dataPublicacao || agora.split('T')[0],
+      processo: alerta?.detalhesDiff?.depois?.processo || 'PROCESSO-SANC-BFE',
+      sancionado: alerta?.socioAfetado?.nome || alerta?.razaoSocial || 'Contraparte',
+    },
+    alertaOrigemId: alerta?.id,
+    overrideAdmin: null,
+    historico: [
+      {
+        data: agora,
+        evento: 'BLOQUEIO_PREVENTIVO_AUTOMATICO',
+        autor,
+        detalhes: `Alçada de crédito suspensa preventivamente pelo sistema devido à detecção de sanção governamental ativa. Operações cautelarmente congeladas.`,
+      },
+    ],
+  };
+
+  d.bloqueiosAlcada[cnpj] = bloqueioRegistro;
+
+  if (alerta) {
+    alerta.bloqueioAlcadaPreventivoAtivo = true;
+    alerta.statusAlcada = 'BLOQUEADO_PREVENTIVO_SANCAO';
+    alerta.bloqueioAlcadaId = bloqueioRegistro.id;
+    alerta.acaoRecomendada = 'BLOQUEIO PREVENTIVO DE ALÇADA ATIVADO AUTOMATICAMENTE: Concessão de crédito, limites e emissão de CCB congelados. Requer override com justificativa formal de Administrador.';
+  }
+
+  // Notificação urgente no sino do ERP
+  d.notificacoes = d.notificacoes || [];
+  d.notificacoes.unshift({
+    id: `notif-bloq-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
+    tipo: 'BLOQUEIO_ALCADA_SANCAO',
+    icone: '⛔',
+    titulo: `⛔ Alçada de Crédito Bloqueada Preventivamente: ${bloqueioRegistro.razaoSocial}`,
+    mensagem: `Sanção governamental ativa detectada (${bloqueioRegistro.sancao.tipo}). As alçadas de crédito e emissão de CCB foram suspensas preventivamente. Pendente de deliberação executiva de Administrador.`,
+    lida: false,
+    criadoEm: agora,
+    link: `/admin/consulta-cpf?aba=vigilancia&cnpj=${cnpj}`,
+    severidade: 'critico',
+  });
+
+  return bloqueioRegistro;
+}
+
+/**
+ * Executa a liberação excepcional (override) da alçada de crédito pelo Administrador com justificativa formal.
+ */
+export function aprovarOverrideAlcadaAdmin(db, cnpjRaw, { adminNome, justificativa, limiteRestabelecido, condicoes = [] }) {
+  const cnpj = limpar(cnpjRaw);
+  const d = garantirEstadoMonitoramento(db);
+
+  if (!justificativa || justificativa.trim().length < 15) {
+    throw new Error('Justificativa formal do Administrador é obrigatória e deve conter fundamentação detalhada (mínimo 15 caracteres).');
+  }
+
+  d.bloqueiosAlcada = d.bloqueiosAlcada || {};
+  const bloqueio = d.bloqueiosAlcada[cnpj];
+  const agora = new Date().toISOString();
+
+  const hashAuditoria = crypto
+    .createHash('sha256')
+    .update(`OVERRIDE_ADMIN_${cnpj}_${adminNome}_${agora}_${justificativa}`)
+    .digest('hex');
+
+  const overrideInfo = {
+    aprovado: true,
+    aprovadoPor: adminNome,
+    dataAprovacao: agora,
+    justificativa,
+    limiteRestabelecido: Number(limiteRestabelecido) || 1000000,
+    condicoes,
+    hashAuditoria,
+  };
+
+  if (bloqueio) {
+    bloqueio.ativo = false;
+    bloqueio.status = 'APROVADO_OVERRIDE_ADMIN';
+    bloqueio.overrideAdmin = overrideInfo;
+    bloqueio.historico.push({
+      data: agora,
+      evento: 'OVERRIDE_ADMIN_APROVADO',
+      autor: adminNome,
+      detalhes: `Alçada desbloqueada excepcionalmente pelo Administrador. Justificativa: "${justificativa}". Hash Auditoria: ${hashAuditoria.substring(0, 16)}...`,
+    });
+  } else {
+    d.bloqueiosAlcada[cnpj] = {
+      id: `bloq-lib-${Date.now()}`,
+      cnpj,
+      cnpjFormatado: formatarCnpj(cnpj),
+      razaoSocial: d.monitoramentoCnpj?.[cnpj]?.razaoSocial || 'Empresa',
+      status: 'APROVADO_OVERRIDE_ADMIN',
+      ativo: false,
+      dataBloqueio: agora,
+      bloqueadoPor: 'Sistema',
+      motivo: 'Alçada liberada preventivamente por Override',
+      sancao: { tipo: 'NENHUMA_OU_LIBERADA' },
+      overrideAdmin: overrideInfo,
+      historico: [],
+    };
+  }
+
+  // Atualiza alertas correlatos
+  for (const alt of d.alertasMonitoramento || []) {
+    if (limpar(alt.cnpj || '') === cnpj && (alt.categoria === 'SANCOES' || alt.tipo?.startsWith('SANCAO_'))) {
+      alt.statusAlcada = 'APROVADO_OVERRIDE_ADMIN';
+      alt.bloqueioAlcadaPreventivoAtivo = false;
+      alt.overrideAdmin = overrideInfo;
+      alt.historico = alt.historico || [];
+      alt.historico.push({
+        acao: 'OVERRIDE_ADMIN_APROVADO',
+        em: agora,
+        por: adminNome,
+        observacao: `Alçada de crédito desbloqueada excepcionalmente pelo Administrador com justificativa formal registrada.`,
+      });
+    }
+  }
+
+  // Notificação no sino
+  d.notificacoes = d.notificacoes || [];
+  d.notificacoes.unshift({
+    id: `notif-lib-${Date.now()}-${crypto.randomBytes(3).toString('hex')}`,
+    tipo: 'OVERRIDE_ALCADA_APROVADO',
+    icone: '🔓',
+    titulo: `🔓 Alçada de Crédito Desbloqueada por Admin: ${d.bloqueiosAlcada[cnpj].razaoSocial}`,
+    mensagem: `O Administrador ${adminNome} aprovou o desbloqueio excepcional da alçada com justificativa formal registrada em auditoria.`,
+    lida: false,
+    criadoEm: agora,
+    link: `/admin/consulta-cpf?aba=vigilancia&cnpj=${cnpj}`,
+    severidade: 'informativo',
+  });
+
+  return d.bloqueiosAlcada[cnpj];
+}
+
+/**
+ * Lista todos os bloqueios preventivos de alçada cadastrados no ERP.
+ */
+export function listarBloqueiosAlcada(db) {
+  const d = garantirEstadoMonitoramento(db);
+  return Object.values(d.bloqueiosAlcada || {});
+}
+
+/**
+ * Retorna o status de alçada para um CNPJ específico.
+ */
+export function obterStatusAlcada(db, cnpjRaw) {
+  const cnpj = limpar(cnpjRaw);
+  const d = garantirEstadoMonitoramento(db);
+  const bloq = d.bloqueiosAlcada?.[cnpj];
+  if (bloq) return bloq;
+  return {
+    cnpj,
+    cnpjFormatado: formatarCnpj(cnpj),
+    status: 'ATIVO',
+    ativo: false,
+    bloqueado: false,
+    motivo: 'Sem bloqueios de alçada ativos.',
   };
 }

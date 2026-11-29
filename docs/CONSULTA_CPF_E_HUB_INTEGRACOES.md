@@ -37,3 +37,23 @@ Vigilância contínua 24/7 sobre a base societária de empresas sob monitorament
   - `POST /api/admin/consulta-cpf/monitoramento/alertas/:id/despachar`: Despacho formal para Mesa de Crédito ou Compliance.
   - `POST /api/admin/consulta-cpf/monitoramento/executar-varredura`: Execução forçada de varredura geral em todas as empresas.
   - `POST /api/admin/consulta-cpf/monitoramento/simular-evento`: Simulador homologatório de eventos societários e regulatórios.
+
+## Bloqueio Preventivo Automático de Alçadas de Crédito & Override de Administrador
+
+Governança e controle de risco de crédito integrado quando for detectada sanção governamental ativa:
+- **Bloqueio Preventivo Imediato:** Assim que o motor de monitoramento societário ou de bureaus detecta apontamento sancionador em lista restritiva governamental (CEIS/CGU, CNEP/Anticorrupção, CEPIM, Acórdãos TCU, Lista Suja de Trabalho Escravo ou OFAC/ONU), as alçadas de crédito da contraparte são bloqueadas automaticamente:
+  - Status da alçada migra para `BLOQUEADO_PREVENTIVO_SANCAO`.
+  - Limites operacionais disponíveis são congelados cautelarmente para `R$ 0,00`.
+  - A esteira ordinária de concessão de crédito e emissão de Cédulas de Crédito Bancário (CCBs Digitais) fica suspensa e rejeita operações com mensagem expressa de impedimento regulatório.
+  - Alerta crítico é registrado na Central de Notificações do sino do ERP.
+- **Opção de Desbloqueio e Aprovação Excepcional por Administrador (Override):**
+  - Apenas usuários com perfil de Administrador (`admin` / comitê executivo) possuem prerrogativa para deliberar sobre alçadas bloqueadas por sanção.
+  - Exigência de justificativa formal detalhada (mínimo 15 caracteres) contendo a fundamentação técnica e jurídica (ex: efeito suspensivo concedido em mandado de segurança, mitigação por garantia real complementar ou parecer jurídico do comitê de risco).
+  - Registro imutável em trilha de auditoria com hash criptográfico SHA-256 (`OVERRIDE_ADMIN_{documento}_{admin}_{data}_{justificativa}`).
+  - Ao aprovar o override, o status da alçada migra para `APROVADO_OVERRIDE_ADMIN`, restaurando os limites e permitindo a formalização da CCB Digital.
+- **Endpoints de Alçada & Override:**
+  - `GET /api/admin/consulta-cpf/monitoramento/alcada-credito/bloqueios`: Lista todos os bloqueios preventivos vigentes no ERP.
+  - `GET /api/admin/consulta-cpf/monitoramento/alcada-credito/status/:cnpj`: Retorna o status de alçada e histórico de deliberações.
+  - `POST /api/admin/consulta-cpf/monitoramento/alcada-credito/aprovar-override`: Endpoint exclusivo de Administrador para liberação de alçada com justificativa formal.
+  - `POST /api/admin/consulta-cpf/monitoramento/alcada-credito/bloquear-preventivo`: Acionamento preventivo de alçada.
+  - `POST /api/v1/mesa-credito/override-admin`: Deliberação excepcional de propostas da Mesa de Crédito por Administrador.

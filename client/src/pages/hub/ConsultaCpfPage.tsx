@@ -1023,6 +1023,35 @@ function AbaAlertasQsa({ dossieAtual, aoAbrirDossie }) {
   const [executandoVarredura, setExecutandoVarredura] = useState(false);
   const [despachandoId, setDespachandoId] = useState(null);
 
+  const [modalOverride, setModalOverride] = useState(null);
+  const [justificativaOverride, setJustificativaOverride] = useState('');
+  const [limiteOverride, setLimiteOverride] = useState(1000000);
+  const [salvandoOverride, setSalvandoOverride] = useState(false);
+
+  const executarOverrideAlcada = async (e) => {
+    e.preventDefault();
+    if (!justificativaOverride || justificativaOverride.trim().length < 15) {
+      toast('A justificativa formal do Administrador é obrigatória (mínimo 15 caracteres).', 'error');
+      return;
+    }
+    setSalvandoOverride(true);
+    try {
+      await api.post(`${API}/monitoramento/alcada-credito/aprovar-override`, {
+        cnpj: modalOverride.cnpj,
+        justificativa: justificativaOverride,
+        limiteRestabelecido: Number(limiteOverride),
+      });
+      toast(`Alçada de crédito desbloqueada com sucesso para ${modalOverride.razaoSocial || modalOverride.cnpj}!`);
+      setModalOverride(null);
+      setJustificativaOverride('');
+      await carregarDados();
+    } catch (err) {
+      toast(err.message || 'Erro ao aprovar override de alçada', 'error');
+    } finally {
+      setSalvandoOverride(false);
+    }
+  };
+
   const [simulacao, setSimulacao] = useState({
     cnpj: '53.338.003/0001-04',
     razaoSocial: 'BANCOFE HOLDING S.A.',
@@ -1320,6 +1349,49 @@ function AbaAlertasQsa({ dossieAtual, aoAbrirDossie }) {
                     )}
                   </div>
 
+                  {(alerta.categoria === 'SANCOES' || alerta.tipo?.startsWith('SANCAO_') || alerta.bloqueioAlcadaPreventivoAtivo) && (
+                    <div
+                      style={{
+                        padding: '10px 14px',
+                        borderRadius: 8,
+                        background: alerta.statusAlcada === 'APROVADO_OVERRIDE_ADMIN' || alerta.overrideAdmin ? '#ECFDF5' : '#FEF2F2',
+                        border: `1.5px solid ${alerta.statusAlcada === 'APROVADO_OVERRIDE_ADMIN' || alerta.overrideAdmin ? '#10B981' : '#EF4444'}`,
+                      }}
+                    >
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                          <span style={{ fontSize: 20 }}>{alerta.statusAlcada === 'APROVADO_OVERRIDE_ADMIN' || alerta.overrideAdmin ? '✅' : '⛔'}</span>
+                          <div>
+                            <strong style={{ fontSize: 13, color: alerta.statusAlcada === 'APROVADO_OVERRIDE_ADMIN' || alerta.overrideAdmin ? '#065F46' : '#991B1B' }}>
+                              {alerta.statusAlcada === 'APROVADO_OVERRIDE_ADMIN' || alerta.overrideAdmin
+                                ? 'ALÇADA DE CRÉDITO LIBERADA COM OVERRIDE DE ADMIN'
+                                : 'ALÇADA DE CRÉDITO BLOQUEADA PREVENTIVAMENTE (SANÇÃO ATIVA)'}
+                            </strong>
+                            <div style={{ fontSize: 11, color: alerta.statusAlcada === 'APROVADO_OVERRIDE_ADMIN' || alerta.overrideAdmin ? '#047857' : '#B91C1C', marginTop: 2 }}>
+                              {alerta.statusAlcada === 'APROVADO_OVERRIDE_ADMIN' || alerta.overrideAdmin
+                                ? `Aprovado por ${alerta.overrideAdmin?.aprovadoPor || 'Administrador'} • Justificativa: "${alerta.overrideAdmin?.justificativa}"`
+                                : 'Concessão de crédito, limites e emissão de CCB congelados preventivamente por sanção governamental ativa.'}
+                            </div>
+                          </div>
+                        </div>
+                        {!alerta.overrideAdmin && alerta.statusAlcada !== 'APROVADO_OVERRIDE_ADMIN' && (
+                          <button
+                            type="button"
+                            className="btn btn-sm"
+                            onClick={() => {
+                              setModalOverride(alerta);
+                              setJustificativaOverride('');
+                              setLimiteOverride(1000000);
+                            }}
+                            style={{ background: 'linear-gradient(135deg, #D97706 0%, #DC2626 100%)', color: '#fff', border: 'none', fontWeight: 700, fontSize: 11, padding: '4px 12px' }}
+                          >
+                            🛡️ Desbloquear Alçada (Admin)
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  )}
+
                   <div style={{ display: 'flex', gap: 8, justifyContent: 'flex-end', flexWrap: 'wrap', paddingTop: 4 }}>
                     <button
                       type="button"
@@ -1519,6 +1591,69 @@ function AbaAlertasQsa({ dossieAtual, aoAbrirDossie }) {
             </button>
           </div>
         </form>
+      )}
+
+      {modalOverride && (
+        <div style={{ position: 'fixed', inset: 0, zIndex: 9999, background: 'rgba(0,0,0,0.7)', backdropFilter: 'blur(3px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: 16 }}>
+          <div style={{ background: '#fff', borderRadius: 12, maxWidth: 540, width: '100%', padding: 24, boxShadow: '0 20px 25px -5px rgba(0, 0, 0, 0.5)', display: 'flex', flexDirection: 'column', gap: 14 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
+              <div>
+                <h4 style={{ margin: 0, fontSize: 16, color: '#991B1B', display: 'flex', alignItems: 'center', gap: 6 }}>
+                  <span>🛡️</span> Desbloqueio Excepcional de Alçada — Override de Administrador
+                </h4>
+                <div style={{ fontSize: 12, color: '#6B7280', marginTop: 4 }}>
+                  Empresa: <strong>{modalOverride.razaoSocial || modalOverride.cnpj}</strong> ({mascaraCpfCnpj(modalOverride.cnpj)})
+                </div>
+              </div>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setModalOverride(null)}>✕</button>
+            </div>
+
+            <div style={{ background: '#FEF2F2', border: '1px solid #FCA5A5', padding: 12, borderRadius: 8, fontSize: 12, color: '#991B1B' }}>
+              <strong>⚠️ Responsabilidade Regulatória:</strong> A contraparte ou seus administradores possuem sanção governamental ativa (CEIS/CNEP/TCU). O desbloqueio exige parecer fundamentado e registro formal em trilha de auditoria SHA-256.
+            </div>
+
+            <form onSubmit={executarOverrideAlcada} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+              <label style={{ display: 'block' }}>
+                <span style={rotulo}>Limite Operacional a Restabelecer (R$) *</span>
+                <input
+                  type="number"
+                  style={input}
+                  min="1000"
+                  step="1000"
+                  required
+                  value={limiteOverride}
+                  onChange={(e) => setLimiteOverride(e.target.value)}
+                />
+              </label>
+
+              <label style={{ display: 'block' }}>
+                <span style={rotulo}>Justificativa Formal do Administrador (min. 15 caracteres) *</span>
+                <textarea
+                  style={{ ...input, minHeight: 90 }}
+                  required
+                  minLength={15}
+                  placeholder="Fundamente formalmente a liberação da alçada (ex: efeito suspensivo judicial, exigência de garantia real adicional com LTV < 50%, ou parecer jurídico anexo)..."
+                  value={justificativaOverride}
+                  onChange={(e) => setJustificativaOverride(e.target.value)}
+                />
+              </label>
+
+              <div style={{ display: 'flex', justifyContent: 'flex-end', gap: 8, marginTop: 6 }}>
+                <button type="button" className="btn btn-ghost" onClick={() => setModalOverride(null)} disabled={salvandoOverride}>
+                  Cancelar
+                </button>
+                <button
+                  type="submit"
+                  className="btn btn-primary"
+                  disabled={salvandoOverride}
+                  style={{ background: 'linear-gradient(135deg, #D97706 0%, #DC2626 100%)', color: '#fff', border: 'none', fontWeight: 700 }}
+                >
+                  {salvandoOverride ? 'Processando...' : '🔓 Confirmar Desbloqueio de Alçada'}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
       )}
     </div>
   );

@@ -288,16 +288,54 @@
           "status": "ativo"
         }
       ],
-      "dataAprovacaoAlcada": "2026-11-26T13:28:19.909Z",
-      "aprovadoPor": "Mesa de Crédito BancoFe",
-      "nivelAlcada": "Gerente de Risco",
-      "validadeLimite": "2027-11-26T13:28:19.909Z"
+      "dataAprovacaoAlcada": "2026-11-29T21:07:53.704Z",
+      "aprovadoPor": "Rodrigo Gonçalves (Administrador) (Alçada Executiva Admin)",
+      "nivelAlcada": "Comitê Executivo",
+      "validadeLimite": "2027-11-26T13:28:19.909Z",
+      "statusAlcada": "APROVADO_OVERRIDE_ADMIN",
+      "bloqueioPreventivo": {
+        "bloqueado": false,
+        "dataBloqueio": "2026-11-29T21:07:53.703Z",
+        "motivo": "Bloqueio Preventivo Automático: Sanção Governamental Ativa detectada (CEIS / CGU - Empresa suspensa temporariamente de licitar.)",
+        "sancaoDetectada": {
+          "fonte": "CEIS / CGU",
+          "orgaoSancionador": "CGU",
+          "descricao": "Empresa suspensa temporariamente de licitar."
+        },
+        "bloqueadoPor": "Motor de Risco BancoFé",
+        "limiteAnterior": 1000000,
+        "historico": [
+          {
+            "data": "2026-11-29T21:07:53.703Z",
+            "evento": "BLOQUEIO_PREVENTIVO_APLICADO",
+            "autor": "Motor de Risco BancoFé",
+            "detalhes": "Alçada de crédito suspensa preventivamente. Detecção de sanção ativa em CEIS / CGU. Operações cautelarmente congeladas."
+          },
+          {
+            "data": "2026-11-29T21:07:53.704Z",
+            "evento": "OVERRIDE_ADMIN_APROVADO",
+            "autor": "Rodrigo Gonçalves (Administrador)",
+            "detalhes": "Alçada de crédito desbloqueada excepcionalmente pelo Administrador. Justificativa: \"Comitê Executivo deliberou favoravelmente com mitigação por trava bancária de 100% dos recebíveis de cartão e duplicatas.\". Limite restabelecido: R$ 1.000.000. Hash Auditoria: cf33e261d2c332d4..."
+          }
+        ],
+        "overrideAdmin": {
+          "aprovado": true,
+          "aprovadoPor": "Rodrigo Gonçalves (Administrador)",
+          "dataAprovacao": "2026-11-29T21:07:53.704Z",
+          "justificativa": "Comitê Executivo deliberou favoravelmente com mitigação por trava bancária de 100% dos recebíveis de cartão e duplicatas.",
+          "limiteRestabelecido": 1000000,
+          "condicoes": [
+            "Acompanhamento quinzenal pelo Comitê de Risco"
+          ],
+          "hashAuditoria": "cf33e261d2c332d4e27616c75fa91d61b87c19a384d0afaaa6e7d74974a80d4c"
+        }
+      }
     },
     "garantiasColaterais": [],
     "historicoOperacoes": [],
     "percentualCompletudeCadastral": 8,
     "criadoEm": "2026-11-26T13:28:19.909Z",
-    "atualizadoEm": "2026-11-26T13:28:19.951Z"
+    "atualizadoEm": "2026-11-29T21:07:53.704Z"
   },
   {
     "id": "cli-360-mwxl7v89",

@@ -274,6 +274,8 @@ export function renderizarHtmlMesaCredito(propostaIdSelecionada?: string): strin
                 RECUSADO: "bg-rose-950/80 text-rose-300 border-rose-700",
                 FORMALIZADO_CCB: "bg-teal-950/80 text-teal-300 border-teal-700",
                 LIQUIDADO: "bg-slate-900 text-slate-300 border-slate-700",
+                BLOQUEADO_PREVENTIVO_SANCAO: "bg-rose-950 text-rose-300 border-rose-600 font-extrabold animate-pulse",
+                APROVADO_OVERRIDE_ADMIN: "bg-indigo-950 text-indigo-300 border-indigo-600 font-bold",
               };
 
               const estaAtivo = p.id === propostaInicial.id;
@@ -444,6 +446,73 @@ export function renderizarHtmlMesaCredito(propostaIdSelecionada?: string): strin
           </button>
           <button type="submit" class="px-5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold transition shadow-lg shadow-emerald-950 flex items-center gap-1.5">
             <i class="fa-solid fa-play"></i> Rodar Análise & Criar Proposta
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL DE OVERRIDE DE ALÇADA DE ADMINISTRADOR (SANÇÃO GOVERNAMENTAL) -->
+  <div id="modalOverrideAdmin" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+    <div class="bg-[#0b1712] border-2 border-amber-500/70 rounded-2xl max-w-2xl w-full p-6 shadow-2xl relative overflow-hidden space-y-5">
+      <div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-amber-500 via-rose-500 to-amber-600"></div>
+
+      <div class="flex items-center justify-between pb-3 border-b border-emerald-950">
+        <div>
+          <h3 class="text-lg font-black text-white flex items-center gap-2">
+            <i class="fa-solid fa-shield-halved text-amber-400"></i> Desbloqueio Excepcional de Alçada — Override de Administrador
+          </h3>
+          <p class="text-xs text-slate-400">Liberação formal e fundamentada de proposta com sanção governamental ativa (CEIS/CNEP/TCU)</p>
+        </div>
+        <button onclick="fecharModalOverrideAdmin()" class="text-slate-400 hover:text-white text-lg">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-amber-950/40 border border-amber-700/60 text-amber-200 text-xs space-y-1">
+        <p><strong>⚠️ Procedimento de Risco Regulatória (Alçada Executiva Admin):</strong></p>
+        <p>A contraparte ou administrador possui apontamento sancionador em lista governamental restritiva. O desbloqueio exige justificativa formal e fundamentada, assumindo responsabilidade perante o Comitê de Risco e Auditoria Interna BancoFé.</p>
+      </div>
+
+      <div class="grid grid-cols-2 gap-3 text-xs bg-slate-950 p-3 rounded-lg border border-emerald-950">
+        <div>
+          <span class="text-slate-400 block text-[11px]">CLIENTE / PROPONENTE</span>
+          <strong id="overrideClienteNome" class="text-white"></strong>
+        </div>
+        <div>
+          <span class="text-slate-400 block text-[11px]">ID DA PROPOSTA</span>
+          <span id="overridePropId" class="text-emerald-400 mono font-bold"></span>
+        </div>
+      </div>
+
+      <form onsubmit="submeterOverrideAdmin(event)" class="space-y-4 text-xs">
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">
+            Valor Aprovado Excepcional (R$) <span class="text-amber-400">*</span>
+          </label>
+          <input type="number" id="overrideValorAprovado" step="1000" min="1000" required class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-emerald-950 focus:border-amber-500 text-white font-bold">
+        </div>
+
+        <div>
+          <label class="block text-slate-300 font-semibold mb-1">
+            Justificativa Formal do Administrador (Obrigatória — min. 15 caracteres) <span class="text-rose-400">*</span>
+          </label>
+          <textarea id="overrideJustificativa" rows="4" required minlength="15" placeholder="Descreva a fundamentação técnica e jurídica para o desbloqueio excepcional (ex: certidão de efeito suspensivo judicial, mitigação com colateral real > 150% do saldo, ou parecer jurídico anexo ao comitê de risco)..." class="w-full px-3 py-2 rounded-lg bg-slate-900 border border-emerald-950 focus:border-amber-500 text-white leading-relaxed"></textarea>
+        </div>
+
+        <div class="p-3 rounded-lg bg-slate-900/60 border border-slate-800 text-[11px] text-slate-300 space-y-1">
+          <label class="flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="overrideTermoAceite" required class="rounded bg-slate-800 border-slate-700 text-amber-500 focus:ring-amber-500">
+            <span>Declaro ciência dos apontamentos sancionadores e assumo a deliberação com registro em trilha imutável de auditoria SHA-256.</span>
+          </label>
+        </div>
+
+        <div class="flex items-center justify-end gap-2 pt-3 border-t border-emerald-950">
+          <button type="button" onclick="fecharModalOverrideAdmin()" class="px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition">
+            Cancelar
+          </button>
+          <button type="submit" class="px-5 py-2 rounded-lg bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white font-bold transition shadow-lg flex items-center gap-1.5">
+            <i class="fa-solid fa-lock-open"></i> Confirmar Desbloqueio & Deliberar
           </button>
         </div>
       </form>
@@ -691,6 +760,43 @@ export function renderizarHtmlMesaCredito(propostaIdSelecionada?: string): strin
           </div>
         </div>
 
+        <!-- AVISO DE BLOQUEIO PREVENTIVO POR SANÇÃO GOVERNAMENTAL -->
+        \${proposta.status === 'BLOQUEADO_PREVENTIVO_SANCAO' ? \`
+        <div class="p-4 rounded-xl bg-gradient-to-r from-rose-950/95 to-red-950/95 border-2 border-rose-500 text-rose-200 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-3 animate-pulse">
+          <div class="flex items-start gap-3">
+            <span class="text-3xl">⛔</span>
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-rose-800 text-rose-100 font-extrabold text-[10px] uppercase tracking-wider">Alçada Bloqueada</span>
+                <span class="font-bold text-white text-xs">Sanção Governamental Ativa (CEIS/CNEP/TCU)</span>
+              </div>
+              <p class="text-xs text-rose-200 mt-1">
+                \${proposta.bloqueioPreventivoSancao?.motivo || 'Detecção de sanção governamental ativa para a contraparte ou sócio'}.
+                A concessão de crédito ordinária e a emissão de CCB digital estão preventivamente congeladas.
+              </p>
+            </div>
+          </div>
+          <button onclick="abrirModalOverrideAdmin('\${proposta.id}', '\${proposta.clienteNome.replace(/'/g, "\\\\'")}', \${proposta.valorSolicitado})" class="px-4 py-2.5 rounded-lg bg-gradient-to-r from-amber-600 to-rose-600 hover:from-amber-500 hover:to-rose-500 text-white font-extrabold text-xs flex items-center gap-2 shadow-lg transition whitespace-nowrap">
+            <i class="fa-solid fa-shield-halved"></i> Desbloquear com Override Admin
+          </button>
+        </div>
+        \` : ''}
+
+        \${proposta.status === 'APROVADO_OVERRIDE_ADMIN' ? \`
+        <div class="p-3.5 rounded-xl bg-indigo-950/80 border border-indigo-600 text-indigo-200 flex items-center justify-between gap-3 shadow">
+          <div class="flex items-center gap-2.5">
+            <i class="fa-solid fa-user-check text-indigo-400 text-xl"></i>
+            <div>
+              <span class="font-bold text-white text-xs">Alçada Liberada por Decisão Excepcional de Administrador (Override)</span>
+              <p class="text-[11px] text-indigo-300 mt-0.5">
+                Aprovado por: <strong>\${proposta.bloqueioPreventivoSancao?.overrideAdmin?.aprovadoPor || 'Administrador'}</strong> • Justificativa formal registrada em auditoria
+              </p>
+            </div>
+          </div>
+          <span class="px-2.5 py-1 rounded bg-indigo-800 text-indigo-100 font-mono text-[10px] font-bold">Override Concedido</span>
+        </div>
+        \` : ''}
+
         <!-- BARRA DE AÇÕES DO OPERADOR DA MESA -->
         <div class="p-4 rounded-xl bg-slate-950 border border-emerald-950 space-y-3">
           <div class="flex items-center justify-between text-xs">
@@ -905,6 +1011,58 @@ export function renderizarHtmlMesaCredito(propostaIdSelecionada?: string): strin
         }
       } catch (err) {
         alert('Erro ao submeter proposta: ' + err.message);
+      }
+    }
+
+    let propostaOverrideId = null;
+
+    function abrirModalOverrideAdmin(id, nomeCliente, valor) {
+      propostaOverrideId = id;
+      const idSpan = document.getElementById('overridePropId');
+      const nomeSpan = document.getElementById('overrideClienteNome');
+      const valInput = document.getElementById('overrideValorAprovado');
+      const justInput = document.getElementById('overrideJustificativa');
+      if (idSpan) idSpan.innerText = id;
+      if (nomeSpan) nomeSpan.innerText = nomeCliente;
+      if (valInput) valInput.value = valor || 0;
+      if (justInput) justInput.value = '';
+      document.getElementById('modalOverrideAdmin').classList.remove('hidden');
+    }
+
+    function fecharModalOverrideAdmin() {
+      document.getElementById('modalOverrideAdmin').classList.add('hidden');
+      propostaOverrideId = null;
+    }
+
+    async function submeterOverrideAdmin(e) {
+      e.preventDefault();
+      const justificativa = document.getElementById('overrideJustificativa').value.trim();
+      if (!justificativa || justificativa.length < 15) {
+        alert('A justificativa formal do Administrador é obrigatória e deve conter ao menos 15 caracteres com embasamento técnico.');
+        return;
+      }
+      const valorAprovado = Number(document.getElementById('overrideValorAprovado').value);
+
+      try {
+        const resp = await fetch('/api/v1/mesa-credito/override-admin', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            id: propostaOverrideId,
+            justificativa,
+            novoValorAprovado: valorAprovado,
+            operadorNome: 'Rodrigo Gonçalves (Administrador)'
+          })
+        });
+        const data = await resp.json();
+        if (data.sucesso && data.proposta) {
+          alert('Alçada de crédito desbloqueada e aprovada com sucesso pelo Administrador!');
+          window.location.reload();
+        } else {
+          alert('Erro ao aprovar override: ' + (data.erro || 'Falha na requisição'));
+        }
+      } catch (err) {
+        alert('Erro ao submeter override de Administrador: ' + err.message);
       }
     }
 

@@ -63,6 +63,37 @@ export interface SublimiteProduto {
   status: "ativo" | "bloqueado" | "sob_revisao";
 }
 
+export interface BloqueioPreventivoSancao {
+  bloqueado: boolean;
+  dataBloqueio: string;
+  motivo: string;
+  sancaoDetectada: {
+    fonte: string; // CEIS, CNEP, CEPIM, TCU, OFAC, TRABALHO_ESCRAVO
+    orgaoSancionador?: string;
+    descricao: string;
+    processo?: string;
+    sancionado?: string;
+    tipo?: string;
+  };
+  bloqueadoPor: string;
+  limiteAnterior: number;
+  overrideAdmin?: {
+    aprovado: boolean;
+    aprovadoPor: string;
+    dataAprovacao: string;
+    justificativa: string;
+    limiteRestabelecido: number;
+    condicoes?: string[];
+    hashAuditoria?: string;
+  };
+  historico?: Array<{
+    data: string;
+    evento: string;
+    autor: string;
+    detalhes: string;
+  }>;
+}
+
 export interface LimitesOperacionais {
   limiteGlobalAprovado: number;
   limiteUtilizadoTotal: number;
@@ -72,6 +103,8 @@ export interface LimitesOperacionais {
   aprovadoPor: string;
   nivelAlcada: "Analista Pleno" | "Gerente de Risco" | "Diretoria Financeira" | "Comitê Executivo";
   validadeLimite: string;
+  statusAlcada?: "ATIVO" | "BLOQUEADO_PREVENTIVO_SANCAO" | "APROVADO_OVERRIDE_ADMIN" | "SOB_REVISAO";
+  bloqueioPreventivo?: BloqueioPreventivoSancao;
 }
 
 export interface GarantiaColateral {
