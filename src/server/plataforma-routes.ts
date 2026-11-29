@@ -895,6 +895,14 @@ export function registerPlataformaWebAndApis(app: any) {
   });
 
   app.get(
+    ["/mapa-brasil", "/mapa", "/mapa-do-brasil", "/radar-brasil", "/empresas-brasil", "/admin/mapa-brasil", "/admin/mapa", "/mapa-de-calor", "/mapa-calor", "/heatmap"],
+    authMiddleware,
+    (req: Request, res: Response, next: NextFunction) => {
+      return next();
+    }
+  );
+
+  app.get(
     ["/admin/mesa-credito", "/mesa-credito", "/admin/mesa-operacoes", "/mesa-operacoes", "/admin/operacoes", "/admin/crm-financeira", "/admin/operacoes-financeiras"],
     authMiddleware,
     (req: Request, res: Response, next: NextFunction) => {

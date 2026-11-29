@@ -67,6 +67,7 @@ import ConsultaCpfPage from "./pages/hub/ConsultaCpfPage";
 import IntegracoesHubPage from "./pages/hub/IntegracoesHubPage";
 import { EcommerceAdminPage } from "./pages/EcommerceAdminPage";
 import PortalClientePage from "./pages/PortalClientePage";
+import MapaBrasilPage from "./pages/MapaBrasilPage";
 
 function Router() {
   const { isAuthenticated, isLoading } = useAuth();
@@ -141,7 +142,10 @@ function Router() {
     location.startsWith("/mesa-credito") ||
     location.startsWith("/credito") ||
     location.startsWith("/operacoes-financeiras") ||
-    location.startsWith("/investimentos");
+    location.startsWith("/investimentos") ||
+    location.startsWith("/mapa") ||
+    location.startsWith("/radar-brasil") ||
+    location.startsWith("/empresas-brasil");
 
   if (!isAuthenticated && !isPublicClientRoute) {
     return <LoginPage />;
@@ -278,6 +282,14 @@ function Router() {
             <Route path="/" component={Cockpit} />
             <Route path="/cockpit" component={Cockpit} />
             <Route path="/proprietario" component={CockpitProprietario} />
+            {/* Mapa do Brasil & Ecossistema de Empresas e CNPJs */}
+            <Route path="/mapa-brasil" component={MapaBrasilPage} />
+            <Route path="/mapa" component={MapaBrasilPage} />
+            <Route path="/mapa-do-brasil" component={MapaBrasilPage} />
+            <Route path="/radar-brasil" component={MapaBrasilPage} />
+            <Route path="/empresas-brasil" component={MapaBrasilPage} />
+            <Route path="/admin/mapa-brasil" component={MapaBrasilPage} />
+            <Route path="/admin/mapa" component={MapaBrasilPage} />
             <Route path="/mapa-de-calor" component={MapaCalor} />
             <Route path="/mapa-calor" component={MapaCalor} />
             <Route path="/heatmap" component={MapaCalor} />
