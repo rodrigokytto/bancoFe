@@ -1,0 +1,128 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: bancofe_postgres
+    restart: always
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-bancofe}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-bancofe_secure_pass}
+      POSTGRES_DB: ${POSTGRES_DB:-bancofe_intelligence}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/init.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U bancofe -d bancofe_intelligence"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    container_name: bancofe_redis
+    restart: always
+    ports:
+      - "6379:6379"
+    volumes:
+      - redisdata:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  searxng:
+    image: searxng/searxng:latest
+    container_name: bancofe_searxng
+    restart: always
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./infra/searxng/settings.yml:/etc/searxng/settings.yml:ro
+    environment:
+      - SEARXNG_BASE_URL=http://localhost:8080/
+
+  spiderfoot:
+    build:
+      context: .
+      dockerfile: infra/spiderfoot/Dockerfile
+    container_name: bancofe_spiderfoot
+    restart: always
+    ports:
+      - "5001:5001"
+
+  minha-receita:
+    image: cuducos/minha-receita:latest
+    container_name: bancofe_minha_receita
+    restart: always
+    ports:
+      - "3737:3737"
+
+  api:
+    build:
+      context: .
+      dockerfile: services/api/Dockerfile
+    container_name: bancofe_api_gateway
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      - DATABASE_URL=postgresql://bancofe:bancofe_secure_pass@postgres:5432/bancofe_intelligence
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+      - SEARXNG_URL=http://searxng:8080
+      - SPIDERFOOT_URL=http://spiderfoot:5001
+      - MINHA_RECEITA_URL=http://minha-receita:3737
+      - DATAJUD_API_KEY=${DATAJUD_API_KEY}
+      - OSINT_PROXY_URL=${OSINT_PROXY_URL}
+      - CACHE_TTL_DAYS=7
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  worker:
+    build:
+      context: .
+      dockerfile: services/worker/Dockerfile
+    container_name: bancofe_celery_worker
+    restart: always
+    environment:
+      - DATABASE_URL=postgresql://bancofe:bancofe_secure_pass@postgres:5432/bancofe_intelligence
+      - REDIS_URL=redis://redis:6379/0
+      - CELERY_BROKER_URL=redis://redis:6379/0
+      - CELERY_RESULT_BACKEND=redis://redis:6379/1
+      - SEARXNG_URL=http://searxng:8080
+      - SPIDERFOOT_URL=http://spiderfoot:5001
+      - MINHA_RECEITA_URL=http://minha-receita:3737
+      - DATAJUD_API_KEY=${DATAJUD_API_KEY}
+      - OSINT_PROXY_URL=${OSINT_PROXY_URL}
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+
+  mcp-server:
+    build:
+      context: .
+      dockerfile: services/mcp_server/Dockerfile
+    container_name: bancofe_mcp_server
+    restart: always
+    ports:
+      - "8090:8090"
+    environment:
+      - DATABASE_URL=postgresql://bancofe:bancofe_secure_pass@postgres:5432/bancofe_intelligence
+      - SEARXNG_URL=http://searxng:8080
+      - SPIDERFOOT_URL=http://spiderfoot:5001
+      - DATAJUD_API_KEY=${DATAJUD_API_KEY}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  pgdata:
+  redisdata:

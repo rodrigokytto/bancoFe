@@ -25,7 +25,7 @@
         "requerAutenticacao": true,
         "permissoesMinimas": "USUARIO",
         "dataCriacao": "2026-11-20T00:00:00.000Z",
-        "dataAtualizacao": "2026-11-23T23:58:52.918Z"
+        "dataAtualizacao": "2026-11-29T17:58:37.103Z"
       },
       {
         "id": "mod-bfe-02",
@@ -186,6 +186,19 @@
         "permissoesMinimas": "GERENTE",
         "dataCriacao": "2026-11-23T23:58:52.915Z",
         "dataAtualizacao": "2026-11-23T23:58:52.915Z"
+      },
+      {
+        "id": "mod-bancofe-mx257pd9",
+        "codigo": "CONSORCIO_IMOVEL_V1",
+        "nome": "Esteira de Consórcio Imobiliário",
+        "descricao": "Gestão e lances de cotas contempladas para aquisição imobiliária",
+        "categoria": "credito",
+        "ativo": true,
+        "rotaUrl": "/plataforma/consorcios",
+        "icone": "fa-handshake",
+        "permissoesMinimas": "GERENTE",
+        "dataCriacao": "2026-11-29T17:58:37.101Z",
+        "dataAtualizacao": "2026-11-29T17:58:37.101Z"
       }
     ]
   },

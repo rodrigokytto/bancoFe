@@ -1,5 +1,14 @@
 // @ts-nocheck
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import {
+  ReactFlow,
+  Controls,
+  MiniMap,
+  Background,
+  useNodesState,
+  useEdgesState,
+} from '@xyflow/react';
+import '@xyflow/react/dist/style.css';
 import { api, useToast } from '../../lib/hubApi';
 import './hub.css';
 const API = '/api/admin/consulta-cpf';
@@ -909,6 +918,131 @@ ${ba.conclusaoIdoneidade || '—'}
           🖨️ Imprimir / PDF
         </button>
       </div>
+
+      {/* Seção 4A: Contas Ativas & Hábitos Digitais (Holehe & Pegada Digital) */}
+      {ba.contasEHabitos?.length > 0 && (
+        <div style={card}>
+          <h4 style={{ margin: '0 0 12px', fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span>📱</span> Contas Ativas & Hábitos Digitais (Holehe & Mapeamento de E-mail)
+          </h4>
+          <p style={{ ...muted, fontSize: 13, margin: '0 0 10px' }}>
+            Identificação de contas registradas em serviços e plataformas de streaming, varejo, música e desenvolvimento sem alertar o titular:
+          </p>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(210px, 1fr))', gap: 10 }}>
+            {ba.contasEHabitos.map((c, idx) => (
+              <div key={idx} style={{ padding: 10, background: '#fffbeb', borderRadius: 8, border: '1px solid #fef3c7', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <div>
+                  <strong style={{ fontSize: 13, color: '#78350f' }}>{c.servico}</strong>
+                  <div style={{ fontSize: 11, color: '#92400e' }}>{c.categoria}</div>
+                </div>
+                <span style={{ fontSize: 11, fontWeight: 700, padding: '2px 8px', borderRadius: 999, background: '#dcfce7', color: '#166534' }}>
+                  ✓ Ativo
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Seção 4B: Processos Judiciais (DataJud CNJ) & Dívida Ativa da União */}
+      {ba.processosJudiciais?.length > 0 && (
+        <div style={card}>
+          <h4 style={{ margin: '0 0 12px', fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span>⚖️</span> Processos Judiciais & Pesquisa Processual (DataJud CNJ Pública)
+          </h4>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {ba.processosJudiciais.map((pj, idx) => (
+              <div key={idx} style={{ padding: 10, borderRadius: 8, border: '1px solid #fee2e2', background: '#fef2f2' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <strong style={{ fontSize: 13, color: '#991b1b' }}>NPU: {pj.numeroProcesso}</strong>
+                  <span style={{ fontSize: 11, fontWeight: 600, color: '#b91c1c' }}>{pj.tribunal} • Polo {pj.polo}</span>
+                </div>
+                <div style={{ fontSize: 12, color: '#7f1d1d', marginTop: 4 }}>
+                  {pj.classe} · Órgão Julgador: {pj.orgaoJulgador}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Seção 4C: Diários Oficiais Municipais (Querido Diário) */}
+      {ba.diariosOficiaisMunicipais?.length > 0 && (
+        <div style={card}>
+          <h4 style={{ margin: '0 0 12px', fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span>📜</span> Diários Oficiais Municipais (Querido Diário / OKBR)
+          </h4>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+            {ba.diariosOficiaisMunicipais.map((qd, idx) => (
+              <div key={idx} style={{ padding: 10, background: '#f8fafc', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <strong style={{ fontSize: 13, color: '#0f172a' }}>{qd.municipio}/{qd.uf}</strong>
+                  <span style={{ fontSize: 11, ...muted }}>{qd.data}</span>
+                </div>
+                {qd.trecho && <p style={{ margin: '4px 0', fontSize: 12, color: '#475569' }}>{qd.trecho}</p>}
+                {qd.url && (
+                  <a href={qd.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: 11, color: '#0c4a34', textDecoration: 'underline' }}>
+                    Ver documento completo no Diário ↗
+                  </a>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Seção 4D: Vínculos de Parentesco & Sobrenomes Raros (QSA Cruzado) */}
+      {ba.parentescoEVinculos?.length > 0 && (
+        <div style={{ ...card, background: '#eff6ff', border: '1px solid #bfdbfe' }}>
+          <h4 style={{ margin: '0 0 8px', fontSize: 15, color: '#1e40af', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span>🤝</span> Possíveis Vínculos Familiares por Sobrenome Incomum no QSA
+          </h4>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+            {ba.parentescoEVinculos.map((pv, idx) => (
+              <div key={idx} style={{ padding: '6px 10px', background: '#fff', borderRadius: 6, fontSize: 12, border: '1px solid #dbeafe' }}>
+                <strong>{pv.nome}</strong> compartilham o sobrenome <em>{pv.sobrenomesComuns?.join(', ')}</em> na empresa <strong>{pv.empresa}</strong> ({pv.qualificacao}).
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Seção 5: Parecer Pericial de Idoneidade & Governança LGPD */}
+      <div style={{ ...card, borderLeft: '4px solid #1B7F3A', background: '#f8fdf9' }}>
+        <h4 style={{ margin: '0 0 8px', fontSize: 16, color: '#0c4a34' }}>⚖️ Parecer Pericial de Idoneidade & Governança LGPD</h4>
+        <p style={{ margin: '0 0 10px', fontSize: 14, lineHeight: 1.6, color: '#1e293b' }}>
+          {ba.conclusaoIdoneidade || 'Titular sem apontamentos desabonadores em fontes públicas abertas.'}
+        </p>
+        {ba.alertasDiligenciais?.length > 0 && (
+          <div style={{ padding: 8, background: '#FFF3D6', borderRadius: 6, marginBottom: 8, fontSize: 13 }}>
+            <strong>Alertas Diligenciais:</strong>
+            <ul style={{ margin: '4px 0 0', paddingLeft: 18 }}>
+              {ba.alertasDiligenciais.map((al, idx) => (
+                <li key={idx}>{al}</li>
+              ))}
+            </ul>
+          </div>
+        )}
+        <p style={{ ...muted, fontSize: 12, margin: 0 }}>
+          🛡️ {ba.avisoLegalLgpd}
+        </p>
+      </div>
+
+      {/* Barra de Ações Inferior */}
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', justifyContent: 'flex-end', paddingTop: 8 }}>
+        <button type="button" className="btn btn-secondary" disabled={carregando} onClick={aoExecutar}>
+          {carregando ? 'Atualizando varredura...' : '🔄 Reexecutar Busca Avançada'}
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={copiarRelatorio}>
+          {copiado ? '✓ Relatório Copiado!' : '📋 Copiar Relatório OSINT'}
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={exportarJsonOsint}>
+          💾 Exportar JSON OSINT
+        </button>
+        <button type="button" className="btn btn-ghost" onClick={() => window.print()}>
+          🖨️ Imprimir / PDF
+        </button>
+      </div>
     </div>
   );
 }
@@ -1427,8 +1561,244 @@ function AbaAlertasQsa({ dossieAtual, aoAbrirDossie }) {
   );
 }
 
+function AbaGrafoRelacionamentos({ d, aoAbrirBuscaAvancada }) {
+  const [selectedNode, setSelectedNode] = useState(null);
+  const [filtro, setFiltro] = useState('todos');
+
+  const grafoData = useMemo(() => {
+    const g = d?.buscaAvancada?.grafo || d?.grafo;
+    if (g && Array.isArray(g.nodes) && g.nodes.length > 0) {
+      return g;
+    }
+    const nodes = [
+      {
+        id: 'node-alvo',
+        type: 'default',
+        position: { x: 0, y: 0 },
+        data: {
+          label: `👤 ${d?.nome || 'Titular'}`,
+          sublabel: d?.cpfMascarado || 'Documento',
+          tipo: 'alvo',
+          detalhes: { nome: d?.nome, documento: d?.cpfMascarado },
+        },
+        style: {
+          background: '#0c4a34',
+          color: '#ffffff',
+          border: '2px solid #10b981',
+          borderRadius: '10px',
+          padding: '12px 18px',
+          fontWeight: 700,
+          boxShadow: '0 4px 14px rgba(12, 74, 52, 0.25)',
+        },
+      },
+    ];
+    const edges = [];
+    return { nodes, edges };
+  }, [d]);
+
+  const [nodes, setNodes, onNodesChange] = useNodesState(grafoData.nodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState(grafoData.edges);
+
+  useEffect(() => {
+    setNodes(grafoData.nodes);
+    setEdges(grafoData.edges);
+  }, [grafoData, setNodes, setEdges]);
+
+  const nosExibidos = useMemo(() => {
+    if (filtro === 'todos') return nodes;
+    return nodes.filter((n) => n.id === 'node-alvo' || n.data?.tipo === filtro);
+  }, [nodes, filtro]);
+
+  const arestasExibidas = useMemo(() => {
+    const idsVisiveis = new Set(nosExibidos.map((n) => n.id));
+    return edges.filter((e) => idsVisiveis.has(e.source) && idsVisiveis.has(e.target));
+  }, [edges, nosExibidos]);
+
+  const contadores = useMemo(() => {
+    const c = { empresas: 0, socios: 0, processos: 0, redes: 0, contas: 0 };
+    for (const n of nodes) {
+      if (n.data?.tipo === 'empresa') c.empresas++;
+      else if (n.data?.tipo === 'socio') c.socios++;
+      else if (n.data?.tipo === 'processo') c.processos++;
+      else if (n.data?.tipo === 'rede') c.redes++;
+      else if (n.data?.tipo === 'conta') c.contas++;
+    }
+    return c;
+  }, [nodes]);
+
+  const onNodeClick = useCallback((_event, node) => {
+    setSelectedNode(node);
+  }, []);
+
+  const exportarGrafoJson = () => {
+    const blob = new Blob([JSON.stringify({ nodes, edges }, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `grafo-relacionamentos-${(d?.cpfMascarado || 'dossie').replace(/\W/g, '')}.json`;
+    a.click();
+  };
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+      <div style={{ padding: 16, background: '#fff', borderRadius: 10, border: '1px solid var(--border, #E2DCCF)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 12 }}>
+        <div>
+          <h3 style={{ margin: 0, fontSize: 18, color: '#0c4a34', display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span>🕸️</span> Grafo Interativo de Relacionamentos 360°
+          </h3>
+          <p style={{ margin: '4px 0 0', fontSize: 13, color: 'var(--muted, #5b6470)' }}>
+            Mapeamento visual bidirecional de entidades: Titular ↔ Empresas vinculadas ↔ Sócios QSA ↔ Processos Judiciais ↔ Hábitos e Contas Digitais
+          </p>
+        </div>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button type="button" className="btn btn-sm btn-ghost" onClick={exportarGrafoJson}>
+            💾 Exportar JSON
+          </button>
+          <button type="button" className="btn btn-sm btn-secondary" onClick={aoAbrirBuscaAvancada}>
+            🌐 Enriquecer com Busca Avançada
+          </button>
+        </div>
+      </div>
+
+      <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center' }}>
+        <span style={{ fontSize: 12, fontWeight: 600, color: '#334155' }}>Filtrar Conexões:</span>
+        <button
+          type="button"
+          className={`btn btn-sm ${filtro === 'todos' ? 'btn-primary' : 'btn-ghost'}`}
+          onClick={() => setFiltro('todos')}
+        >
+          🔘 Todos ({nodes.length})
+        </button>
+        <button
+          type="button"
+          className={`btn btn-sm ${filtro === 'empresa' ? 'btn-primary' : 'btn-ghost'}`}
+          onClick={() => setFiltro('empresa')}
+        >
+          🏢 Empresas ({contadores.empresas})
+        </button>
+        <button
+          type="button"
+          className={`btn btn-sm ${filtro === 'socio' ? 'btn-primary' : 'btn-ghost'}`}
+          onClick={() => setFiltro('socio')}
+        >
+          🤝 Sócios QSA ({contadores.socios})
+        </button>
+        <button
+          type="button"
+          className={`btn btn-sm ${filtro === 'processo' ? 'btn-primary' : 'btn-ghost'}`}
+          onClick={() => setFiltro('processo')}
+        >
+          ⚖️ Processos ({contadores.processos})
+        </button>
+        <button
+          type="button"
+          className={`btn btn-sm ${filtro === 'rede' ? 'btn-primary' : 'btn-ghost'}`}
+          onClick={() => setFiltro('rede')}
+        >
+          🌐 Redes Sociais ({contadores.redes})
+        </button>
+        <button
+          type="button"
+          className={`btn btn-sm ${filtro === 'conta' ? 'btn-primary' : 'btn-ghost'}`}
+          onClick={() => setFiltro('conta')}
+        >
+          📱 Contas & Hábitos ({contadores.contas})
+        </button>
+      </div>
+
+      <div style={{ display: 'grid', gridTemplateColumns: selectedNode ? '1fr 340px' : '1fr', gap: 14, minHeight: 620 }}>
+        <div style={{ height: 620, background: '#fafafa', borderRadius: 10, border: '1px solid var(--border, #E2DCCF)', overflow: 'hidden', position: 'relative' }}>
+          <ReactFlow
+            nodes={nosExibidos}
+            edges={arestasExibidas}
+            onNodesChange={onNodesChange}
+            onEdgesChange={onEdgesChange}
+            onNodeClick={onNodeClick}
+            fitView
+            minZoom={0.2}
+            maxZoom={2.5}
+          >
+            <Background color="#cbd5e1" gap={18} size={1} />
+            <Controls showInteractive={false} />
+            <MiniMap
+              nodeStrokeColor={(n) => {
+                if (n.data?.tipo === 'alvo') return '#10b981';
+                if (n.data?.tipo === 'empresa') return '#0284c7';
+                if (n.data?.tipo === 'socio') return '#16a34a';
+                if (n.data?.tipo === 'processo') return '#ef4444';
+                if (n.data?.tipo === 'rede') return '#9333ea';
+                return '#d97706';
+              }}
+              nodeColor={(n) => {
+                if (n.data?.tipo === 'alvo') return '#0c4a34';
+                if (n.data?.tipo === 'empresa') return '#e0f2fe';
+                if (n.data?.tipo === 'socio') return '#dcfce7';
+                if (n.data?.tipo === 'processo') return '#fee2e2';
+                if (n.data?.tipo === 'rede') return '#f3e8ff';
+                return '#fef3c7';
+              }}
+              nodeBorderRadius={4}
+              style={{ background: '#fff', border: '1px solid #cbd5e1' }}
+            />
+          </ReactFlow>
+        </div>
+
+        {selectedNode && (
+          <div style={{ background: '#fff', borderRadius: 10, border: '1px solid var(--border, #E2DCCF)', padding: 16, display: 'flex', flexDirection: 'column', gap: 12, overflowY: 'auto', maxHeight: 620 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', borderBottom: '1px solid #f1f5f9', paddingBottom: 10 }}>
+              <span style={{ fontSize: 11, fontWeight: 700, textTransform: 'uppercase', padding: '3px 8px', borderRadius: 999, background: '#f1f5f9', color: '#334155' }}>
+                {selectedNode.data?.tipo || 'Entidade'}
+              </span>
+              <button
+                type="button"
+                className="btn btn-xs btn-ghost"
+                onClick={() => setSelectedNode(null)}
+                style={{ fontSize: 14, cursor: 'pointer', border: 'none', background: 'transparent' }}
+              >
+                ✕
+              </button>
+            </div>
+
+            <div>
+              <h4 style={{ margin: '0 0 4px', fontSize: 15, color: '#0f172a' }}>{selectedNode.data?.label}</h4>
+              <div style={{ fontSize: 12, color: 'var(--muted, #5b6470)' }}>{selectedNode.data?.sublabel}</div>
+            </div>
+
+            {selectedNode.data?.detalhes && (
+              <div style={{ display: 'flex', flexDirection: 'column', gap: 8, fontSize: 12, marginTop: 4 }}>
+                <strong style={{ fontSize: 12, color: '#334155' }}>Atributos & Evidências:</strong>
+                {Object.entries(selectedNode.data.detalhes).map(([k, v]) => {
+                  if (v == null || typeof v === 'object') return null;
+                  return (
+                    <div key={k} style={{ padding: '6px 8px', background: '#f8fafc', borderRadius: 6, border: '1px solid #e2e8f0' }}>
+                      <span style={{ color: '#64748b', textTransform: 'capitalize' }}>{k}: </span>
+                      <strong style={{ color: '#0f172a' }}>{String(v)}</strong>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+
+            {selectedNode.data?.detalhes?.url && (
+              <a
+                href={selectedNode.data.detalhes.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn btn-sm btn-secondary"
+                style={{ marginTop: 8, textAlign: 'center', textDecoration: 'none' }}
+              >
+                Acessar Link Oficial ↗
+              </a>
+            )}
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 const ABAS = [
   ['resumo', 'Resumo e risco'],
+  ['grafo', '🕸️ Grafo de Relacionamentos 360°'],
   ['buscaAvancada', '🌐 Busca Avançada & Redes'],
   ['alertasQsa', '🚨 Alertas & Monitoramento QSA/PEP'],
   ['identificacao', 'Identificação'],
@@ -1566,6 +1936,9 @@ export default function ConsultaCpfPage() {
       return <AbaAlertasQsa dossieAtual={dossie} aoAbrirDossie={abrirHistorico} />;
     }
     if (!dossie) return null;
+    if (aba === 'grafo') {
+      return <AbaGrafoRelacionamentos d={dossie} aoAbrirBuscaAvancada={executarBuscaAvancada} />;
+    }
     if (aba === 'buscaAvancada') {
       return <AbaBuscaAvancada d={dossie} aoExecutar={executarBuscaAvancada} carregando={carregandoBusca} />;
     }

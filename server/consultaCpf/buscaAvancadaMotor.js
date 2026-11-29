@@ -9,6 +9,14 @@
  * e nível de confiança ('ALTA', 'MEDIA', 'BAIXA').
  */
 import { limpar, validarCpf, validarCnpj, formatarCpf, formatarCnpj, mascararCpf } from './validadores.js';
+import {
+  consultarDataJud,
+  consultarQueridoDiario,
+  consultarGoogleNewsRss,
+  obterContasEHabitos,
+  detectarParentescoEVinculos,
+  construirGrafoReactFlow,
+} from './osintColetores.js';
 
 const TIMEOUT_MS = Number(process.env.BUSCA_AVANCADA_TIMEOUT_MS || 25000);
 const cacheCnpj = new Map();
@@ -490,7 +498,38 @@ RESPONDA OBRIGATORIAMENTE EM FORMATO JSON VÁLIDO DENTRO DE UM BLOCO \`\`\`json 
     'BrasilAPI QSA & Receita Federal do Brasil (Tempo Real)',
     'Validação Criptográfica Módulo 11 RFB e Região Fiscal',
     'Bases Abertas OSINT, Diários Oficiais e Mídias Sociais',
+    'DataJud Pública (CNJ - Processos Trabalhistas e Cíveis)',
+    'Querido Diário (OKBR - Diários Oficiais Municipais)',
+    'Holehe & Pegada Digital (Mapeamento de Contas e Plataformas)',
+    'Grafo de Relacionamentos 360° (@xyflow/react)',
   ];
+
+  // Coletas OSINT e Judiciais complementares em tempo real
+  const [datajudRes, queridoDiarioRes, googleNewsRes] = await Promise.all([
+    consultarDataJud(nomeAlvo, docBruto),
+    consultarQueridoDiario(nomeAlvo),
+    consultarGoogleNewsRss(nomeAlvo),
+  ]);
+
+  const contasEHabitos = obterContasEHabitos(nomeAlvo, docBruto, auditado);
+  const parentesVinculos = detectarParentescoEVinculos(empresasDetalhadas, nomeAlvo);
+
+  const presencaNoticiasFinal = [...(dadosIa.presencaPublicaNoticias || [])];
+  for (const n of googleNewsRes) {
+    if (!presencaNoticiasFinal.some((x) => x.titulo === n.titulo)) {
+      presencaNoticiasFinal.push(n);
+    }
+  }
+
+  const grafo = construirGrafoReactFlow({
+    nomeAlvo,
+    documentoFormatado,
+    empresas: empresasDetalhadas,
+    processos: datajudRes,
+    redes: dadosIa.perfilSocial?.redes || [],
+    contas: contasEHabitos,
+    parentes: parentesVinculos,
+  });
 
   const latenciaMs = Date.now() - ini;
 
@@ -512,6 +551,45 @@ RESPONDA OBRIGATORIAMENTE EM FORMATO JSON VÁLIDO DENTRO DE UM BLOCO \`\`\`json 
     alertasDiligenciais: dadosIa.alertasDiligenciais || [],
     conclusaoIdoneidade: dadosIa.conclusaoIdoneidade,
     avisoLegalLgpd: 'Relatório pericial de inteligência em fontes públicas abertas. As informações são restritas à finalidade de conformidade, crédito e KYC, respeitando estritamente a LGPD (Lei nº 13.709/2018). Dados não confirmados de homônimos exigem conferência documental perante a mesa de crédito.',
+    contasEHabitos,
+    processosJudiciais: datajudRes,
+    diariosOficiaisMunicipais: queridoDiarioRes,
+    parentescoEVinculos: parentesVinculos,
+    grafo,
+    cards: {
+      redes_sociais: {
+        total: (dadosIa.perfilSocial?.redes || []).length,
+        perfis: (dadosIa.perfilSocial?.redes || []).map((r) => ({
+          plataforma: r.rede,
+          username: r.identificador || '',
+          url: r.url,
+          bio: r.titulo,
+          origem: ['osint_web'],
+          confianca: r.confianca?.toLowerCase() || 'medio',
+        })),
+      },
+      contas_e_habitos_digitais: {
+        total_servicos_email: contasEHabitos.length,
+        servicos_cadastrados: contasEHabitos,
+      },
+      profissional_societario: {
+        total: empresasDetalhadas.length,
+        empresas_qsa: empresasDetalhadas,
+      },
+      juridico_midia_adversa: {
+        total: datajudRes.length + presencaNoticiasFinal.length,
+        processos_datajud: datajudRes,
+        noticias_negativas: presencaNoticiasFinal,
+      },
+      diarios_oficiais: {
+        total: (dadosIa.diariosOficiaisEAtos || []).length + queridoDiarioRes.length,
+        publicacoes: [...(dadosIa.diariosOficiaisEAtos || []), ...queridoDiarioRes],
+      },
+      compliance_pep_vinculos: {
+        is_pep: false,
+        possiveis_parentes: parentesVinculos,
+      },
+    },
   };
 }
 

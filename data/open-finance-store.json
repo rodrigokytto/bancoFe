@@ -1,6 +1,41 @@
 {
   "consentimentos": [
     {
+      "consentId": "urn:bancofe:consent:c993529d-5fd0-4a7a-a3b3-7e6a97ad1122",
+      "documentoTitular": "30587162813",
+      "documentoTitularMascarado": "***.871.628-**",
+      "nomeTitular": "Rodrigo Ribeiro Gonçalves",
+      "instituicaoTransmissora": {
+        "ispb": "00000000",
+        "nome": "Banco do Brasil S.A.",
+        "nomeFantasia": "Banco do Brasil",
+        "codigoCompensacao": "001",
+        "segmento": "S1",
+        "statusDiretorio": "ACTIVE",
+        "suportaItp": true,
+        "suportaCompartilhamento": true
+      },
+      "status": "REVOKED",
+      "permissoes": [
+        "CUSTOMERS_PERSONAL_IDENTIFICATIONS_READ",
+        "RESOURCES_READ",
+        "ACCOUNTS_READ",
+        "ACCOUNTS_BALANCES_READ",
+        "ACCOUNTS_TRANSACTIONS_READ",
+        "CREDIT_CARDS_ACCOUNTS_READ",
+        "CREDIT_CARDS_ACCOUNTS_BILLS_READ",
+        "LOANS_READ",
+        "FINANCINGS_READ",
+        "PAYMENTS_INITIATE"
+      ],
+      "criadoEm": "2026-11-26T19:55:20.792Z",
+      "expiraEm": "2027-11-21T19:55:20.792Z",
+      "urlRedirecionamentoAuth": "https://auth.openfinance.bancofe.com.br/oauth/authorize?consent_id=urn%3Abancofe%3Aconsent%3Ac993529d-5fd0-4a7a-a3b3-7e6a97ad1122",
+      "autorizadoEm": "2026-11-26T19:55:20.793Z",
+      "revogadoEm": "2026-11-26T19:55:20.793Z",
+      "motivoRevogacao": "Teste de revogação LGPD"
+    },
+    {
       "consentId": "urn:bancofe:consent:89a1c4e2-65f0-4528-9843-bancofe001",
       "documentoTitular": "30587162813",
       "documentoTitularMascarado": "***.871.628-**",
@@ -192,6 +227,27 @@
     }
   ],
   "pagamentosItp": [
+    {
+      "paymentId": "ITP_PIX_20261126195520_63fbf9",
+      "consentId": "urn:bancofe:consent:89a1c4e2-65f0-4528-9843-bancofe001",
+      "endToEndId": "E5288934120261126195520181DFC6680E3",
+      "documentoPagador": "30587162813",
+      "nomePagador": "Rodrigo Ribeiro Gonçalves",
+      "instituicaoOrigem": "Banco do Brasil S.A. (001)",
+      "agenciaOrigem": "1234",
+      "contaOrigem": "98765-4",
+      "instituicaoDestino": "BancoFe Instituição de Pagamento S.A. (799)",
+      "chavePixDestino": "pix@bancofe.com.br",
+      "nomeRecebedor": "BancoFe Holding & Operações Financeiras",
+      "documentoRecebedor": "52889341000192",
+      "valorBrl": 500,
+      "status": "ACCP",
+      "statusDescricao": "Transação Pix Liquidada com Sucesso no SPI/BACEN via Iniciador de Pagamentos (ITP)",
+      "iniciadoEm": "2026-11-26T19:55:20.795Z",
+      "liquidadoEm": "2026-11-26T19:55:20.795Z",
+      "chaveIdempotencia": "idemp-bcf-1795722920795",
+      "jwsSignature": "eyJhbGciOiJQUzI1NiIsImtpZCI6ImJjZi1pY3AtYnJhc2lsLTIwMjYifQ.eyJlbmRUb0VuZElkIjoiRTUyODg5MzQxMjAyNjExMjYxOTU1MjAxODFERkM2NjgwRTMiLCJ2YWxvciI6NTAwfQ.sig"
+    },
     {
       "paymentId": "ITP_PIX_20261126_8841",
       "consentId": "urn:bancofe:consent:89a1c4e2-65f0-4528-9843-bancofe001",

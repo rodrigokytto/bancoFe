@@ -15,6 +15,7 @@ import {
   receitaCpf, pgfnCpf, cguSancoes, brasilApiCep, brasilApiCnpjs, bcbIndicadores,
   jucematRedesim, cagedMte, inssDataprev, tseQuitacao, openFinance, TESTES,
 } from './provedores.js';
+import { construirGrafoReactFlow } from './osintColetores.js';
 
 export const FINALIDADES = [
   { id: 'analise_credito', nome: 'Análise de crédito (execução de contrato / procedimentos preliminares)', baseLegal: 'LGPD art. 7º, V e X' },
@@ -225,6 +226,14 @@ export async function consultar(raw, deps = {}) {
     fontes: todas,
     entrada: { ...e, nascimento: e.nascimento.valido ? e.nascimento.br : null },
     aviso: 'Dossiê de apoio à decisão. Dados pessoais protegidos pela LGPD; uso restrito à finalidade declarada. Não constitui parecer de crédito.',
+    grafo: construirGrafoReactFlow({
+      nomeAlvo: ctx.nome || fontes.find((f) => f.id === 'receita-cpf')?.dados?.nome || fontes.find((f) => f.id === 'brasilapi-cnpj')?.dados?.empresas?.[0]?.razaoSocial || 'Alvo',
+      documentoFormatado: e.cpf.length === 14 ? mascararCnpj(e.cpf) : mascararCpf(e.cpf),
+      empresas: fontes.find((f) => f.id === 'brasilapi-cnpj')?.dados?.empresas || [],
+      processos: [],
+      redes: [],
+      contas: [],
+    }),
   };
   cache.set(chave, { t: Date.now(), v: dossie });
   return dossie;
