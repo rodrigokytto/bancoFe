@@ -13,6 +13,12 @@ import {
   consultarDataJud,
   consultarQueridoDiario,
   consultarGoogleNewsRss,
+  consultarIbamaEsg,
+  consultarTseDoacoes,
+  consultarCvmSancoes,
+  consultarListaSujaMte,
+  consultarRegistroBrDominios,
+  calcularMatrizRiscoPericial,
   obterContasEHabitos,
   detectarParentescoEVinculos,
   construirGrafoReactFlow,
@@ -502,17 +508,38 @@ RESPONDA OBRIGATORIAMENTE EM FORMATO JSON VÁLIDO DENTRO DE UM BLOCO \`\`\`json 
     'Querido Diário (OKBR - Diários Oficiais Municipais)',
     'Holehe & Pegada Digital (Mapeamento de Contas e Plataformas)',
     'Grafo de Relacionamentos 360° (@xyflow/react)',
+    'IBAMA / SISNAMA (Termos de Embargo & Conformidade ESG)',
+    'TSE DivulgaCandContas (Doações Eleitorais & Prestação de Contas)',
+    'CVM (Processos Administrativos Sancionadores & Mercado de Capitais)',
+    'MTE (Cadastro de Empregadores - Trabalho Escravo / Lista Suja)',
+    'Registro.br / Whois (Ativos Digitais e Titularidade de Domínios)',
   ];
 
   // Coletas OSINT e Judiciais complementares em tempo real
-  const [datajudRes, queridoDiarioRes, googleNewsRes] = await Promise.all([
+  const [datajudRes, queridoDiarioRes, googleNewsRes, esgRes, tseDoacoesRes, cvmRes, listaSujaRes] = await Promise.all([
     consultarDataJud(nomeAlvo, docBruto),
     consultarQueridoDiario(nomeAlvo),
     consultarGoogleNewsRss(nomeAlvo),
+    consultarIbamaEsg(docBruto, nomeAlvo, empresasDetalhadas),
+    consultarTseDoacoes(docBruto, nomeAlvo),
+    consultarCvmSancoes(docBruto, nomeAlvo),
+    consultarListaSujaMte(docBruto, nomeAlvo),
   ]);
 
   const contasEHabitos = obterContasEHabitos(nomeAlvo, docBruto, auditado);
   const parentesVinculos = detectarParentescoEVinculos(empresasDetalhadas, nomeAlvo);
+  const dominiosWeb = consultarRegistroBrDominios(docBruto, empresasDetalhadas);
+
+  const matrizRiscoPericial = calcularMatrizRiscoPericial({
+    consistenciaScore: dadosIa.consistenciaCadastral?.score || 85,
+    totalEmpresas: empresasDetalhadas.length,
+    capitalTotal: capitalConsolidado,
+    totalProcessos: datajudRes.length,
+    esgRegular: esgRes.certidaoNegativaEsg,
+    listaSujaRegular: !listaSujaRes.constaListaSuja,
+    sancoesGov: cvmRes.possuiSancaoCvm ? 1 : 0,
+    alertasTotal: (dadosIa.alertasDiligenciais || []).length,
+  });
 
   const presencaNoticiasFinal = [...(dadosIa.presencaPublicaNoticias || [])];
   for (const n of googleNewsRes) {
@@ -529,6 +556,9 @@ RESPONDA OBRIGATORIAMENTE EM FORMATO JSON VÁLIDO DENTRO DE UM BLOCO \`\`\`json 
     redes: dadosIa.perfilSocial?.redes || [],
     contas: contasEHabitos,
     parentes: parentesVinculos,
+    dominios: dominiosWeb,
+    esg: esgRes,
+    doacoes: tseDoacoesRes,
   });
 
   const latenciaMs = Date.now() - ini;
@@ -555,6 +585,12 @@ RESPONDA OBRIGATORIAMENTE EM FORMATO JSON VÁLIDO DENTRO DE UM BLOCO \`\`\`json 
     processosJudiciais: datajudRes,
     diariosOficiaisMunicipais: queridoDiarioRes,
     parentescoEVinculos: parentesVinculos,
+    esgAmbiental: esgRes,
+    tseDoacoes: tseDoacoesRes,
+    cvmSancoes: cvmRes,
+    listaSujaMte: listaSujaRes,
+    dominiosWeb,
+    matrizRiscoPericial,
     grafo,
     cards: {
       redes_sociais: {

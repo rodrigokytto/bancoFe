@@ -607,6 +607,65 @@ ${ba.conclusaoIdoneidade || '—'}
         </div>
       </div>
 
+      {/* Painel de Matriz de Risco Pericial & Scoring de Idoneidade (0 a 1000) */}
+      {ba.matrizRiscoPericial && (
+        <div style={{ ...card, background: '#fff', border: `2px solid ${ba.matrizRiscoPericial.cor || '#1B7F3A'}` }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
+            <div>
+              <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <span style={{ fontSize: 22 }}>🎯</span>
+                <h4 style={{ margin: 0, fontSize: 17, color: '#0c4a34' }}>
+                  Matriz Pericial de Risco & Scoring de Idoneidade BancoFé
+                </h4>
+              </div>
+              <p style={{ margin: '4px 0 0', fontSize: 13, color: '#475569' }}>
+                Algoritmo multifatorial de diligência cadastral, reputacional, passivo judicial e conformidade regulatória ESG.
+              </p>
+            </div>
+            <div style={{ textAlign: 'right' }}>
+              <div style={{ fontSize: 28, fontWeight: 800, color: ba.matrizRiscoPericial.cor || '#1B7F3A' }}>
+                {ba.matrizRiscoPericial.scoreTotal} <span style={{ fontSize: 16, fontWeight: 500, color: '#64748b' }}>/ 1000</span>
+              </div>
+              <span style={{ display: 'inline-block', padding: '2px 10px', borderRadius: 999, fontSize: 12, fontWeight: 700, background: `${ba.matrizRiscoPericial.cor}18`, color: ba.matrizRiscoPericial.cor }}>
+                {ba.matrizRiscoPericial.rotulo}
+              </span>
+            </div>
+          </div>
+
+          <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10 }}>
+            {Object.entries(ba.matrizRiscoPericial.dimensoes || {}).map(([chave, dim]) => {
+              const nomes = {
+                cadastral: '📋 Cadastral & Módulo 11',
+                societario: '🏢 Societário & Solvência',
+                juridico: '⚖️ Passivo Judicial DataJud',
+                complianceEsg: '🌿 Compliance & ESG IBAMA',
+                reputacional: '🌐 Reputacional & OSINT',
+              };
+              return (
+                <div key={chave} style={{ padding: 10, background: '#f8fafc', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+                  <div style={{ fontSize: 12, fontWeight: 600, color: '#334155', marginBottom: 4 }}>
+                    {nomes[chave] || chave}
+                  </div>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', fontSize: 13 }}>
+                    <strong style={{ color: '#0f172a' }}>{dim.pontos} pts</strong>
+                    <span style={{ fontSize: 11, color: '#64748b' }}>{dim.percentual}%</span>
+                  </div>
+                  <div style={{ height: 6, background: '#e2e8f0', borderRadius: 999, marginTop: 6, overflow: 'hidden' }}>
+                    <div style={{ height: '100%', width: `${dim.percentual}%`, background: dim.percentual >= 75 ? '#16a34a' : dim.percentual >= 50 ? '#d97706' : '#dc2626', borderRadius: 999 }} />
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {ba.matrizRiscoPericial.recomendacao && (
+            <div style={{ marginTop: 12, padding: 10, background: '#f0fdf4', borderRadius: 8, border: '1px solid #bbf7d0', fontSize: 13, color: '#14532d' }}>
+              <strong>Recomendação Pericial de Crédito:</strong> {ba.matrizRiscoPericial.recomendacao}
+            </div>
+          )}
+        </div>
+      )}
+
       {/* Seção 1: Mídias Sociais & Presença Digital */}
       <div style={card}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12 }}>
@@ -964,6 +1023,87 @@ ${ba.conclusaoIdoneidade || '—'}
             {ba.parentescoEVinculos.map((pv, idx) => (
               <div key={idx} style={{ padding: '6px 10px', background: '#fff', borderRadius: 6, fontSize: 12, border: '1px solid #dbeafe' }}>
                 <strong>{pv.nome}</strong> compartilham o sobrenome <em>{pv.sobrenomesComuns?.join(', ')}</em> na empresa <strong>{pv.empresa}</strong> ({pv.qualificacao}).
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {/* Seção 4E: Conformidade Ambiental & ESG (IBAMA / SISNAMA) */}
+      {ba.esgAmbiental && (
+        <div style={{ ...card, background: ba.esgAmbiental.constaEmbargo ? '#fef2f2' : '#f0fdf4', border: `1px solid ${ba.esgAmbiental.constaEmbargo ? '#fca5a5' : '#bbf7d0'}` }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+            <h4 style={{ margin: 0, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8, color: ba.esgAmbiental.constaEmbargo ? '#991b1b' : '#14532d' }}>
+              <span>🌿</span> Conformidade Ambiental & Fiscalização ESG (IBAMA / SISNAMA)
+            </h4>
+            <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 999, background: ba.esgAmbiental.constaEmbargo ? '#dc2626' : '#16a34a', color: '#fff' }}>
+              {ba.esgAmbiental.situacao}
+            </span>
+          </div>
+          <p style={{ margin: '8px 0 0', fontSize: 13, color: ba.esgAmbiental.constaEmbargo ? '#7f1d1d' : '#166534' }}>
+            {ba.esgAmbiental.observacao}
+          </p>
+          {ba.esgAmbiental.embargos?.length > 0 && (
+            <div style={{ marginTop: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+              {ba.esgAmbiental.embargos.map((emb, idx) => (
+                <div key={idx} style={{ padding: '8px 12px', background: '#fff', borderRadius: 6, border: '1px solid #fecaca', fontSize: 12 }}>
+                  <strong>Termo TAD: {emb.numeroTad}</strong> — {emb.municipio}/{emb.uf} · Área: {emb.areaEmbargadaHa} ha · Infração: {emb.infracao}
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
+
+      {/* Seção 4F: Mercado de Capitais, CVM & Prevenção à Fraude */}
+      {ba.cvmSancoes && (
+        <div style={{ ...card, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+            <h4 style={{ margin: 0, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8, color: '#1e293b' }}>
+              <span>📈</span> Comissão de Valores Mobiliários (CVM / Mercado de Capitais)
+            </h4>
+            <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 999, background: '#dcfce7', color: '#166534' }}>
+              {ba.cvmSancoes.situacaoMercadoCapitais}
+            </span>
+          </div>
+          <p style={{ margin: '8px 0 0', fontSize: 13, color: '#475569' }}>
+            {ba.cvmSancoes.observacao}
+          </p>
+        </div>
+      )}
+
+      {/* Seção 4G: Trabalho Escravo & Compliance Trabalhista (Lista Suja MTE) */}
+      {ba.listaSujaMte && (
+        <div style={{ ...card, background: '#f8fafc', border: '1px solid #e2e8f0' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 8 }}>
+            <h4 style={{ margin: 0, fontSize: 16, display: 'flex', alignItems: 'center', gap: 8, color: '#1e293b' }}>
+              <span>🛡️</span> Trabalho Análogo à Escravidão (Portaria Interministerial MTE/MMFDH)
+            </h4>
+            <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 999, background: '#dcfce7', color: '#166534' }}>
+              {ba.listaSujaMte.statusMte}
+            </span>
+          </div>
+          <p style={{ margin: '8px 0 0', fontSize: 13, color: '#475569' }}>
+            {ba.listaSujaMte.observacao}
+          </p>
+        </div>
+      )}
+
+      {/* Seção 4H: Ativos Digitais & Titularidade de Domínios Web (Registro.br) */}
+      {ba.dominiosWeb?.length > 0 && (
+        <div style={card}>
+          <h4 style={{ margin: '0 0 12px', fontSize: 16, display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span>🌐</span> Ativos Digitais & Titularidade de Domínios Web (.BR / Whois)
+          </h4>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(240px, 1fr))', gap: 10 }}>
+            {ba.dominiosWeb.map((dom, idx) => (
+              <div key={idx} style={{ padding: 10, background: '#f0f9ff', borderRadius: 8, border: '1px solid #bae6fd' }}>
+                <div style={{ fontWeight: 700, fontSize: 13, color: '#0369a1' }}>{dom.dominio}</div>
+                <div style={{ fontSize: 12, color: '#0284c7', marginTop: 2 }}>{dom.titular}</div>
+                <div style={{ fontSize: 11, color: '#075985', marginTop: 4, display: 'flex', justifyContent: 'space-between' }}>
+                  <span>{dom.status}</span>
+                  <span>DNS OK</span>
+                </div>
               </div>
             ))}
           </div>
@@ -1713,13 +1853,15 @@ function AbaGrafoRelacionamentos({ d, aoAbrirBuscaAvancada }) {
   }, [edges, nosExibidos]);
 
   const contadores = useMemo(() => {
-    const c = { empresas: 0, socios: 0, processos: 0, redes: 0, contas: 0 };
+    const c = { empresas: 0, socios: 0, processos: 0, redes: 0, contas: 0, dominio: 0, esg: 0 };
     for (const n of nodes) {
       if (n.data?.tipo === 'empresa') c.empresas++;
       else if (n.data?.tipo === 'socio') c.socios++;
       else if (n.data?.tipo === 'processo') c.processos++;
       else if (n.data?.tipo === 'rede') c.redes++;
       else if (n.data?.tipo === 'conta') c.contas++;
+      else if (n.data?.tipo === 'dominio') c.dominio++;
+      else if (n.data?.tipo === 'esg') c.esg++;
     }
     return c;
   }, [nodes]);
@@ -1801,6 +1943,24 @@ function AbaGrafoRelacionamentos({ d, aoAbrirBuscaAvancada }) {
         >
           📱 Contas & Hábitos ({contadores.contas})
         </button>
+        {contadores.dominio > 0 && (
+          <button
+            type="button"
+            className={`btn btn-sm ${filtro === 'dominio' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => setFiltro('dominio')}
+          >
+            🌐 Ativos Web ({contadores.dominio})
+          </button>
+        )}
+        {contadores.esg > 0 && (
+          <button
+            type="button"
+            className={`btn btn-sm ${filtro === 'esg' ? 'btn-primary' : 'btn-ghost'}`}
+            onClick={() => setFiltro('esg')}
+          >
+            🌿 ESG / Ambiental ({contadores.esg})
+          </button>
+        )}
       </div>
 
       <div style={{ display: 'grid', gridTemplateColumns: selectedNode ? '1fr 340px' : '1fr', gap: 14, minHeight: 620 }}>
