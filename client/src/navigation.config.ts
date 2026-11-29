@@ -1,6 +1,7 @@
 import React from "react";
 import {
   MapPin,
+  Map,
   Crown,
   Flame,
   Clock,
@@ -107,6 +108,7 @@ export const SECTIONS: Record<string, NavSection> = {
       { id: "bancofe_mesa_credito", path: "/admin/mesa-credito", label: "Mesa de Crédito & SCR Bacen", icon: ShieldCheck, badge: "Rating AA", badgeColor: "bg-emerald-600 text-white", highlight: true },
       { id: "bancofe_gestao_emprestimos", path: "/admin/gestao-emprestimos", label: "Gestão Empréstimos & Liquidação", icon: Banknote, badge: "Liquidação", badgeColor: "bg-emerald-600 text-white", highlight: true },
       { id: "bancofe_operacoes", path: "/admin/operacoes-financeiras", label: "Operações & Termos SCR", icon: Building2, badge: "Crédito 360°", badgeColor: "bg-emerald-600 text-white", highlight: true },
+      { id: "bancofe_mapa_brasil", path: "/mapa-brasil", label: "Mapa do Brasil & Empresas (CNPJs)", icon: Map, badge: "Interativo", badgeColor: "bg-emerald-600 text-white", highlight: true },
       { id: "bancofe_precadastro", path: "/admin/pre-cadastro", label: "Simulador de Taxas & Pré-Cadastro", icon: Calculator, badge: "Simulador", badgeColor: "bg-emerald-600 text-white", highlight: true },
     ],
   },
@@ -132,6 +134,7 @@ export const SECTIONS: Record<string, NavSection> = {
       { id: "bancofe_carteira", path: "/plataforma/carteira", label: "Carteira Digital & BaaS Pix", icon: Landmark, badge: "Pix 24/7", badgeColor: "bg-emerald-600 text-white" },
       { id: "bancofe_hub_integracoes", path: "/admin/hub-integracoes", label: "Open Finance & Integrações Bacen", icon: Layers, badge: "Hub", badgeColor: "bg-emerald-600 text-white", highlight: true },
       { id: "bancofe_radar", path: "/bancofe", label: "Radar MT & Polo Regional", icon: Target, badge: "Tangará", highlight: true },
+      { id: "bancofe_mapa_brasil_digital", path: "/mapa-brasil", label: "Mapa do Brasil & Empresas (CNPJs)", icon: Map, badge: "Brasil & MT", badgeColor: "bg-emerald-600 text-white", highlight: true },
     ],
   },
   mesas_balcao: {
@@ -279,6 +282,7 @@ export const SECTIONS: Record<string, NavSection> = {
     icon: Flame,
     items: [
       { id: "mapa_calor", path: "/mapa-de-calor", label: "Mapa de Calor Analítico 360°", icon: Flame, badge: "Interativo", badgeColor: "bg-red-500 text-white", highlight: true },
+      { id: "mapa_brasil_sazon", path: "/mapa-brasil", label: "Mapa do Brasil & Empresas (CNPJs)", icon: Map, badge: "27 UFs", badgeColor: "bg-emerald-600 text-white", highlight: true },
     ],
   },
   inteligencia_competitiva: {
