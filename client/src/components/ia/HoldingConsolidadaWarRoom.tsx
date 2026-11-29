@@ -57,7 +57,7 @@ import { BancosTefHub } from "../integrations/BancosTefHub";
 interface BusinessGapOpportunity {
   id: string;
   negocioNome: string;
-  negocioTipo: "gastronomia" | "roupas" | "agro";
+  negocioTipo: "gastronomia" | "roupas" | "agro" | "financeiro";
   negocioIcone: string;
   faturamentoAtual: number;
   faturamentoFormatado: string;
@@ -80,6 +80,58 @@ interface BusinessGapOpportunity {
 }
 
 const DADOS_NEGOCIOS: BusinessGapOpportunity[] = [
+  {
+    id: "bancofe",
+    negocioNome: "BancoFe Instituição Financeira & Mesa de Crédito",
+    negocioTipo: "financeiro",
+    negocioIcone: "🏦",
+    faturamentoAtual: 1250000,
+    faturamentoFormatado: "R$ 1.250.000/mês",
+    potencialCaptura: 480000,
+    potencialCapturaFormatado: "+R$ 480.000/mês",
+    shareAtual: 14.2,
+    shareAlvo: 28.5,
+    gaps: [
+      {
+        titulo: "Formalização Manual de CCB Cartorial",
+        impacto: "Crítico",
+        descricaoPerda: "Demora média de 48h para emissão e colheita física de assinaturas em contratos de crédito com garantia real.",
+        causaRaiz: "Falta de formalização com assinatura eletrônica qualificada ICP-Brasil e registro automático em lote na CERC."
+      },
+      {
+        titulo: "Retenção da Esteira Casa Nova Imóveis",
+        impacto: "Alto",
+        descricaoPerda: "20 proponentes pré-aprovados aguardando liberação de funding e conferência pericial de matrículas.",
+        causaRaiz: "Comitê de crédito manual necessitando de triagem algorítmica de LTV e certidões negativas SEFAZ."
+      },
+      {
+        titulo: "Evasão de Clientes para Bancões Tradicionais",
+        impacto: "Médio",
+        descricaoPerda: "Perda de operações de capital de giro para Sicredi e Banco do Brasil por desconhecimento do spread reduzido do BancoFe.",
+        causaRaiz: "Falta de divulgação do crédito rápido com liquidação D+0 via SPI Pix no Banco Central (ISPB 799)."
+      }
+    ],
+    oportunidades: [
+      {
+        titulo: "Esteira Digital Automatizada com Validação SCR Bacen em 30 Segundos",
+        ganhoEstimadoFormatado: "+R$ 220.000/mês",
+        estrategia: "Integração do motor de crédito com o Registrato Bacen e emissão instantânea de CCB com Pix D+0.",
+        tempoImplementacao: "Rápida (1-2 dias)"
+      },
+      {
+        titulo: "Funding Imobiliário Estruturado para os 20 Proponentes Casa Nova",
+        ganhoEstimadoFormatado: "+R$ 180.000/mês",
+        estrategia: "Acelerar a esteira com LTV médio de 61% e garantias reais de 1º grau registradas em cartório.",
+        tempoImplementacao: "Imediata (1 dia)"
+      },
+      {
+        titulo: "Antecipação de Recebíveis NF-e SEFAZ MT e Cartões de Crédito",
+        ganhoEstimadoFormatado: "+R$ 80.000/mês",
+        estrategia: "Oferecer antecipação automática para todas as empresas do grupo e cadeia de fornecedores regionais.",
+        tempoImplementacao: "Média (1 sem)"
+      }
+    ]
+  },
   {
     id: "zuma_gastronomia",
     negocioNome: "Zuma Gastronomia Oriental",
@@ -484,10 +536,11 @@ export const HoldingConsolidadaWarRoom: React.FC<HoldingConsolidadaWarRoomProps>
                           ? "bg-purple-500/10 text-purple-400 border border-purple-500/20"
                           : "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
                       }`}>
-                        {negocio.negocioTipo === "gastronomia" ? "Negócio Âncora / Principal" : "Negócio Independente"}
+                        {negocio.negocioTipo === "financeiro" ? "Instituição Financeira ISPB 799" : negocio.negocioTipo === "gastronomia" ? "Negócio Âncora / Principal" : "Negócio Independente"}
                       </span>
                     </div>
                     <p className="text-xs text-[var(--muted)] mt-0.5">
+                      {negocio.negocioTipo === "financeiro" && "Instituição Financeira Oficial · Mesa de Crédito & SCR Bacen · Esteira Ativa: R$ 29,43M (31 Operações)"}
                       {negocio.negocioTipo === "gastronomia" && "Negócio Principal · Culinária Japonesa & Alta Gastronomia · Mercado: R$ 1.82M (Tangará da Serra)"}
                       {negocio.negocioTipo === "roupas" && "Moda Feminina & Masculina Premium · Tendências · Mercado: R$ 940k (Moda Tangará da Serra)"}
                       {negocio.negocioTipo === "agro" && "Grandes Contas Corporativas & Tradings · Catering Safra VIP · Mercado: R$ 1.25M B2B Regional"}

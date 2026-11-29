@@ -73,6 +73,7 @@ import { ReativacaoClientesIaSubsuite } from "../components/ia/ReativacaoCliente
 import { BuracosOciosidadeIaSubsuite } from "../components/ia/BuracosOciosidadeIaSubsuite";
 import { DrClimaOperacaoChuvaSubsuite } from "../components/ia/DrClimaOperacaoChuvaSubsuite";
 import { HoldingConsolidadaWarRoom } from "../components/ia/HoldingConsolidadaWarRoom";
+import { WarRoomBancoFeEsteira } from "../components/ia/WarRoomBancoFeEsteira";
 import { IfoodHubV2 } from "../components/integrations/IfoodHubV2";
 import { KeetoPosHub } from "../components/integrations/KeetoPosHub";
 import { OpenDeliveryHub } from "../components/integrations/OpenDeliveryHub";
@@ -1653,7 +1654,28 @@ export const MercadoBenchmark: React.FC = () => {
     }
   });
 
-  const [negocioAtivo, setNegocioAtivo] = useState<string>("consolidado");
+  // Detecção de empresa ativa (URL query param ou localStorage)
+  const getInitialNegocio = () => {
+    if (typeof window !== "undefined") {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlEmpresa = urlParams.get("empresa");
+      if (urlEmpresa === "bancofe" || urlEmpresa === "bancofe_financas") return "bancofe";
+      const storageEmpresa = localStorage.getItem("bancofe_active_business");
+      if (storageEmpresa === "bancofe" || storageEmpresa === "bancofe_financas") return "bancofe";
+    }
+    return "consolidado";
+  };
+  const [negocioAtivo, setNegocioAtivo] = useState<string>(getInitialNegocio);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      const urlParams = new URLSearchParams(window.location.search);
+      const urlEmpresa = urlParams.get("empresa");
+      if (urlEmpresa === "bancofe" || urlEmpresa === "bancofe_financas") {
+        setNegocioAtivo("bancofe");
+      }
+    }
+  }, []);
 
   const [filtroTexto, setFiltroTexto] = useState("");
   const [filtroAmeaca, setFiltroAmeaca] = useState<string>("todos");
@@ -2075,6 +2097,25 @@ export const MercadoBenchmark: React.FC = () => {
           </div>
 
           <div className="flex items-center flex-wrap gap-2">
+            {/* 0. BancoFe - Instituição Financeira (Esteira de Crédito & Finanças) */}
+            <button
+              onClick={() => {
+                setNegocioAtivo("bancofe");
+                toast.info("Calibrado para BancoFe · Esteira de Crédito & War Room Bancário!");
+              }}
+              className={`px-3.5 py-2 rounded-xl text-xs font-black transition-all flex items-center gap-2 cursor-pointer ${
+                negocioAtivo === "bancofe"
+                  ? "bg-emerald-600 text-white shadow-xs ring-2 ring-emerald-400/40"
+                  : "bg-[var(--surface2)] text-[var(--muted)] hover:text-[var(--ink)] border border-[var(--line)]"
+              }`}
+            >
+              <Landmark className="w-3.5 h-3.5 text-emerald-300" />
+              <span>BancoFe Finanças</span>
+              <span className="text-[10px] px-1.5 py-0.2 rounded bg-black/20 uppercase font-mono">
+                ISPB 799
+              </span>
+            </button>
+
             {/* 1. Zuma Gastronomia (Principal) */}
             <button
               onClick={() => {
@@ -2138,29 +2179,30 @@ export const MercadoBenchmark: React.FC = () => {
       {/* ===================================================================== */}
       {/* 6 KPIS DINÂMICOS CONFORME EMPRESA OU HOLDING SELECIONADA             */}
       {/* ===================================================================== */}
-      {(() => {
+{(() => {
+        const isBancofe = negocioAtivo === "bancofe";
         const isConsolidado = negocioAtivo === "consolidado";
         const isRoupas = negocioAtivo === "zuma_roupas";
         const isAgro = negocioAtivo === "kytto_agro";
 
-        const tamLabel = isConsolidado ? "TAM Multissetorial Holding" : isRoupas ? "TAM Moda Tangará" : isAgro ? "TAM Demanda Agro B2B" : "TAM Gastronomia Noturna";
-        const tamVal = isConsolidado ? "R$ 4.01M" : isRoupas ? "R$ 940k" : isAgro ? "R$ 1.25M" : "R$ 1.82M";
-        const tamSub = isConsolidado ? "Gastronomia + Moda + Agro" : isRoupas ? "Boutiques e Vestuário" : isAgro ? "Contratos Corporativos" : "12 concorrentes noite";
+        const tamLabel = isBancofe ? "TAM Mercado Crédito MT" : isConsolidado ? "TAM Multissetorial Holding" : isRoupas ? "TAM Moda Tangará" : isAgro ? "TAM Demanda Agro B2B" : "TAM Gastronomia Noturna";
+        const tamVal = isBancofe ? "R$ 840M" : isConsolidado ? "R$ 4.01M" : isRoupas ? "R$ 940k" : isAgro ? "R$ 1.25M" : "R$ 1.82M";
+        const tamSub = isBancofe ? "Crédito PJ + PF + Agro MT" : isConsolidado ? "Gastronomia + Moda + Agro" : isRoupas ? "Boutiques e Vestuário" : isAgro ? "Contratos Corporativos" : "12 concorrentes noite";
 
-        const empLabel = isConsolidado ? "Holding Consolidada (Você)" : isRoupas ? "Zuma Loja Roupas (Você)" : isAgro ? "Kytto Agro & B2B (Você)" : "Zuma (Você)";
-        const empVal = isConsolidado ? "R$ 728k" : isRoupas ? "R$ 168k" : isAgro ? "R$ 215k" : "R$ 345k";
-        const empSub = isConsolidado ? "Líder Multinegócios" : isRoupas ? "Boutique & Moda Premium" : isAgro ? "Grandes Contas & Eventos" : "Líder High-End & Sushi";
+        const empLabel = isBancofe ? "BancoFe na Esteira Ativa" : isConsolidado ? "Holding Consolidada (Você)" : isRoupas ? "Zuma Loja Roupas (Você)" : isAgro ? "Kytto Agro & B2B (Você)" : "Zuma (Você)";
+        const empVal = isBancofe ? "R$ 29,43M" : isConsolidado ? "R$ 728k" : isRoupas ? "R$ 168k" : isAgro ? "R$ 215k" : "R$ 345k";
+        const empSub = isBancofe ? "31 operações + 20 Casa Nova" : isConsolidado ? "Líder Multinegócios" : isRoupas ? "Boutique & Moda Premium" : isAgro ? "Grandes Contas & Eventos" : "Líder High-End & Sushi";
 
-        const concLabel = isConsolidado ? "Mercado Competidor" : isRoupas ? "Boutiques Rivalizantes" : isAgro ? "Demanda Mapeada" : "11 Concorrentes";
-        const concVal = isConsolidado ? "R$ 3.28M" : isRoupas ? "R$ 772k" : isAgro ? "R$ 1.03M" : "R$ 1.47M";
-        const concSub = isConsolidado ? "Soma de todos os setores" : isRoupas ? "Centro e Av. Brasil" : isAgro ? "Tradings e Fazendas" : "Burger, Pizza, Chopp";
+        const concLabel = isBancofe ? "Bancos Tradicionais MT" : isConsolidado ? "Mercado Competidor" : isRoupas ? "Boutiques Rivalizantes" : isAgro ? "Demanda Mapeada" : "11 Concorrentes";
+        const concVal = isBancofe ? "R$ 810M" : isConsolidado ? "R$ 3.28M" : isRoupas ? "R$ 772k" : isAgro ? "R$ 1.03M" : "R$ 1.47M";
+        const concSub = isBancofe ? "Sicredi, BB, Bradesco, Sicoob" : isConsolidado ? "Soma de todos os setores" : isRoupas ? "Centro e Av. Brasil" : isAgro ? "Tradings e Fazendas" : "Burger, Pizza, Chopp";
 
-        const captVal = isConsolidado ? "+R$ 320k" : isRoupas ? "+R$ 85k" : isAgro ? "+R$ 132k" : "+R$ 185k";
-        const captSub = isConsolidado ? "Gaps dos 3 negócios" : isRoupas ? "Social Commerce & Mala" : isAgro ? "Contratos Anuais Safra" : "Gargalos mapeados";
+        const captVal = isBancofe ? "+R$ 48,5M" : isConsolidado ? "+R$ 320k" : isRoupas ? "+R$ 85k" : isAgro ? "+R$ 132k" : "+R$ 185k";
+        const captSub = isBancofe ? "Spread menor & Pix D+0" : isConsolidado ? "Gaps dos 3 negócios" : isRoupas ? "Social Commerce & Mala" : isAgro ? "Contratos Anuais Safra" : "Gargalos mapeados";
 
-        const acoesVal = isConsolidado ? "8 / 11" : isRoupas ? "3 / 4" : isAgro ? "2 / 3" : `${acoesAtivasCont} / ${acoes.length}`;
-        const roiVal = isConsolidado ? "5.4x" : isRoupas ? "5.8x" : isAgro ? "7.4x" : "5.4x";
-        const roiSub = isConsolidado ? "Meta Ads + TikTok + Google" : isRoupas ? "Retorno em Vendas" : isAgro ? "LTV Grandes Contas" : "Retorno sobre disparo";
+        const acoesVal = isBancofe ? "31 / 31" : isConsolidado ? "8 / 11" : isRoupas ? "3 / 4" : isAgro ? "2 / 3" : `${acoesAtivasCont} / ${acoes.length}`;
+        const roiVal = isBancofe ? "1,85% a.m." : isConsolidado ? "5.4x" : isRoupas ? "5.8x" : isAgro ? "7.4x" : "5.4x";
+        const roiSub = isBancofe ? "Taxa média ponderada" : isConsolidado ? "Meta Ads + TikTok + Google" : isRoupas ? "Retorno em Vendas" : isAgro ? "LTV Grandes Contas" : "Retorno sobre disparo";
 
         return (
           <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
@@ -2250,7 +2292,15 @@ export const MercadoBenchmark: React.FC = () => {
         <HoldingConsolidadaWarRoom onSelectBusiness={(id) => setNegocioAtivo(id)} />
       )}
 
+      {/* SEÇÃO DO BANCOFE: WAR ROOM & ESTEIRA DE CRÉDITO */}
+      {negocioAtivo === "bancofe" && (
+        <WarRoomBancoFeEsteira />
+      )}
+
       {/* ===================================================================== */}
+      {/* NAVEGAÇÃO ESTRUTURADA EM 3 PILARES ESTRATÉGICOS (RESTAURANTE / MODA / AGRO) */}
+      {negocioAtivo !== "bancofe" && (
+        <>
       {/* NAVEGAÇÃO ESTRUTURADA EM 3 PILARES ESTRATÉGICOS                      */}
       {/* ===================================================================== */}
       <div className="space-y-2.5 border-b border-[var(--line)] pb-3">
@@ -4996,6 +5046,8 @@ export const MercadoBenchmark: React.FC = () => {
         <BuracosOciosidadeIaSubsuite negocioAtivo={negocioAtivo} />
       )}
 
+        </>
+      )}
       {/* ===================================================================== */}
       {/* MODAL EXECUTIVO DE CRIAÇÃO E DISPARO DE CONTRA-ATAQUE                 */}
       {/* ===================================================================== */}

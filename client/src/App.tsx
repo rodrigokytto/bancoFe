@@ -117,6 +117,13 @@ function Router() {
     location === "/moda" ||
     location === "/roupas" ||
     location === "/agro" ||
+    location === "/mercado" ||
+    location === "/ia-mercado" ||
+    location === "/ia-e-mercado" ||
+    location === "/comparativo-saipos" ||
+    location === "/ultravision" ||
+    location.startsWith("/mercado") ||
+    location.startsWith("/ia-") ||
     location.startsWith("/garcom") || 
     location.startsWith("/kds") || 
     location.startsWith("/kds-v2") || 

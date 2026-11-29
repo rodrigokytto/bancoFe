@@ -49,6 +49,8 @@ import {
   Landmark,
   Search,
   Banknote,
+  Home,
+  Scale,
 } from "lucide-react";
 
 export type IconType = React.ComponentType<{ className?: string }>;
@@ -105,7 +107,9 @@ export const SECTIONS: Record<string, NavSection> = {
     icon: ShieldCheck,
     items: [
       { id: "bancofe_mesa_operacoes", path: "/admin/mesa-operacoes", label: "Mesa de Operações & Crédito", icon: ShieldCheck, badge: "Alçadas", badgeColor: "bg-emerald-600 text-white", highlight: true },
-      { id: "bancofe_mesa_credito", path: "/admin/mesa-credito", label: "Mesa de Crédito & SCR Bacen", icon: ShieldCheck, badge: "Rating AA", badgeColor: "bg-emerald-600 text-white", highlight: true },
+      { id: "bancofe_war_room_esteira", path: "/mercado?empresa=bancofe", label: "War Room & Esteira de Crédito", icon: TrendingUp, badge: "Esteira", badgeColor: "bg-indigo-600 text-white", highlight: true },
+      { id: "bancofe_esteira_casanova", path: "/admin/crm-financeira?aba=precadastros", label: "Esteira Casa Nova (20 Proponentes)", icon: Home, badge: "20 Proponentes", badgeColor: "bg-amber-600 text-white", highlight: true },
+      { id: "bancofe_mesa_credito", path: "/admin/mesa-credito", label: "Mesa de Crédito & SCR Bacen", icon: Scale, badge: "Rating AA", badgeColor: "bg-emerald-600 text-white", highlight: true },
       { id: "bancofe_gestao_emprestimos", path: "/admin/gestao-emprestimos", label: "Gestão Empréstimos & Liquidação", icon: Banknote, badge: "Liquidação", badgeColor: "bg-emerald-600 text-white", highlight: true },
       { id: "bancofe_operacoes", path: "/admin/operacoes-financeiras", label: "Operações & Termos SCR", icon: Building2, badge: "Crédito 360°", badgeColor: "bg-emerald-600 text-white", highlight: true },
       { id: "bancofe_mapa_brasil", path: "/mapa-brasil", label: "Mapa do Brasil & Empresas (CNPJs)", icon: Map, badge: "Interativo", badgeColor: "bg-emerald-600 text-white", highlight: true },
