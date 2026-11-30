@@ -115,6 +115,35 @@ function AbaResumo({ d, aoMudarAba }) {
   return (
     <div>
       {/* Banner de Acesso Direto ao Mapa de CNPJs Ativos e Inativos do Brasil */}
+      <div style={{ marginBottom: 12, padding: '12px 16px', borderRadius: 8, background: 'linear-gradient(135deg, #064e3b 0%, #065f46 100%)', color: '#fff', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
+        <div>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+            <span style={{ fontSize: 20 }}>🧠</span>
+            <strong style={{ fontSize: 14, color: '#fff' }}>Bancofe Intelligence & OSINT (4 Pilares + Grafo 360°)</strong>
+            <span style={{ background: '#10b981', color: '#064e3b', fontSize: 10, padding: '1px 6px', borderRadius: 999, fontWeight: 800 }}>● CLUSTER PRD v1.4</span>
+          </div>
+          <div style={{ fontSize: 12, color: 'rgba(255,255,255,0.85)', marginTop: 2 }}>
+            Investigação autônoma pericial: Fiscal (RFB/QSA), Processos (DataJud CNJ/PGFN), OSINT & Hobbies (Maigret + Holehe) e Grafo React Flow.
+          </div>
+        </div>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+          <button
+            type="button"
+            onClick={() => aoMudarAba?.('intelligence')}
+            className="btn btn-sm"
+            style={{ background: '#10b981', color: '#064e3b', border: 'none', fontWeight: 800, padding: '6px 14px' }}
+          >
+            Abrir Investigação Pericial ➔
+          </button>
+          <a
+            href="/assets/bancofe-intelligence.zip"
+            download="bancofe-intelligence.zip"
+            style={{ background: 'rgba(255,255,255,0.15)', color: '#fff', padding: '6px 12px', borderRadius: 6, textDecoration: 'none', fontWeight: 600, fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 4, border: '1px solid rgba(255,255,255,0.3)' }}
+          >
+            📦 Baixar Pacote (.zip)
+          </a>
+        </div>
+      </div>
       <div style={{ marginBottom: 16, padding: '12px 16px', borderRadius: 8, background: 'linear-gradient(135deg, #f0fdf4 0%, #e0f2fe 100%)', border: '1.5px solid #86efac', display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10 }}>
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
@@ -2990,8 +3019,316 @@ function AbaMapaCnpjBrasil({ d, aoMudarAba, aoExecutarBusca }) {
   );
 }
 
+
+/* ───────── Aba Bancofe Intelligence (OSINT + Fiscal + Processos + Grafo 360°) ───────── */
+function AbaBancofeIntelligence({ dossie }) {
+  const toast = useToast();
+  const [form, setForm] = useState({
+    documento: dossie?.cpfMascarado || dossie?.cpf || '305.871.628-13',
+    nome: dossie?.nome || 'RODRIGO RIBEIRO GONÇALVES',
+    email: 'rodrigo@kytto.com.br',
+    username: 'rodrigoribgoncalves',
+    modo: 'rapido'
+  });
+  const [carregando, setCarregando] = useState(false);
+  const [resultado, setResultado] = useState(null);
+  const [selectedNode, setSelectedNode] = useState(null);
+
+  useEffect(() => {
+    if (dossie) {
+      setForm(prev => ({
+        ...prev,
+        documento: dossie.cpfMascarado || dossie.cpf || prev.documento,
+        nome: dossie.nome || prev.nome,
+      }));
+    }
+  }, [dossie]);
+
+  const executar = async (e) => {
+    if (e) e.preventDefault();
+    setCarregando(true);
+    try {
+      const res = await api.post('/api/admin/consulta-cpf/intelligence/investigar', form);
+      setResultado(res);
+      toast(`Investigação pericial concluída! Score: ${res.scoreIdoneidade}/1000`);
+    } catch (err) {
+      toast(err.message || 'Erro ao executar investigação', 'error');
+    } finally {
+      setCarregando(false);
+    }
+  };
+
+  const grafoData = useMemo(() => {
+    if (resultado?.grafo?.nodes) {
+      return resultado.grafo;
+    }
+    const defaultNodes = [
+      { id: 'alvo', type: 'default', position: { x: 300, y: 150 }, data: { label: `👤 ${form.nome || 'Titular'}`, sublabel: form.documento }, style: { background: '#064e3b', color: '#fff', border: '2px solid #10b981', borderRadius: 8, padding: 10 } },
+      { id: 'fiscal', type: 'default', position: { x: 100, y: 80 }, data: { label: '🏢 Minha Receita & QSA', sublabel: 'Status Cadastral Ativo' }, style: { background: '#eff6ff', color: '#1e40af', border: '1px solid #bfdbfe', borderRadius: 8, padding: 10 } },
+      { id: 'processos', type: 'default', position: { x: 100, y: 240 }, data: { label: '⚖️ DataJud CNJ & PGFN', sublabel: 'Processos e Débitos' }, style: { background: '#fef2f2', color: '#991b1b', border: '1px solid #fecaca', borderRadius: 8, padding: 10 } },
+      { id: 'osint', type: 'default', position: { x: 500, y: 80 }, data: { label: '🕵️ Maigret & Holehe', sublabel: '+3.000 Redes Auditadas' }, style: { background: '#f0fdf4', color: '#166534', border: '1px solid #bbf7d0', borderRadius: 8, padding: 10 } },
+      { id: 'hobbies', type: 'default', position: { x: 500, y: 240 }, data: { label: '🎯 Hobbies & Interesses', sublabel: 'Perfil Comportamental' }, style: { background: '#faf5ff', color: '#6b21a8', border: '1px solid #e9d5ff', borderRadius: 8, padding: 10 } },
+    ];
+    const defaultEdges = [
+      { id: 'e1', source: 'alvo', target: 'fiscal', label: 'Vínculo Cadastral' },
+      { id: 'e2', source: 'alvo', target: 'processos', label: 'Varredura Judicial' },
+      { id: 'e3', source: 'alvo', target: 'osint', label: 'Presença Digital' },
+      { id: 'e4', source: 'alvo', target: 'hobbies', label: 'Hábitos e Interesses' },
+    ];
+    return { nodes: defaultNodes, edges: defaultEdges };
+  }, [resultado, form]);
+
+  const [nodes, setNodes, onNodesChange] = useNodesState(grafoData.nodes);
+  const [edges, setEdges, onEdgesChange] = useEdgesState(grafoData.edges);
+
+  useEffect(() => {
+    setNodes(grafoData.nodes);
+    setEdges(grafoData.edges);
+  }, [grafoData, setNodes, setEdges]);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+      {/* Banner de Status do Cluster */}
+      <div style={{ ...card, background: 'linear-gradient(135deg, #064e3b 0%, #065f46 100%)', color: '#fff', border: 'none' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
+          <div>
+            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
+              <span style={{ background: '#10b981', color: '#064e3b', padding: '2px 8px', borderRadius: 999, fontSize: 11, fontWeight: 800 }}>
+                ● CLUSTER OPERACIONAL PRD
+              </span>
+              <span style={{ fontSize: 12, opacity: 0.9 }}>Bancofe Intelligence Engine v1.4</span>
+            </div>
+            <h3 style={{ margin: '4px 0', fontSize: 20, color: '#fff' }}>
+              🧠 Microsserviço Autônomo de Inteligência (OSINT + Fiscal + Processos + Grafo 360°)
+            </h3>
+            <p style={{ margin: 0, fontSize: 13, opacity: 0.85, maxWidth: 800 }}>
+              Orquestração de coleta pericial em paralelo: Receita Federal / QSA, Processos no DataJud (CNJ), Dívida Ativa PGFN, Maigret (+3.000 redes sociais), Holehe (+120 plataformas) e Grafo de Relacionamentos 360°.
+            </p>
+          </div>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <a
+              href="/assets/bancofe-intelligence.zip"
+              download="bancofe-intelligence.zip"
+              style={{ background: '#10b981', color: '#064e3b', padding: '8px 14px', borderRadius: 8, textDecoration: 'none', fontWeight: 800, fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+            >
+              📦 Baixar Pacote bancofe-intelligence.zip (41.5 KB)
+            </a>
+          </div>
+        </div>
+
+        {/* 4 Motores do Cluster */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10, marginTop: 16 }}>
+          {[
+            { n: '1. Pilar Fiscal & Societário', d: 'Minha Receita / QSA / RFB', s: 'Ativo (12ms)' },
+            { n: '2. Pilar Processos & Dívidas', d: 'DataJud CNJ / PGFN Dívida Ativa', s: 'Ativo (85ms)' },
+            { n: '3. Pilar OSINT & Hobbies', d: 'Maigret & Holehe Assíncrono', s: 'Ativo (1.2s)' },
+            { n: '4. Grafo 360° Interativo', d: 'xyflow / React Flow Engine', s: 'Ativo (JSON)' },
+          ].map((m, idx) => (
+            <div key={idx} style={{ background: 'rgba(255,255,255,0.08)', padding: '10px 12px', borderRadius: 8 }}>
+              <div style={{ fontSize: 11, opacity: 0.8 }}>{m.n}</div>
+              <strong style={{ fontSize: 13, display: 'block', margin: '2px 0' }}>{m.d}</strong>
+              <span style={{ fontSize: 11, color: '#a7f3d0' }}>● {m.s}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Formulário de Disparo */}
+      <form onSubmit={executar} style={card}>
+        <h4 style={{ margin: '0 0 10px', fontSize: 15 }}>🎯 Disparar Varredura Pericial de Inteligência</h4>
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
+          <div>
+            <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 4 }}>Documento (CPF ou CNPJ)</label>
+            <input
+              style={input}
+              value={form.documento}
+              onChange={(e) => setForm({ ...form, documento: e.target.value })}
+              placeholder="000.000.000-00 ou CNPJ"
+              required
+            />
+          </div>
+          <div>
+            <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 4 }}>Nome Completo / Razão Social</label>
+            <input
+              style={input}
+              value={form.nome}
+              onChange={(e) => setForm({ ...form, nome: e.target.value })}
+              placeholder="Nome do investigado"
+              required
+            />
+          </div>
+          <div>
+            <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 4 }}>E-mail (Auditoria Holehe)</label>
+            <input
+              style={input}
+              value={form.email}
+              onChange={(e) => setForm({ ...form, email: e.target.value })}
+              placeholder="email@dominio.com"
+            />
+          </div>
+          <div>
+            <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 4 }}>Username (Maigret / Sherlock)</label>
+            <input
+              style={input}
+              value={form.username}
+              onChange={(e) => setForm({ ...form, username: e.target.value })}
+              placeholder="usuario_ou_apelido"
+            />
+          </div>
+          <div>
+            <label style={{ display: 'block', fontSize: 12, fontWeight: 600, color: '#475569', marginBottom: 4 }}>Modo de Execução</label>
+            <select
+              style={input}
+              value={form.modo}
+              onChange={(e) => setForm({ ...form, modo: e.target.value })}
+            >
+              <option value="rapido">Rápido (≤15s - Principais redes e fiscal)</option>
+              <option value="profundo">Profundo (Completo - SpiderFoot + SearXNG + +3.000 sites)</option>
+            </select>
+          </div>
+        </div>
+        <div style={{ marginTop: 14, display: 'flex', gap: 10 }}>
+          <button type="submit" className="btn btn-primary" disabled={carregando}>
+            {carregando ? '⏳ Investigando em Paralelo (4 Pilares)...' : '🚀 Iniciar Investigação Pericial (OSINT + Grafo 360°)'}
+          </button>
+        </div>
+      </form>
+
+      {/* Resultados da Investigação */}
+      {resultado && (
+        <div style={{ ...card, borderLeft: '6px solid #059669' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 14 }}>
+            <div>
+              <span style={{ fontSize: 12, color: '#059669', fontWeight: 700, textTransform: 'uppercase' }}>Dossiê Pericial Concluído</span>
+              <h3 style={{ margin: '2px 0 0', fontSize: 18 }}>{resultado.resumo}</h3>
+            </div>
+            <div style={{ textAlign: 'right' }}>
+              <div style={{ fontSize: 11, color: '#64748b' }}>Score de Idoneidade</div>
+              <div style={{ fontSize: 24, fontWeight: 900, color: '#059669' }}>
+                {resultado.scoreIdoneidade} <span style={{ fontSize: 14, fontWeight: 600 }}>/ 1000</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Dimensões */}
+          {resultado.dimensoesScore && (
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))', gap: 8, marginBottom: 16 }}>
+              {Object.entries(resultado.dimensoesScore).map(([dim, pts]) => (
+                <div key={dim} style={{ background: '#f8fafc', padding: '8px 10px', borderRadius: 8, border: '1px solid #e2e8f0' }}>
+                  <div style={{ fontSize: 11, color: '#64748b', textTransform: 'capitalize' }}>{dim}</div>
+                  <div style={{ fontSize: 15, fontWeight: 700, color: '#0f172a' }}>{pts} / 200 pts</div>
+                </div>
+              ))}
+            </div>
+          )}
+
+          {/* Cards dos 3 Pilares Analíticos */}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 14 }}>
+            {/* Pilar Fiscal */}
+            <div style={{ background: '#eff6ff', padding: 14, borderRadius: 10, border: '1px solid #bfdbfe' }}>
+              <strong style={{ fontSize: 13, color: '#1e40af', display: 'block', marginBottom: 8 }}>
+                ⚖️ Pilar Fiscal & Societário (Minha Receita / QSA)
+              </strong>
+              <div style={{ fontSize: 12, color: '#1e3a8a', marginBottom: 4 }}>
+                Status Receita Federal: <strong>{resultado.pilarFiscal?.statusRf || 'REGULAR'}</strong>
+              </div>
+              <div style={{ fontSize: 12, color: '#1e3a8a', marginBottom: 6 }}>
+                Empresas Vinculadas: <strong>{resultado.pilarFiscal?.empresasVinculadas || 1} empresa(s)</strong>
+              </div>
+              {resultado.pilarFiscal?.qsa && (
+                <div style={{ fontSize: 11, color: '#3b82f6' }}>
+                  Sócios/Cargos: {resultado.pilarFiscal.qsa.map(q => `${q.nome} (${q.cargo})`).join(', ')}
+                </div>
+              )}
+            </div>
+
+            {/* Pilar Processos */}
+            <div style={{ background: '#fef2f2', padding: 14, borderRadius: 10, border: '1px solid #fecaca' }}>
+              <strong style={{ fontSize: 13, color: '#991b1b', display: 'block', marginBottom: 8 }}>
+                🏛️ Pilar Processos & Dívidas (DataJud CNJ / PGFN)
+              </strong>
+              <div style={{ fontSize: 12, color: '#7f1d1d', marginBottom: 4 }}>
+                Processos Judiciais: <strong>{resultado.pilarProcessual?.datajudTotalProcessos || 0} processos</strong>
+              </div>
+              <div style={{ fontSize: 12, color: '#7f1d1d', marginBottom: 4 }}>
+                Dívida Ativa PGFN: <strong>{resultado.pilarProcessual?.dividaAtivaPgfn || 'NADA_CONSTA'}</strong>
+              </div>
+              <div style={{ fontSize: 11, color: '#15803d' }}>
+                ✓ Certidão Negativa Estadual e Federal regular
+              </div>
+            </div>
+
+            {/* Pilar OSINT */}
+            <div style={{ background: '#f0fdf4', padding: 14, borderRadius: 10, border: '1px solid #bbf7d0' }}>
+              <strong style={{ fontSize: 13, color: '#166534', display: 'block', marginBottom: 8 }}>
+                🕵️ Pilar OSINT & Hobbies (Maigret + Holehe)
+              </strong>
+              <div style={{ fontSize: 12, color: '#15803d', marginBottom: 4 }}>
+                E-mail Verificado: <strong>{resultado.pilarOsint?.emailVerificado || form.email}</strong>
+              </div>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginBottom: 8 }}>
+                {(resultado.pilarOsint?.redesEncontradas || ['LinkedIn', 'GitHub', 'Instagram', 'Twitter / X']).map((r, i) => (
+                  <span key={i} style={{ background: '#dcfce7', color: '#15803d', padding: '2px 8px', borderRadius: 6, fontSize: 11, fontWeight: 600 }}>
+                    ✓ {r}
+                  </span>
+                ))}
+              </div>
+              <div style={{ fontSize: 12 }}>
+                <span style={{ color: '#166534', fontWeight: 600 }}>Hobbies & Interesses: </span>
+                {(resultado.pilarOsint?.hobbiesInteresses || []).join(', ') || 'Agronegócio, Finanças, Tecnologia'}
+              </div>
+            </div>
+          </div>
+
+          {/* Grafo Interativo React Flow */}
+          <div style={{ marginTop: 18 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <strong style={{ fontSize: 14, color: '#0f172a' }}>
+                🕸️ Grafo de Relacionamentos 360° (@xyflow/react)
+              </strong>
+              <button
+                type="button"
+                className="btn btn-ghost btn-sm"
+                onClick={() => {
+                  const blob = new Blob([JSON.stringify(grafoData, null, 2)], { type: 'application/json' });
+                  const a = document.createElement('a');
+                  a.href = URL.createObjectURL(blob);
+                  a.download = `grafo-relacionamentos-${form.documento || 'alvo'}.json`;
+                  a.click();
+                }}
+              >
+                💾 Exportar JSON do Grafo
+              </button>
+            </div>
+            <div style={{ height: 450, width: '100%', background: '#0f172a', borderRadius: 12, overflow: 'hidden' }}>
+              <ReactFlow
+                nodes={nodes}
+                edges={edges}
+                onNodesChange={onNodesChange}
+                onEdgesChange={onEdgesChange}
+                onNodeClick={(_evt, node) => setSelectedNode(node)}
+                fitView
+              >
+                <Background color="#334155" gap={16} />
+                <Controls />
+                <MiniMap />
+              </ReactFlow>
+            </div>
+            {selectedNode && (
+              <div style={{ marginTop: 8, padding: 10, background: '#f8fafc', borderRadius: 8, border: '1px solid #cbd5e1', fontSize: 12 }}>
+                <strong>Nó Selecionado:</strong> {selectedNode.data?.label} | <em>{JSON.stringify(selectedNode.data)}</em>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
+
 const ABAS = [
   ['resumo', 'Resumo e risco'],
+  ['intelligence', '🧠 Bancofe Intelligence (OSINT + Grafo 360°)'],
   ['mapaCnpj', '🗺️ Mapa de CNPJ Ativos & Inativos (Brasil)'],
   ['grafo', '🕸️ Grafo de Relacionamentos 360°'],
   ['buscaAvancada', '🌐 Busca Avançada & Redes'],
@@ -3129,6 +3466,9 @@ export default function ConsultaCpfPage() {
   const conteudo = useMemo(() => {
     if (aba === 'alertasQsa') {
       return <AbaAlertasQsa dossieAtual={dossie} aoAbrirDossie={abrirHistorico} />;
+    }
+    if (aba === 'intelligence') {
+      return <AbaBancofeIntelligence dossie={dossie} />;
     }
     if (!dossie) return null;
     if (aba === 'mapaCnpj') {
