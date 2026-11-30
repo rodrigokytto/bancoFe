@@ -297,6 +297,10 @@ function Router() {
             <Route path="/empresas-brasil" component={MapaBrasilPage} />
             <Route path="/admin/mapa-brasil" component={MapaBrasilPage} />
             <Route path="/admin/mapa" component={MapaBrasilPage} />
+            <Route path="/admin/hub-integracoes/mapa-cnpj" component={MapaBrasilPage} />
+            <Route path="/hub-integracoes/mapa-cnpj" component={MapaBrasilPage} />
+            <Route path="/admin/mapa-cnpj" component={MapaBrasilPage} />
+            <Route path="/mapa-cnpj" component={MapaBrasilPage} />
             <Route path="/mapa-de-calor" component={MapaCalor} />
             <Route path="/mapa-calor" component={MapaCalor} />
             <Route path="/heatmap" component={MapaCalor} />
