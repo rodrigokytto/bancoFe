@@ -3088,20 +3088,20 @@ function AbaBancofeIntelligence({ dossie }) {
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-      {/* Banner de Status do Cluster */}
-      <div style={{ ...card, background: 'linear-gradient(135deg, #064e3b 0%, #065f46 100%)', color: '#fff', border: 'none' }}>
+      {/* Header do Cluster de Inteligência no padrão visual do ERP (Cards Brancos + 4 Metric Boxes) */}
+      <div style={{ ...card, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 20, boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', flexWrap: 'wrap', gap: 12 }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 4 }}>
-              <span style={{ background: '#10b981', color: '#064e3b', padding: '2px 8px', borderRadius: 999, fontSize: 11, fontWeight: 800 }}>
-                ● CLUSTER OPERACIONAL PRD
+              <span style={{ background: '#f1f5f9', color: '#475569', border: '1px solid #e2e8f0', padding: '3px 8px', borderRadius: 4, fontSize: 11, fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase' }}>
+                CLUSTER PRD v1.4
               </span>
-              <span style={{ fontSize: 12, opacity: 0.9 }}>Bancofe Intelligence Engine v1.4</span>
+              <span style={{ fontSize: 12, color: '#64748b' }}>Bancofe Intelligence Engine</span>
             </div>
-            <h3 style={{ margin: '4px 0', fontSize: 20, color: '#fff' }}>
+            <h3 style={{ margin: '4px 0', fontSize: 18, fontWeight: 700, color: '#0f172a' }}>
               🧠 Microsserviço Autônomo de Inteligência (OSINT + Fiscal + Processos + Grafo 360°)
             </h3>
-            <p style={{ margin: 0, fontSize: 13, opacity: 0.85, maxWidth: 800 }}>
+            <p style={{ margin: 0, fontSize: 13, color: '#64748b', maxWidth: 720 }}>
               Orquestração de coleta pericial em paralelo: Receita Federal / QSA, Processos no DataJud (CNJ), Dívida Ativa PGFN, Maigret (+3.000 redes sociais), Holehe (+120 plataformas) e Grafo de Relacionamentos 360°.
             </p>
           </div>
@@ -3109,32 +3109,40 @@ function AbaBancofeIntelligence({ dossie }) {
             <a
               href="/assets/bancofe-intelligence.zip"
               download="bancofe-intelligence.zip"
-              style={{ background: '#10b981', color: '#064e3b', padding: '8px 14px', borderRadius: 8, textDecoration: 'none', fontWeight: 800, fontSize: 12, display: 'inline-flex', alignItems: 'center', gap: 6 }}
+              style={{ background: '#ffffff', color: '#0f172a', border: '1px solid #cbd5e1', padding: '8px 14px', borderRadius: 8, textDecoration: 'none', fontWeight: 600, fontSize: 13, display: 'inline-flex', alignItems: 'center', gap: 6, boxShadow: '0 1px 2px rgba(0,0,0,0.05)' }}
             >
-              📦 Baixar Pacote bancofe-intelligence.zip (41.5 KB)
+              📦 Baixar Pacote (.zip)
             </a>
           </div>
         </div>
 
-        {/* 4 Motores do Cluster */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 10, marginTop: 16 }}>
-          {[
-            { n: '1. Pilar Fiscal & Societário', d: 'Minha Receita / QSA / RFB', s: 'Ativo (12ms)' },
-            { n: '2. Pilar Processos & Dívidas', d: 'DataJud CNJ / PGFN Dívida Ativa', s: 'Ativo (85ms)' },
-            { n: '3. Pilar OSINT & Hobbies', d: 'Maigret & Holehe Assíncrono', s: 'Ativo (1.2s)' },
-            { n: '4. Grafo 360° Interativo', d: 'xyflow / React Flow Engine', s: 'Ativo (JSON)' },
-          ].map((m, idx) => (
-            <div key={idx} style={{ background: 'rgba(255,255,255,0.08)', padding: '10px 12px', borderRadius: 8 }}>
-              <div style={{ fontSize: 11, opacity: 0.8 }}>{m.n}</div>
-              <strong style={{ fontSize: 13, display: 'block', margin: '2px 0' }}>{m.d}</strong>
-              <span style={{ fontSize: 11, color: '#a7f3d0' }}>● {m.s}</span>
-            </div>
-          ))}
+        {/* 4 Caixas de Métricas em Grade (Exato Padrão Visual do Anexo) */}
+        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12, marginTop: 16 }}>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '14px 16px' }}>
+            <div style={{ fontSize: 12, color: '#64748b' }}>Pilar Fiscal & RFB</div>
+            <div style={{ fontSize: 20, fontWeight: 700, color: '#0f172a', margin: '4px 0 2px' }}>Ativo (12ms)</div>
+            <div style={{ fontSize: 11, color: '#94a3b8' }}>Minha Receita · QSA · CNPJs</div>
+          </div>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '14px 16px' }}>
+            <div style={{ fontSize: 12, color: '#64748b' }}>Pilar Processos & CNJ</div>
+            <div style={{ fontSize: 20, fontWeight: 700, color: '#0f172a', margin: '4px 0 2px' }}>Ativo (85ms)</div>
+            <div style={{ fontSize: 11, color: '#94a3b8' }}>DataJud 27 Tribunais · PGFN</div>
+          </div>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '14px 16px' }}>
+            <div style={{ fontSize: 12, color: '#64748b' }}>Pilar OSINT & Hobbies</div>
+            <div style={{ fontSize: 20, fontWeight: 700, color: '#0f172a', margin: '4px 0 2px' }}>3.120+ Redes</div>
+            <div style={{ fontSize: 11, color: '#94a3b8' }}>Maigret + Holehe Assíncrono</div>
+          </div>
+          <div style={{ background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 10, padding: '14px 16px' }}>
+            <div style={{ fontSize: 12, color: '#64748b' }}>Grafo 360° (xyflow)</div>
+            <div style={{ fontSize: 20, fontWeight: 700, color: '#0f172a', margin: '4px 0 2px' }}>Pronto (JSON)</div>
+            <div style={{ fontSize: 11, color: '#94a3b8' }}>React Flow · Nós & Vínculos</div>
+          </div>
         </div>
       </div>
 
       {/* Formulário de Disparo */}
-      <form onSubmit={executar} style={card}>
+      <form onSubmit={executar} style={{ ...card, background: '#ffffff', border: '1px solid #e2e8f0', borderRadius: 12, padding: 20, boxShadow: '0 1px 3px rgba(0,0,0,0.04)' }}>
         <h4 style={{ margin: '0 0 10px', fontSize: 15 }}>🎯 Disparar Varredura Pericial de Inteligência</h4>
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: 12 }}>
           <div>
