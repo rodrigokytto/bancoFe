@@ -1,10 +1,23 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Landmark, Store, FileText, Search, Home, Building2, Briefcase } from "lucide-react";
+import React, { useEffect } from "react";
 import { useLocation } from "wouter";
+import { MapPin } from "lucide-react";
 
 export default function NotFound() {
   const [, setLocation] = useLocation();
+
+  useEffect(() => {
+    const path = (window.location.pathname || "").toLowerCase();
+    if (path.includes("mapa")) {
+      setLocation("/mapa-brasil");
+    } else if (path.includes("cpf") || path.includes("consulta")) {
+      setLocation("/admin/consulta-cpf");
+    } else if (path.includes("hub") || path.includes("integrac") || path.includes("open-finance")) {
+      setLocation("/admin/hub-integracoes");
+    }
+  }, [setLocation]);
 
   return (
     <div className="min-h-screen w-full flex items-center justify-center bg-[#071510] p-4 text-slate-100">
@@ -30,6 +43,23 @@ export default function NotFound() {
 
           {/* Grid de Atalhos Oficiais com Tema Verde BancoFé */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-left">
+            <button
+              onClick={() => setLocation("/mapa-brasil")}
+              className="p-3.5 rounded-xl bg-[#0b1d16] hover:bg-emerald-950/80 border border-emerald-800/40 hover:border-emerald-500/60 transition group flex items-start gap-3 cursor-pointer"
+            >
+              <div className="w-8 h-8 rounded-lg bg-emerald-900/60 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                <MapPin className="w-4 h-4" />
+              </div>
+              <div>
+                <span className="font-bold text-xs text-white group-hover:text-emerald-400 transition block">
+                  🗺️ Mapa do Brasil (27 UFs)
+                </span>
+                <span className="text-[10px] text-slate-400">
+                  CNPJs ativos & inativos, polo MT e limites
+                </span>
+              </div>
+            </button>
+
             <button
               onClick={() => setLocation("/admin/ecommerce")}
               className="p-3.5 rounded-xl bg-[#0b1d16] hover:bg-emerald-950/80 border border-emerald-800/40 hover:border-emerald-500/60 transition group flex items-start gap-3 cursor-pointer"

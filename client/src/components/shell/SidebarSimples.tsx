@@ -56,7 +56,21 @@ interface ModuloMenu {
 const nomeCurto = (nome: string) => nome.split("—")[0].split(" S.A.")[0].trim();
 
 /** Telas compartilhadas que já filtram os dados pela empresa ativa: ao trocar de empresa, permanece nelas. */
-const ROTAS_COM_ESCOPO = ["/admin/mesa-operacoes", "/admin/crm-financeira", "/admin/mesa-credito", "/admin/cadastro-360"];
+const ROTAS_COM_ESCOPO = [
+  "/mapa-brasil",
+  "/mapa",
+  "/mapa-do-brasil",
+  "/admin/mapa-brasil",
+  "/admin/mapa",
+  "/admin/consulta-cpf",
+  "/consulta-cpf",
+  "/admin/hub-integracoes",
+  "/hub-integracoes",
+  "/admin/mesa-operacoes",
+  "/admin/crm-financeira",
+  "/admin/mesa-credito",
+  "/admin/cadastro-360"
+];
 
 const caminhoBase = (p: string) => (p || "").split("?")[0].replace(/\/+$/, "") || "/";
 
@@ -429,6 +443,52 @@ export const SidebarSimples: React.FC<SidebarSimplesProps> = ({ isPinned = true,
                   </div>
                 )
               )}
+            </section>
+
+            {/* 2.5 INTELIGÊNCIA TERRITORIAL & SERVIÇOS CENTRAIS */}
+            <section className="pt-2 pb-1 border-t border-[var(--line)]">
+              <div className="px-2 mb-1.5 flex items-center justify-between">
+                <p className="text-[10px] font-black tracking-wider text-[var(--muted)] uppercase">Inteligência & Crédito</p>
+                <span className="text-[9px] px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-bold">27 UFs</span>
+              </div>
+              <div className="space-y-0.5">
+                <Link
+                  href="/mapa-brasil"
+                  onClick={() => setMobileOpen(false)}
+                  className={`w-full flex items-center gap-2.5 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    location === "/mapa-brasil" || location === "/admin/mapa-brasil"
+                      ? "bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 font-bold"
+                      : "text-[var(--ink)] hover:bg-[var(--surface2)]"
+                  }`}
+                >
+                  <span className="text-base leading-none">🗺️</span>
+                  <span className="truncate">Mapa do Brasil (CNPJs)</span>
+                </Link>
+                <Link
+                  href="/admin/consulta-cpf"
+                  onClick={() => setMobileOpen(false)}
+                  className={`w-full flex items-center gap-2.5 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    location === "/admin/consulta-cpf" || location === "/consulta-cpf"
+                      ? "bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 font-bold"
+                      : "text-[var(--ink)] hover:bg-[var(--surface2)]"
+                  }`}
+                >
+                  <span className="text-base leading-none">🔎</span>
+                  <span className="truncate">Consulta 360° CPF & CNPJ</span>
+                </Link>
+                <Link
+                  href="/admin/hub-integracoes"
+                  onClick={() => setMobileOpen(false)}
+                  className={`w-full flex items-center gap-2.5 px-2 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
+                    location === "/admin/hub-integracoes" || location === "/hub-integracoes"
+                      ? "bg-emerald-600/15 text-emerald-700 dark:text-emerald-400 font-bold"
+                      : "text-[var(--ink)] hover:bg-[var(--surface2)]"
+                  }`}
+                >
+                  <span className="text-base leading-none">🔌</span>
+                  <span className="truncate">Hub de Integrações</span>
+                </Link>
+              </div>
             </section>
 
             {/* 3. ERP DA EMPRESA SELECIONADA */}
